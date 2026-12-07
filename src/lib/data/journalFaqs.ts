@@ -542,7 +542,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Can Gloves Storm deliver with duties paid?",
       answer:
-        "Yes. We quote ex-factory, delivered (DAP) or door-to-door with duties paid (DDP), so you can see your full landed cost before you order.",
+        "Yes. To the USA we ship door to door with duties paid (DDP), so nothing is due on arrival. To the UK and Europe we ship duty paid from our side, and any local charges on arrival, such as import VAT or a courier clearance fee, are paid by the buyer.",
     },
   ],
   "us-import-duty-on-clothing-from-pakistan": [
