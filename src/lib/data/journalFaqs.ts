@@ -517,4 +517,140 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
         "About 8–10 weeks before your first game. That leaves time for the sample, any changes, about 3 weeks of production and 4–7 working days of shipping.",
     },
   ],
+  // Import duties series (scripts/blog-import-tariffs/)
+  "importing-clothing-tariffs-duties-landed-cost-guide": [
+    {
+      question: "What is the import duty on clothing from Pakistan in 2026?",
+      answer:
+        "Into the USA, the normal MFN rate for the garment plus a 10% Section 301 tariff since July 24, 2026: about 26.5% for cotton hoodies and T-shirts and 38–42% for synthetic leggings and jerseys. Into the EU and UK, 0% for clothing that meets the GSP+ or DCTS origin rules, otherwise 12%.",
+    },
+    {
+      question: "Do samples and small parcels pay duty?",
+      answer:
+        "Yes. The USA ended its $800 de minimis exemption on August 29, 2025, so every parcel pays duty. The EU ended its €150 duty-free limit on July 1, 2026 and charges a flat €3 per item on low-value parcels to consumers.",
+    },
+    {
+      question: "What is landed cost?",
+      answer:
+        "The full cost of a garment in your warehouse: factory price plus freight, insurance, duty and tariffs, customs fees, broker and delivery, divided by the number of pieces. For 300 heavyweight hoodies at $28 it is about $40.31 each in the USA and $32.77 in the EU.",
+    },
+    {
+      question: "Is it cheaper to import clothing into Europe or the USA?",
+      answer:
+        "From Pakistan, Europe is usually cheaper because qualifying clothing pays 0% duty, against roughly 26–42% in the USA. The same $28 hoodie lands about $7.50 cheaper in the EU, before VAT, which VAT-registered businesses reclaim.",
+    },
+    {
+      question: "Can Gloves Storm deliver with duties paid?",
+      answer:
+        "Yes. We quote ex-factory, delivered (DAP) or door-to-door with duties paid (DDP), so you can see your full landed cost before you order.",
+    },
+  ],
+  "us-import-duty-on-clothing-from-pakistan": [
+    {
+      question: "What tariff does the US charge on Pakistan in 2026?",
+      answer:
+        "Since July 24, 2026, a 10% Section 301 tariff applies to goods from Pakistan, including clothing, on top of the normal MFN duty. It replaced the 10% Section 122 surcharge, which expired that day. 25 states have sued to block it, and the case was pending in December 2026.",
+    },
+    {
+      question: "How much duty will I pay on a hoodie from Pakistan?",
+      answer:
+        "A cotton fleece hoodie (HTS 6110.20.20) pays 16.5% MFN plus 10%, so 26.5% of its value. On a $28 hoodie that is $7.42. Duty is charged on the goods value, not on international freight.",
+    },
+    {
+      question: "Why do leggings and jerseys pay more duty than hoodies?",
+      answer:
+        "US duty depends on fibre. Cotton knits are around 16–17% MFN, while synthetic knits such as nylon leggings (28.2%) and polyester jerseys (32%) pay almost double, before the 10% Section 301 tariff.",
+    },
+    {
+      question: "Can I get a refund of the 2025 tariffs?",
+      answer:
+        "Possibly. After the Supreme Court ruled against the IEEPA tariffs in February 2026, US Customs opened the CAPE refund process on April 20, 2026. Ask your customs broker to check entries where you paid the 19% IEEPA tariff on Pakistani goods.",
+    },
+    {
+      question: "Do I need a customs broker?",
+      answer:
+        "For shipments over $2,500 you need a formal entry, normally through a licensed customs broker. Smaller shipments can usually clear as informal entries through DHL or FedEx.",
+    },
+  ],
+  "duty-free-clothing-imports-eu-uk-gsp-plus": [
+    {
+      question: "Is clothing from Pakistan duty-free in the EU?",
+      answer:
+        "Yes, under GSP+, when it meets the rules of origin and the invoice has a valid statement on origin from a REX-registered exporter. For knitted clothing the fabric must be knitted in Pakistan as well as cut and sewn there. Otherwise the standard 12% applies.",
+    },
+    {
+      question: "Is clothing from Pakistan duty-free in the UK?",
+      answer:
+        "Yes. Pakistan is in the Enhanced Preferences tier of the UK Developing Countries Trading Scheme, which gives 0% duty on qualifying clothing. The UK eased its origin rules in 2026, so check the rule for your product code on the UK Trade Tariff.",
+    },
+    {
+      question: "Do I still pay VAT on duty-free clothing?",
+      answer:
+        "Yes. Import VAT is charged on the customs value plus any duty: 20% in the UK and 17–27% in EU countries. VAT-registered businesses reclaim it.",
+    },
+    {
+      question: "What is a REX number?",
+      answer:
+        "REX is the EU's Registered Exporter system. A registered exporter writes a statement on origin with its REX number on the invoice, which replaces the old Form A certificate. Shipments of originating goods up to €6,000 can carry a statement from an unregistered exporter.",
+    },
+    {
+      question: "How much does GSP+ save?",
+      answer:
+        "12% of the customs value. On 300 hoodies worth $9,705 including freight, that is $1,164.60, or $3.88 per hoodie, compared with the same goods at standard duty.",
+    },
+  ],
+  "how-to-calculate-landed-cost-clothing": [
+    {
+      question: "How do you calculate landed cost for clothing?",
+      answer:
+        "Add the goods value, freight, insurance, import duty and tariffs, customs fees, broker charges, delivery to your warehouse and other costs such as samples and bank fees, then divide by the number of sellable pieces.",
+    },
+    {
+      question: "What is the difference between FOB and DDP?",
+      answer:
+        "FOB means the factory delivers the goods onto the ship and you pay freight, duty and clearance from there. DDP means the factory's price includes everything to your door, including duty and customs clearance.",
+    },
+    {
+      question: "Is duty charged on freight?",
+      answer:
+        "In the USA, no: duty is charged on the goods value only. In the EU and UK, yes: duty is charged on the goods plus freight and insurance to the border (CIF).",
+    },
+    {
+      question: "Should I ship clothing by air or sea?",
+      answer:
+        "Air or courier takes 4–7 working days and suits samples, first orders and anything under about 500 kg. Sea freight takes about 4–7 weeks and is much cheaper per piece on repeat orders of 1,000 pieces or more.",
+    },
+    {
+      question: "How should I price clothing from landed cost?",
+      answer:
+        "A common rule is a wholesale price of 2–2.5 times landed cost and a retail price of about twice wholesale. Direct-to-consumer brands often price at 2.5–3.5 times landed cost.",
+    },
+  ],
+  "eu-clothing-compliance-2026-pfas-labelling-epr-dpp": [
+    {
+      question: "Is PFAS banned in clothing in the EU?",
+      answer:
+        "France has banned PFAS in clothing since January 1, 2026 and Denmark since July 1, 2026. EU-wide, PFHxA is limited to 25 ppb in consumer clothing from October 10, 2026, and a broader PFAS restriction is being prepared.",
+    },
+    {
+      question: "What must an EU clothing label show?",
+      answer:
+        "The full fibre composition using standard fibre names, in the language of each country of sale. Under the GPSR the product, its packaging or accompanying documents must also show the manufacturer, an EU-based responsible business and a product identifier such as a batch number.",
+    },
+    {
+      question: "When does the textile Digital Product Passport start?",
+      answer:
+        "Not before the EU adopts the detailed textile requirements, so likely 2028 or later. The EU's DPP registry went live in July 2026. Start collecting fibre, origin and chemical data from suppliers now.",
+    },
+    {
+      question: "Do non-EU brands have to pay textile EPR fees?",
+      answer:
+        "Yes, if they sell directly to consumers in a country with a textile EPR scheme. France already has one, and every EU country must set one up by about April 2028. Non-EU sellers usually appoint an authorised representative.",
+    },
+    {
+      question: "Can I still call my clothing sustainable?",
+      answer:
+        "From September 27, 2026, only with proof. Vague claims such as \"eco-friendly\" or \"sustainable\" and uncertified sustainability labels are banned. Specific claims backed by certificates, such as \"60% organic cotton (GOTS certified)\", are allowed.",
+    },
+  ],
 };
