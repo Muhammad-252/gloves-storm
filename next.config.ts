@@ -93,6 +93,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // The default Vercel address serves the same site; send it to the main domain
+        // so Google sees one copy. Exact host only, so preview deployments are unaffected.
+        source: "/:path*",
+        has: [{ type: "host", value: "gloves-storm.vercel.app" }],
+        destination: "https://www.glovesstorm.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/projects",
         destination: "/previous-work",
         permanent: true,

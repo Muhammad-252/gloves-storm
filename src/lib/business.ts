@@ -53,7 +53,7 @@ export const BUSINESS_CONFIG = {
 
   // Social Channels
   social: {
-    instagram: "https://www.instagram.com/glovesstorm/",
+    instagram: "https://www.instagram.com/glovesstorm_enterprise/",
     linkedin: "https://www.linkedin.com/company/gloves-storm/",
     facebook: "https://facebook.com/glovesstorm",
   },

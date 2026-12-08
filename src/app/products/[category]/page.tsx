@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import BuyerGuidesSection from "@/components/trust/BuyerGuidesSection";
 import {
   getCategoryBySlug,
   getCategories,
@@ -180,6 +181,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           relatedProjects={projects}
         />
       </div>
+      <BuyerGuidesSection context={category.slug} />
     </div>
   );
 }
