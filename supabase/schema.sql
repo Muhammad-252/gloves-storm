@@ -123,6 +123,7 @@ CREATE TABLE IF NOT EXISTS testimonials (
   role TEXT NOT NULL,
   testimonial TEXT NOT NULL,
   photo_url TEXT,
+  video_url TEXT,
   rating INTEGER DEFAULT 5,
   featured BOOLEAN DEFAULT FALSE,
   is_active BOOLEAN DEFAULT TRUE,
