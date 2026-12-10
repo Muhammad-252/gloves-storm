@@ -303,6 +303,24 @@ export default function AdminTestimonialsClient({
                 />
               </div>
 
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1 font-semibold">
+                  YouTube Video Link (optional)
+                </label>
+                <input
+                  type="url"
+                  value={editingItem.video_url || ""}
+                  onChange={(e) =>
+                    setEditingItem({ ...editingItem, video_url: e.target.value || null })
+                  }
+                  placeholder="https://youtube.com/shorts/..."
+                  className="w-full bg-neutral-50 border border-neutral-200 focus:bg-white focus:border-amber-600 text-[#0f172a] rounded-xl px-3.5 py-2 text-xs outline-none transition-colors"
+                />
+                <p className="mt-1 text-[11px] text-neutral-500">
+                  Add a link to show this as a video review. The text above then appears as a caption under the video.
+                </p>
+              </div>
+
               <div className="pt-4 flex items-center justify-end gap-3 border-t border-neutral-100">
                 <button
                   type="button"
