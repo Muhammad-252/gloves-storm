@@ -38,3 +38,12 @@ export function toTitleCase(str: string): string {
   if (!str) return "";
   return str.replace(/\b([a-z])/g, (char) => char.toUpperCase());
 }
+
+/** Returns the 11-character YouTube video ID from a watch, Shorts, embed or youtu.be link, or null. */
+export function getYouTubeId(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const match = url
+    .trim()
+    .match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : null;
+}

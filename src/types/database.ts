@@ -117,6 +117,8 @@ export interface Testimonial {
   role: string;
   testimonial: string;
   photo_url: string | null;
+  /** YouTube link (watch, Shorts or youtu.be); makes this a video review */
+  video_url?: string | null;
   rating: number;
   featured: boolean;
   is_active: boolean;
