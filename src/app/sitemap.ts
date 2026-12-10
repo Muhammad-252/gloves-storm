@@ -5,6 +5,10 @@ import { getDbCategories } from "@/lib/data/fileDb";
 // Keep in sync with the same constant in /api/categories and /api/products
 const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
 
+// Bump when the content of the core pages listed below changes. Reporting a new
+// date on every request teaches Google to ignore lastmod.
+const CORE_PAGES_UPDATED = new Date("2026-12-10");
+
 export const revalidate = 3600; // Pick up new products and journal posts within an hour
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -34,31 +38,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = allProducts.filter((p) => p.is_active && !hiddenCatIds.has(p.category_id ?? ""));
 
   const coreRoutes: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/products`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/products/sportswear-teamwear`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
-    { url: `${baseUrl}/products/gym-fitness-wear`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
-    { url: `${baseUrl}/products/clothing-streetwear`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
-    { url: `${baseUrl}/products/custom-manufacturing-private-label`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
-    { url: `${baseUrl}/pricing`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/previous-work`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/journal`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: baseUrl, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${baseUrl}/products`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/products/sportswear-teamwear`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/products/gym-fitness-wear`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/products/clothing-streetwear`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/products/custom-manufacturing-private-label`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/pricing`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${baseUrl}/about`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/previous-work`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/journal`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/contact`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     // Niche landing pages
-    { url: `${baseUrl}/fightwear-manufacturer`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/clothing-manufacturer-for-startups`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/fightwear-manufacturer`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/clothing-manufacturer-for-startups`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     // Location-targeted landing pages (high commercial value)
-    { url: `${baseUrl}/manufacturers-usa`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-uk`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-europe`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-germany`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-netherlands`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-france`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-nordics`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/manufacturers-ireland`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-usa`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-uk`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-europe`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-germany`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-netherlands`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-france`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-nordics`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${baseUrl}/manufacturers-ireland`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
     // Legal / trust pages
-    { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/privacy`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({

@@ -85,13 +85,9 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // glovesstorm.com -> www is handled by the Vercel domain settings.
+    // Old URLs with no replacement page return 410 Gone from src/proxy.ts.
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "glovesstorm.com" }],
-        destination: "https://www.glovesstorm.com/:path*",
-        permanent: true,
-      },
       {
         // The default Vercel address serves the same site; send it to the main domain
         // so Google sees one copy. Exact host only, so preview deployments are unaffected.
@@ -116,36 +112,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/products/boxing-equipment",
-        destination: "/products",
-        permanent: true,
-      },
-      {
-        source: "/products/boxing-equipment/:slug*",
-        destination: "/products",
-        permanent: true,
-      },
-      {
-        source: "/products/swimwear-beachwear",
-        destination: "/products",
-        permanent: true,
-      },
-      {
-        source: "/products/swimwear-beachwear/:slug*",
-        destination: "/products",
-        permanent: true,
-      },
-      {
         source: "/customize",
         destination: "/products",
         permanent: true,
       },
-      {
-        source: "/journal/how-championship-boxing-gloves-are-made",
-        destination: "/journal",
-        permanent: true,
-      },
-      // Legacy WordPress / WooCommerce URL 301 redirects to live pages
+      // Legacy WordPress / WooCommerce URLs with a matching live page. Unmapped
+      // /product-category, /product and /shop URLs return 410 from src/proxy.ts.
       {
         source: "/contact-us",
         destination: "/contact",
@@ -181,32 +153,7 @@ const nextConfig: NextConfig = {
         destination: "/products/gym-fitness-wear",
         permanent: true,
       },
-      {
-        source: "/product-category/:slug*",
-        destination: "/products",
-        permanent: true,
-      },
-      {
-        source: "/product/:slug*",
-        destination: "/products",
-        permanent: true,
-      },
-      {
-        source: "/shop/:slug*",
-        destination: "/products",
-        permanent: true,
-      },
       // Old URLs still listed in Google Search Console (Nov 2026) -> closest live page
-      {
-        source: "/journal/boxing-glove-weight-calibration-8oz-to-16oz-specifications",
-        destination: "/journal",
-        permanent: true,
-      },
-      {
-        source: "/journal/anatomy-of-championship-boxing-glove-foam-density-leather",
-        destination: "/journal",
-        permanent: true,
-      },
       {
         source: "/journal/engineering-mma-fight-shorts-rash-guards-bjj-oem",
         destination: "/journal/bjj-rash-guard-manufacturer-guide",
