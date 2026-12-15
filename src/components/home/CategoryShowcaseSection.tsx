@@ -543,7 +543,7 @@ export default function CategoryShowcaseSection({
         <div className="text-center pt-8 sm:pt-12">
           <Link
             href="/products"
-            className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-neutral-950 hover:bg-[#FFB900] text-white hover:text-black font-medium text-[11px] sm:text-xs transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-neutral-950 hover:bg-[#FFB900] text-white hover:text-black font-medium text-[11px] sm:text-xs transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98] touch-manipulation w-full sm:w-auto"
           >
             <span>EXPLORE FULL {products.length}+ SPECIFICATION CATALOG</span>
             <ArrowUpRight className="w-4 h-4 shrink-0" />

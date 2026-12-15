@@ -144,7 +144,7 @@ export default function CategoryGridSection({ categories }: CategoryGridProps) {
             </p>
             <Link
               href="/products"
-              className="group mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-ink"
+              className="group mt-5 inline-flex items-center gap-2 py-2 text-[15px] font-medium text-ink touch-manipulation active:opacity-70"
             >
               <span className="border-b border-ink/30 group-hover:border-ink transition-colors">Explore the full catalog</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:rotate-45" />
@@ -185,7 +185,7 @@ export default function CategoryGridSection({ categories }: CategoryGridProps) {
                 key={category.id}
                 href={`/products/${category.slug}`}
                 aria-label={`Explore ${displayName} manufacturing catalog`}
-                className={`group relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-ink min-h-[340px] sm:min-h-[380px] lg:min-h-0 flex flex-col justify-end ${spans[idx % spans.length]}`}
+                className={`group relative rounded-[24px] sm:rounded-[28px] overflow-hidden bg-ink touch-manipulation transition-transform active:scale-[0.98] min-h-[340px] sm:min-h-[380px] lg:min-h-0 flex flex-col justify-end ${spans[idx % spans.length]}`}
               >
                 <Image
                   src={primaryImage}
