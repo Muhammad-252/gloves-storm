@@ -284,6 +284,48 @@ const nextConfig: NextConfig = {
         destination: "/clothing-manufacturer-for-startups",
         permanent: true,
       },
+      // Journal articles link to these product URLs, which have no page of their own.
+      // Product links that skip the category segment:
+      ...[
+        "custom-compression-base-layer-top-manufacturer",
+        "custom-cycling-shorts-manufacturer",
+        "custom-high-waist-biker-shorts-manufacturer",
+        "custom-high-waist-seamless-gym-leggings",
+        "custom-lightweight-gym-hoodie-manufacturer",
+        "custom-lightweight-gym-joggers-manufacturer",
+        "custom-womens-gym-coord-set-manufacturer",
+        "custom-womens-gym-crop-top-manufacturer",
+      ].map((slug) => ({
+        source: `/products/${slug}`,
+        destination: `/products/gym-fitness-wear/${slug}`,
+        permanent: true,
+      })),
+      {
+        source: "/products/custom-labels-and-hang-tags",
+        destination: "/products/custom-manufacturing-private-label/custom-labels-and-hang-tags",
+        permanent: true,
+      },
+      // Gym products that were never created under these names:
+      {
+        source: "/products/gym-fitness-wear/custom-biker-shorts",
+        destination: "/products/gym-fitness-wear/custom-high-waist-biker-shorts-manufacturer",
+        permanent: true,
+      },
+      {
+        source: "/products/gym-fitness-wear/custom-womens-workout-sets",
+        destination: "/products/gym-fitness-wear/custom-womens-gym-coord-set-manufacturer",
+        permanent: true,
+      },
+      {
+        source: "/products/gym-fitness-wear/custom-compression-tights",
+        destination: "/products/gym-fitness-wear/custom-high-waist-seamless-gym-leggings",
+        permanent: true,
+      },
+      {
+        source: "/products/gym-fitness-wear/custom-performance-t-shirts",
+        destination: "/products/gym-fitness-wear",
+        permanent: true,
+      },
       // Blog permanent redirects to journal
       {
         source: "/blog",

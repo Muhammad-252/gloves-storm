@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Trophy, Dumbbell, Rocket, Store, Users, ShoppingBag } from "lucide-react";
 
 const segments = [
@@ -5,31 +6,37 @@ const segments = [
     title: "Clothing & streetwear labels",
     desc: "Established fashion labels and independent streetwear brands looking to elevate fabric weights (450 GSM French Terry), eliminate defect rates, and scale recurring collections.",
     icon: ShoppingBag,
+    href: "/products/clothing-streetwear",
   },
   {
     title: "Sports teams & academies",
     desc: "Collegiate programs, professional clubs, and athletic academies requiring high-durability match kits, tracksuits, and training uniforms.",
     icon: Trophy,
+    href: "/products/sportswear-teamwear",
   },
   {
     title: "Commercial gyms",
     desc: "Fitness studios, CrossFit boxes, and athletic facilities needing custom branded activewear, compression wear, and retail apparel.",
     icon: Dumbbell,
+    href: "/products/gym-fitness-wear",
   },
   {
     title: "Emerging startups",
     desc: "Founder-led brands looking for low MOQ sampling, tech pack advisory, and reliable guidance from an experienced factory partner.",
     icon: Rocket,
+    href: "/clothing-manufacturer-for-startups",
   },
   {
     title: "Distributors & agents",
     desc: "Regional equipment distributors seeking reliable volume supply, guaranteed delivery schedules, and competitive factory-direct pricing.",
     icon: Users,
+    href: "/pricing",
   },
   {
     title: "Wholesale suppliers",
     desc: "Wholesalers requiring bulk container-load production of certified sportswear, team uniforms, and activewear with consistent QC.",
     icon: Store,
+    href: "/pricing",
   },
 ];
 
@@ -56,8 +63,9 @@ export default function WhoWeWorkWithSection() {
           {segments.map((seg) => {
             const Icon = seg.icon;
             return (
-              <div
+              <Link
                 key={seg.title}
+                href={seg.href}
                 className="group bg-[#F9FAFB] rounded-2xl sm:rounded-3xl border border-black/[0.08] hover:border-black/30 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:bg-white hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] hover:-translate-y-1.5 p-4 sm:p-6 lg:p-8 flex flex-col justify-between transition-all duration-300"
               >
                 <div>
@@ -74,9 +82,9 @@ export default function WhoWeWorkWithSection() {
 
                 <div className="mt-6 sm:mt-8 pt-3.5 sm:pt-4 border-t border-line flex items-center justify-between text-[11px] font-mono text-[#9CA3AF]">
                   <span>Custom OEM Terms</span>
-                  <span className="text-neutral-900 font-bold group-hover:text-[#FFB900] transition-colors">Active Support</span>
+                  <span className="text-neutral-900 font-bold group-hover:text-[#FFB900] transition-colors">Learn more →</span>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

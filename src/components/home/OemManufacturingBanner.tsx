@@ -65,7 +65,7 @@ export default function OemManufacturingBanner() {
                 return (
                   <div
                     key={idx}
-                    className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-neutral-50/70 border border-neutral-200/80 shadow-xs hover:border-black/30 hover:shadow-md hover:-translate-y-1 transition-all group"
+                    className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-neutral-50/70 border border-neutral-200/80 shadow-xs hover:border-black/30 hover:shadow-md transition-all group"
                   >
                     <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-black mb-2.5 sm:mb-3.5 group-hover:bg-black group-hover:text-white transition-all">
                       <Icon className="w-4 h-4" />

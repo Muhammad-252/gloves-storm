@@ -13,9 +13,9 @@ import JournalFaqAccordion from "@/components/journal/JournalFaqAccordion";
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 0;
+// Cached and refreshed every 5 minutes; admin saves refresh it at once (revalidatePath).
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();

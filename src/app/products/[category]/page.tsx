@@ -17,9 +17,9 @@ interface CategoryPageProps {
 
 const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
 
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 0;
+// Cached and refreshed every 5 minutes; admin saves refresh it at once (revalidatePath).
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   const categories = await getCategories();
