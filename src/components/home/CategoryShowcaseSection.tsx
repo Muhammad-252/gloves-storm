@@ -454,7 +454,11 @@ export default function CategoryShowcaseSection({
                 >
                   <div>
                     {/* Image Wrapper: Rounded-2xl media box aspect-[4/5] */}
-                    <div className="bg-slate-100/80 aspect-[4/5] relative overflow-hidden rounded-xl sm:rounded-2xl flex items-center justify-center mb-3 sm:mb-4">
+                    <Link
+                      href={productHref}
+                      aria-label={`View ${product.name}`}
+                      className="bg-slate-100/80 aspect-[4/5] relative overflow-hidden rounded-xl sm:rounded-2xl flex items-center justify-center mb-3 sm:mb-4"
+                    >
                       {/* Primary Image */}
                       <Image
                         src={primaryImg}
@@ -487,7 +491,7 @@ export default function CategoryShowcaseSection({
                           <span>{fabricTag}</span>
                         </div>
                       )}
-                    </div>
+                    </Link>
 
                     {/* Card Body: Title in bold slate-900 */}
                     <div className="px-1 mb-2.5 sm:mb-3">

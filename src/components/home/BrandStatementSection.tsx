@@ -151,7 +151,7 @@ export default function BrandStatementSection() {
                 return (
                   <div
                     key={stage.step}
-                    className="group relative bg-[#F9FAFB] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:bg-white hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] hover:border-black/30 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                    className="group relative bg-[#F9FAFB] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 border border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:bg-white hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] hover:border-black/30 transition-all duration-300 flex flex-col justify-between"
                   >
                     {/* Top row with step number and icon */}
                     <div>
@@ -194,8 +194,8 @@ export default function BrandStatementSection() {
                         <Clock className="w-3.5 h-3.5 text-neutral-500" />
                         <span>{stage.timeline}</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all">
-                        Milestone →
+                      <span className="text-[10px] text-neutral-400">
+                        Milestone
                       </span>
                     </div>
 
@@ -229,7 +229,7 @@ export default function BrandStatementSection() {
                 return (
                   <div
                     key={stage.step}
-                    className="group relative bg-[#F9FAFB] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:bg-white hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] hover:border-black/30 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                    className="group relative bg-[#F9FAFB] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:bg-white hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] hover:border-black/30 transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4 sm:mb-5">
@@ -271,8 +271,8 @@ export default function BrandStatementSection() {
                         <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-neutral-500" />
                         <span>{stage.timeline}</span>
                       </div>
-                      <span className="text-xs text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition-all">
-                        Guaranteed →
+                      <span className="text-xs text-neutral-400">
+                        Guaranteed
                       </span>
                     </div>
 

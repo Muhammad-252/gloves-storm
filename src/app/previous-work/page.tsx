@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
 };
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Cached and refreshed every 5 minutes; admin saves refresh it at once (revalidatePath).
+export const revalidate = 300;
 
 export default async function PreviousWorkPage() {
   const [allProjects, categories] = await Promise.all([
