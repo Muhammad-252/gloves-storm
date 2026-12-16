@@ -98,9 +98,8 @@ export const metadata: Metadata = {
       "Direct OEM apparel factory in Sialkot, Pakistan. Custom sportswear, team uniforms, gym wear, and hoodies. Low MOQ 30 pcs, 5–7 day samples, DDP shipping.",
     images: ["https://www.glovesstorm.com/images/og-default.jpg"],
   },
-  alternates: {
-    canonical: "https://www.glovesstorm.com",
-  },
+  // No site-wide canonical: each page sets its own, and 404 pages must not
+  // inherit one pointing at the homepage.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
