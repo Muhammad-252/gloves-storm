@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getProducts, getBlogPosts } from "@/lib/data/store";
 import { getDbCategories } from "@/lib/data/fileDb";
 import { DECORATION_SERVICES } from "@/lib/data/decorationServices";
+import { SPORT_PAGES } from "@/lib/data/sportsUniforms";
 
 // Keep in sync with the same constant in /api/categories and /api/products
 const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
@@ -58,6 +59,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/services`, lastModified: SERVICES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     ...DECORATION_SERVICES.map((s) => ({
       url: `${baseUrl}/services/${s.slug}`,
+      lastModified: SERVICES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    // Sport uniform pages
+    { url: `${baseUrl}/sports`, lastModified: SERVICES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    ...SPORT_PAGES.map((s) => ({
+      url: `${baseUrl}/sports/${s.slug}`,
       lastModified: SERVICES_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
