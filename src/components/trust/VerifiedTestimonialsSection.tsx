@@ -73,9 +73,9 @@ export default async function VerifiedTestimonialsSection() {
                     />
                   </div>
                 )}
-                <div className="flex items-center text-[#FFB900] mb-3" aria-label={`${t.rating || 5} out of 5 stars`}>
+                <div role="img" className="flex items-center text-[#FFB900] mb-3" aria-label={`${t.rating || 5} out of 5 stars`}>
                   {Array.from({ length: t.rating || 5 }, (_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
+                    <Star key={i} className="w-4 h-4 fill-current" aria-hidden="true" />
                   ))}
                 </div>
                 {t.videoId ? (

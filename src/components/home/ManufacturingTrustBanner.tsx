@@ -15,7 +15,7 @@ export default function ManufacturingTrustBanner() {
   const items = [...credentials, ...credentials];
 
   return (
-    <div className="relative overflow-hidden border-y border-line py-5 sm:py-7" aria-label="Manufacturing capabilities">
+    <section className="relative overflow-hidden border-y border-line py-5 sm:py-7" aria-label="Manufacturing capabilities">
       <div className="flex w-max animate-marquee">
         {items.map((item, index) => (
           <span
@@ -28,6 +28,6 @@ export default function ManufacturingTrustBanner() {
           </span>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
