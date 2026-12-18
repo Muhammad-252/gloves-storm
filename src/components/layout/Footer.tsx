@@ -21,6 +21,11 @@ const categories = [
 
 const exportMarkets = [
   { name: "USA Brand Manufacturing", href: "/manufacturers-usa" },
+  { name: "Los Angeles, CA", href: "/manufacturers-usa/los-angeles" },
+  { name: "New York, NY", href: "/manufacturers-usa/new-york" },
+  { name: "Miami, FL", href: "/manufacturers-usa/miami" },
+  { name: "Chicago, IL", href: "/manufacturers-usa/chicago" },
+  { name: "Texas (Dallas, Houston, Austin)", href: "/manufacturers-usa/texas" },
   { name: "UK Brand Manufacturing", href: "/manufacturers-uk" },
   { name: "Europe & EU Brands", href: "/manufacturers-europe" },
   { name: "Germany (DE)", href: "/manufacturers-germany" },

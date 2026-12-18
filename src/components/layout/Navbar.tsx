@@ -11,6 +11,7 @@ import MegaMenu from "./MegaMenu";
 import { Category } from "@/types/database";
 import InteractiveRfqModal from "../ui/InteractiveRfqModal";
 import { PRODUCT_TYPES } from "@/lib/data/productTypes";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 const navLinks = [
   { name: "Products", href: "/products", hasMegaMenu: true },
@@ -23,9 +24,8 @@ const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Previous Work", href: "/previous-work" },
   { name: "Pricing", href: "/pricing" },
-  // Hidden between lg and xl so the single-row bar fits; still in the mobile menu and footer
-  { name: "About", href: "/about", wideOnly: true },
-  { name: "Journal", href: "/journal", wideOnly: true },
+  { name: "About", href: "/about" },
+  { name: "Journal", href: "/journal" },
 ];
 
 // Country codes instead of flag emoji: Windows browsers show flag emoji as plain letters
@@ -178,7 +178,7 @@ export default function Navbar() {
       <header className="fixed top-2 sm:top-4 left-1/2 -translate-x-1/2 z-50 max-w-7xl px-3 sm:px-6 lg:px-8 w-full transition-all duration-300">
         <div
           className={cn(
-            "w-full rounded-2xl sm:rounded-full bg-bone/75 backdrop-blur-xl border border-line/80 px-3.5 sm:px-5 py-2 sm:py-2 flex items-center justify-between gap-2 transition-all duration-300",
+            "w-full rounded-2xl sm:rounded-full lg:rounded-[26px] bg-bone/75 backdrop-blur-xl border border-line/80 px-3.5 sm:px-5 py-2 sm:py-2 flex flex-wrap items-center justify-between gap-x-2 transition-all duration-300",
             scrolled && "bg-bone/90 shadow-[0_10px_40px_-12px_rgba(18,17,15,0.18)]"
           )}
         >
@@ -206,14 +206,14 @@ export default function Navbar() {
               <span className="font-semibold tracking-[-0.03em] text-[15px] min-[380px]:text-base sm:text-[17px] text-ink leading-none truncate">
                 Gloves Storm
               </span>
-              <span className="text-[10px] sm:text-[11px] text-ink/55 mt-1 leading-none truncate lg:hidden xl:block">
+              <span className="text-[10px] sm:text-[11px] text-ink/55 mt-1 leading-none truncate">
                 Apparel manufacturer · Sialkot
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Links — Strictly Single Row */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0 flex-nowrap whitespace-nowrap">
+          {/* Desktop Navigation Links — second row under a divider, full width */}
+          <nav className="hidden lg:flex order-last basis-full items-center gap-1 xl:gap-2 flex-nowrap whitespace-nowrap border-t border-line/80 mt-2 pt-1.5 -mb-0.5">
             {navLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -320,7 +320,6 @@ export default function Navbar() {
                   href={link.href}
                   className={cn(
                     "text-[13.5px] font-medium tracking-[-0.01em] transition-all px-3 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0",
-                    link.wideOnly && "hidden xl:inline-block",
                     isActive
                       ? "text-ink bg-stone/70"
                       : "text-ink/65 hover:text-ink hover:bg-stone/50"
@@ -332,8 +331,16 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Primary Action CTA */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          {/* Desktop Primary Action CTA (top row, right) */}
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
+            <a
+              href={BUSINESS_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[13px] text-ink/65 hover:text-ink transition-colors whitespace-nowrap"
+            >
+              WhatsApp {BUSINESS_CONFIG.phoneDisplay}
+            </a>
             <button
               type="button"
               onClick={() => setRfqModalOpen(true)}
@@ -368,6 +375,9 @@ export default function Navbar() {
           categories={categories}
         />
       </header>
+
+      {/* The desktop header has two rows; this keeps page content clear of the extra row */}
+      <div aria-hidden className="hidden lg:block h-11" />
 
       {/* Interactive RFQ Modal */}
       <InteractiveRfqModal

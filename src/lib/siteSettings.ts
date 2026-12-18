@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { getDbSiteSettings } from "@/lib/data/fileDb";
+import type { SiteCertificate } from "@/types/database";
 
 export const SITE_SETTINGS_TAG = "site-settings";
 
@@ -15,6 +16,8 @@ export interface PublicSiteSettings {
   facebook: string | null;
   linkedin: string | null;
   youtube: string | null;
+  factory_video_url: string | null;
+  certificates: SiteCertificate[];
 }
 
 // Cached across requests so pages stay static/ISR; the settings API clears
@@ -32,6 +35,8 @@ export const getPublicSiteSettings = unstable_cache(
       facebook: s.facebook || null,
       linkedin: s.linkedin || null,
       youtube: s.youtube || null,
+      factory_video_url: s.factory_video_url || null,
+      certificates: Array.isArray(s.certificates) ? s.certificates : [],
     };
   },
   ["public-site-settings"],

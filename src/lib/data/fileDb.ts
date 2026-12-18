@@ -629,6 +629,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   instagram_access_token: null,
   instagram_feed_mode: "api",
   instagram_widget_code: null,
+  factory_video_url: null,
+  certificates: [],
   updated_at: new Date(0).toISOString(),
 };
 
@@ -650,12 +652,25 @@ const SETTINGS_COLUMNS = [
   "instagram_access_token",
   "instagram_feed_mode",
   "instagram_widget_code",
+  "factory_video_url",
+  "certificates",
 ] as const;
 
-const URL_COLUMNS = new Set(["instagram", "facebook", "linkedin", "youtube", "logo_url", "favicon_url"]);
+const URL_COLUMNS = new Set(["instagram", "facebook", "linkedin", "youtube", "logo_url", "favicon_url", "factory_video_url"]);
 const REQUIRED_TEXT_COLUMNS = new Set(["company_name", "email", "phone", "whatsapp", "address"]);
 
 function normalizeSettingValue(key: string, value: unknown): unknown {
+  if (key === "certificates") {
+    if (!Array.isArray(value)) return [];
+    return value
+      .filter((c) => c && typeof c.name === "string" && c.name.trim() && typeof c.image_url === "string" && c.image_url.trim())
+      .map((c) => ({
+        name: c.name.trim(),
+        issuer: typeof c.issuer === "string" ? c.issuer.trim() : "",
+        image_url: c.image_url.trim(),
+        ...(typeof c.verify_url === "string" && c.verify_url.trim() ? { verify_url: c.verify_url.trim() } : {}),
+      }));
+  }
   if (typeof value !== "string") return value ?? null;
   const trimmed = value.trim();
   // Blank required field: keep what's stored. Blank optional field: clear it.
@@ -734,7 +749,7 @@ export async function saveDbSiteSettings(settings: Partial<SiteSettings>): Promi
       }
       if (skipped.length) {
         console.warn(
-          `[fileDb] site_settings is missing columns ${skipped.join(", ")}; saved everything else. Run supabase/migrations/add-site-settings-instagram-columns.sql to add them.`
+          `[fileDb] site_settings is missing columns ${skipped.join(", ")}; saved everything else. Run the site-settings SQL files in supabase/migrations to add them.`
         );
       }
       return getDbSiteSettings();
