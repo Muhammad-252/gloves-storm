@@ -64,9 +64,21 @@ export async function GET() {
         };
       });
 
+    // Every visible product, for the by-type Products menu (types live in lib/data/productTypes.ts)
+    const menuProducts = products
+      .filter((p) => p.is_active !== false)
+      .map((p) => {
+        const cat = categories.find((c) => c.id === p.category_id);
+        return cat
+          ? { id: p.id, name: p.name, slug: p.slug, categorySlug: cat.slug, image: p.images?.[0]?.image_url || null }
+          : null;
+      })
+      .filter(Boolean);
+
     return NextResponse.json({
       categories: categoriesWithMeta,
       featuredSelections,
+      menuProducts,
       totalProducts: products.length,
     });
   } catch (error) {

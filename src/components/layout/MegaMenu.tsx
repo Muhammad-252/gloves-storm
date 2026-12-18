@@ -10,17 +10,35 @@ import {
   ShieldCheck,
   Star,
   Shirt,
-  Dumbbell,
   Tag,
   Factory,
-  Package,
   Box,
   Clock,
   ChevronRight,
   CheckCircle2,
   PhoneCall,
+  Layers,
+  Snowflake,
+  Footprints,
+  Activity,
+  Swords,
+  Trophy,
 } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/lib/business";
+import { PRODUCT_TYPES, type ProductType } from "@/lib/data/productTypes";
+
+const TYPE_ICONS: Record<ProductType["icon"], typeof Shirt> = {
+  hoodie: Shirt,
+  shirt: Shirt,
+  set: Layers,
+  jacket: Snowflake,
+  pants: Footprints,
+  leggings: Activity,
+  fight: Swords,
+  team: Trophy,
+  cap: Tag,
+  factory: Factory,
+};
 
 interface MegaMenuProductItem {
   id: string;
@@ -61,9 +79,10 @@ export default function MegaMenu({
     }));
   }, [categories]);
 
-  const [menuCategories, setMenuCategories] = useState<MegaMenuCategory[]>(mappedCategories);
+  const [, setMenuCategories] = useState<MegaMenuCategory[]>(mappedCategories);
   const [activeTab, setActiveTab] = useState<string>("for-you");
   const [apiFeaturedSelections, setApiFeaturedSelections] = useState<MegaMenuProductItem[]>([]);
+  const [menuProducts, setMenuProducts] = useState<MegaMenuProductItem[]>([]);
 
   // Dynamically fetch live counts & all products from /api/categories & sync with live updates
   useEffect(() => {
@@ -79,6 +98,9 @@ export default function MegaMenu({
           }
           if (data?.featuredSelections && data.featuredSelections.length > 0) {
             setApiFeaturedSelections(data.featuredSelections);
+          }
+          if (Array.isArray(data?.menuProducts)) {
+            setMenuProducts(data.menuProducts);
           }
         })
         .catch(() => {});
@@ -140,25 +162,14 @@ export default function MegaMenu({
 
   if (!isOpen) return null;
 
-  const activeCategory = menuCategories.find((c) => c.slug === activeTab);
-
-  // Category Icon Resolver
-  const getCategoryIcon = (slug: string) => {
-    switch (slug) {
-      case "for-you":
-        return Star;
-      case "sportswear-teamwear":
-        return Shirt;
-      case "gym-fitness-wear":
-        return Dumbbell;
-      case "clothing-streetwear":
-        return Tag;
-      case "custom-manufacturing-private-label":
-        return Factory;
-      default:
-        return Package;
-    }
-  };
+  // Products are grouped by garment type (see lib/data/productTypes.ts). Each item still
+  // links to its existing /products/[category]/[product] URL.
+  const activeType = PRODUCT_TYPES.find((t) => t.id === activeTab);
+  const activeTypeItems = activeType
+    ? activeType.productSlugs
+        .map((slug) => menuProducts.find((p) => p.slug === slug))
+        .filter((p): p is MegaMenuProductItem => Boolean(p))
+    : [];
 
   return (
     <div
@@ -259,17 +270,17 @@ export default function MegaMenu({
                 />
               </button>
 
-              {/* Database Categories */}
-              {menuCategories.map((cat) => {
-                const IconComponent = getCategoryIcon(cat.slug);
-                const isActive = activeTab === cat.slug;
+              {/* Product types */}
+              {PRODUCT_TYPES.map((type) => {
+                const IconComponent = TYPE_ICONS[type.icon];
+                const isActive = activeTab === type.id;
 
                 return (
                   <button
-                    key={cat.id}
+                    key={type.id}
                     type="button"
-                    onMouseEnter={() => setActiveTab(cat.slug)}
-                    onClick={() => setActiveTab(cat.slug)}
+                    onMouseEnter={() => setActiveTab(type.id)}
+                    onClick={() => setActiveTab(type.id)}
                     className={`w-full text-left flex items-center justify-between py-2.5 px-3 rounded-lg text-xs transition-all cursor-pointer ${
                       isActive
                         ? "bg-neutral-100 text-neutral-950 font-bold border-l-[3px] border-neutral-950 pl-2.5"
@@ -282,7 +293,7 @@ export default function MegaMenu({
                           isActive ? "text-neutral-950" : "text-neutral-400"
                         }`}
                       />
-                      <span className="truncate">{cat.name}</span>
+                      <span className="truncate">{type.name}</span>
                     </div>
 
                     <ChevronRight
@@ -417,47 +428,36 @@ export default function MegaMenu({
               </div>
             ) : (
               /* VIEW B: Specific Category Selected */
-              activeCategory && (
+              activeType && (
                 <div className="space-y-6">
-                  {/* Category Header */}
+                  {/* Type Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-base sm:text-lg font-semibold text-ink tracking-[-0.02em]">
-                          {activeCategory.name}
-                        </h3>
-                        {activeCategory.menu_badge && (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-neutral-100 text-neutral-800 border border-neutral-200">
-                            {activeCategory.menu_badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-neutral-500 line-clamp-1 max-w-xl mt-0.5">
-                        {activeCategory.description}
-                      </p>
+                      <h3 className="text-base sm:text-lg font-semibold text-ink tracking-[-0.02em]">
+                        {activeType.name}
+                      </h3>
+                      <p className="text-xs text-neutral-500 line-clamp-1 max-w-xl mt-0.5">{activeType.blurb}</p>
                     </div>
 
                     <Link
-                      href={`/products/${activeCategory.slug}`}
+                      href={activeType.href}
                       onClick={onClose}
                       className="text-xs font-bold text-neutral-950 hover:text-[#FFB900] flex items-center gap-1.5 transition-colors font-mono"
                     >
-                      <span>VIEW ALL ({activeCategory.productCount || activeCategory.featuredItems?.length || 0})</span>
+                      <span>VIEW ALL ({activeTypeItems.length || activeType.productSlugs.length})</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
 
-                  {/* Circular Products Grid for Selected Category */}
-                  {activeCategory.featuredItems && activeCategory.featuredItems.length > 0 ? (
+                  {activeTypeItems.length > 0 ? (
                     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-y-5 gap-x-3">
-                      {activeCategory.featuredItems.map((item) => (
+                      {activeTypeItems.map((item) => (
                         <Link
                           key={item.id}
-                          href={`/products/${activeCategory.slug}/${item.slug}`}
+                          href={`/products/${item.categorySlug}/${item.slug}`}
                           onClick={onClose}
                           className="group flex flex-col items-center text-center cursor-pointer"
                         >
-                          {/* 100% Circular Image Wrapper that fits back circle */}
                           <div className="relative w-20 h-20 sm:w-22 sm:h-22">
                             <div className="w-full h-full rounded-full bg-neutral-100 border border-neutral-200/80 overflow-hidden relative flex items-center justify-center transition-all duration-300 group-hover:bg-neutral-200/70 group-hover:scale-105 group-hover:shadow-sm">
                               {item.image ? (
@@ -486,19 +486,19 @@ export default function MegaMenu({
                     </div>
                   ) : (
                     <div className="py-12 text-center text-neutral-500 text-xs">
-                      <p>Browse full catalog and technical specifications for {activeCategory.name}.</p>
+                      <p>Browse every {activeType.name.toLowerCase()} product we make.</p>
                       <Link
-                        href={`/products/${activeCategory.slug}`}
+                        href={activeType.href}
                         onClick={onClose}
                         className="inline-flex items-center gap-1 mt-3 px-4 py-2 rounded-xl bg-neutral-900 text-white font-bold text-xs"
                       >
-                        <span>Open Category Catalog</span>
+                        <span>Open {activeType.name}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   )}
 
-                  {/* Division OEM Standards Strip */}
+                  {/* OEM Standards Strip */}
                   <div className="mt-5 p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap items-center gap-6 text-xs text-neutral-700">
                       <div className="flex items-center gap-2 font-mono">
@@ -516,11 +516,11 @@ export default function MegaMenu({
                     </div>
 
                     <Link
-                      href={`/contact?category=${activeCategory.slug}`}
+                      href="/contact"
                       onClick={onClose}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFB900] hover:bg-[#E5A700] text-black font-extrabold text-xs transition-colors shadow-2xs font-mono"
                     >
-                      <span>Inquire About {activeCategory.name}</span>
+                      <span>Inquire About {activeType.name}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-black" />
                     </Link>
                   </div>
