@@ -94,8 +94,8 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
-      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-[11px] text-neutral-500 mb-5">
             <Link href="/" className="hover:text-neutral-900">Home</Link>
             <span className="mx-1.5">/</span>
@@ -113,18 +113,12 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
             <span className="w-1.5 h-1.5 rounded-full bg-[#FFB900]" />
             {config.eyebrow}
           </span>
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-7">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.045em] text-ink leading-[1.05]">
             {config.h1}
           </h1>
-          <p className="mt-6 text-base sm:text-lg text-neutral-700 leading-relaxed max-w-3xl">{config.intro}</p>
-          <ul className="mt-6 grid sm:grid-cols-2 gap-2.5 max-w-3xl">
-            {config.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-2.5 text-sm text-neutral-800">
-                <CheckCircle2 className="w-4 h-4 text-[#B07F00] shrink-0 mt-0.5" />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-6 text-base sm:text-lg text-neutral-700 leading-relaxed">{config.intro}</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link
               href="/contact"
@@ -142,13 +136,23 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
               Chat on WhatsApp
             </a>
           </div>
+          </div>
+          <ul className="lg:col-span-5 rounded-2xl bg-white border border-neutral-200 p-5 sm:p-6 space-y-3.5 lg:mt-2">
+            {config.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-2.5 text-sm sm:text-base text-neutral-800">
+                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#B07F00] shrink-0 mt-0.5" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+          </div>
         </div>
       </section>
 
       {/* Products */}
       {cards.length > 0 && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-10 sm:py-14 border-t border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-8">
               {config.productsHeading}
             </h2>
@@ -186,8 +190,8 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
 
       {/* Prices */}
       {priceRows.length > 0 && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-          <div className="max-w-5xl mx-auto">
+        <section className="py-10 sm:py-14 border-t border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">Factory prices</h2>
             <p className="text-sm text-neutral-600 mb-6">
               Guide prices in USD, ex-factory Sialkot, from our 2026–27 price list. Final price depends on fabric, print and trims.
@@ -230,16 +234,16 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
 
       {/* Decoration add-on prices */}
       {addOnRows.length > 0 && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-          <div className="max-w-3xl mx-auto">
+        <section className="py-10 sm:py-14 border-t border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">What it costs</h2>
             <p className="text-sm text-neutral-600 mb-6">
               Added to the garment price, in USD, from our 2026–27 price list. Most garments already include one print or
               embroidery, so you only pay these for extra placements or upgrades.
             </p>
-            <div className="rounded-2xl border border-neutral-200 bg-white divide-y divide-neutral-100">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {addOnRows.map((a) => (
-                <div key={a.name} className="flex items-center justify-between gap-4 py-3 px-4 text-sm">
+                <div key={a.name} className="flex items-center justify-between gap-4 py-4 px-4 text-sm rounded-2xl border border-neutral-200 bg-white">
                   <span className="text-neutral-800">{a.name}</span>
                   <span className="font-semibold text-neutral-900 whitespace-nowrap">{a.price}</span>
                 </div>
@@ -253,8 +257,8 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
       )}
 
       {/* Content sections */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-        <div className="max-w-3xl mx-auto space-y-10">
+      <section className="py-10 sm:py-14 border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-x-12 gap-y-10">
           {config.sections.map((s) => (
             <div key={s.heading}>
               <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-ink mb-3">{s.heading}</h2>
@@ -275,8 +279,8 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
       </section>
 
       {config.comparison && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-          <div className="max-w-5xl mx-auto">
+        <section className="py-10 sm:py-14 border-t border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">{config.comparison.heading}</h2>
             {config.comparison.intro && <p className="text-sm text-neutral-600 mb-6">{config.comparison.intro}</p>}
             <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
@@ -308,12 +312,12 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
       <SampleOfferSection />
 
       {/* FAQ */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-10 sm:py-14 border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-6">Questions brands ask us</h2>
-          <div className="divide-y divide-neutral-200 border-y border-neutral-200">
+          <div className="grid lg:grid-cols-2 gap-x-12 border-t border-neutral-200 lg:border-t-0">
             {config.faqs.map((f) => (
-              <details key={f.q} className="group py-4">
+              <details key={f.q} className="group py-4 border-b border-neutral-200 lg:first:border-t lg:[&:nth-child(2)]:border-t">
                 <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base font-medium text-neutral-900">
                   {f.q}
                   <span className="text-neutral-400 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
@@ -326,8 +330,8 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
       </section>
 
       {/* Related */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-10 sm:py-14 border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-lg font-semibold text-ink mb-4">Related</h2>
           <div className="flex flex-wrap gap-2">
             {config.related.map((r) => (

@@ -41,7 +41,7 @@ export default function HomeFaqSection() {
 
   return (
     <section className="py-12 sm:py-20 lg:py-28 border-b border-line relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[10px] sm:text-[11px] mb-3">
             <HelpCircle className="w-3.5 h-3.5 text-neutral-800" />

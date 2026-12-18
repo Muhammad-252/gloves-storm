@@ -14,7 +14,7 @@ export default function FinalCtaSection() {
         {/* Warm glow */}
         <div className="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-[#FFB900]/20 blur-[120px] pointer-events-none" aria-hidden="true" />
 
-        <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-14 items-end">
           <div className="lg:col-span-8">
             <span className="inline-flex items-center gap-2 text-[13px] font-medium text-bone/60 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFB900]" />

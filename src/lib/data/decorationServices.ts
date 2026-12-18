@@ -23,6 +23,35 @@ const US_SHIPPING_FAQ = {
   a: "Yes, most of our orders go to US brands. Samples reach the US in about 4–7 working days by DHL or FedEx. Bulk orders ship by express courier or air freight, and we can quote door-to-door DDP delivery so duties and customs are handled before the boxes reach you.",
 };
 
+/** Questions US buyers ask on every decoration order. Facts match ORDER_TERMS in priceList.ts. */
+const US_BUYER_FAQS = [
+  US_SHIPPING_FAQ,
+  {
+    q: "Will I pay import duty when the order arrives in the US?",
+    a: "Yes, clothing imported into the US pays duty. The rate depends on the fabric: cotton knits such as hoodies and tees pay around 16–17%, while polyester and nylon knits such as jerseys and leggings pay more, plus a 10% tariff on goods from Pakistan (as of December 2026). If you would rather not deal with customs, ask for a DDP quote and we include duties and clearance in the price. Our US import duty guide has the details.",
+  },
+  {
+    q: "How do I pay, and what are your payment terms?",
+    a: "We invoice in US dollars. Bulk orders are 50% in advance to start production and 50% before dispatch, by bank wire transfer. Samples are paid in full before we make them.",
+  },
+  {
+    q: "How much does a sample cost, and do I get it back on bulk?",
+    a: "Samples are priced all-in, covering pattern, fabric, decoration, making and express courier to the US, from $50 depending on the garment. The sample fee is credited against your first bulk order.",
+  },
+  {
+    q: "How fast will I get a quote and a mockup?",
+    a: "Send your logo or design with the garments and quantities you have in mind, and we reply with a free digital mockup and quote within 48 hours.",
+  },
+  {
+    q: "Do you use US sizing?",
+    a: "Yes. We work to standard US sizes from XS to 3XL, or to your own size chart if you have one. Sizes 4XL and above add 10% to the garment price.",
+  },
+  {
+    q: "Will you keep my designs private?",
+    a: "Yes. Your artwork and tech packs are only used for your orders, and we are happy to sign an NDA before you share new designs.",
+  },
+];
+
 const SHARED_RELATED_US = [
   { label: "Manufacturing for US brands", href: "/manufacturers-usa" },
   { label: "US import duty on clothing from Pakistan", href: "/journal/us-import-duty-on-clothing-from-pakistan" },
@@ -123,7 +152,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
           q: "Is screen printing better than DTF?",
           a: "For the same design across a full order with a few solid colours, yes: it is thicker, more durable and cheaper per piece. For detailed full-colour art or many small designs, DTF is the better choice.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Puff printing", href: "/services/puff-printing" },
@@ -210,7 +239,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
           q: "Can I mix puff and flat colours in one design?",
           a: "Yes. A common setup is a flat-printed graphic with a puff logo or wordmark on top.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Screen printing", href: "/services/custom-screen-printing" },
@@ -307,7 +336,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
           q: "How much does a sublimated uniform cost?",
           a: "A sublimated soccer kit (jersey and shorts) starts from $17.22 per set at 300+ pieces, and a basketball uniform from $18.86 per set. See the price table above for other sports.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Sportswear & teamwear", href: "/products/sportswear-teamwear" },
@@ -404,7 +433,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
           q: "What is the minimum order for embroidered caps or polos?",
           a: "30 pieces per design. Caps can be mixed across colours of the same style.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Custom patches", href: "/services/custom-patches" },
@@ -488,7 +517,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
           q: "How long do varsity jackets take?",
           a: "Bulk production takes about 4–6 weeks after you approve the sample, then the order ships to your US address.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Embroidery", href: "/services/custom-embroidery" },
@@ -563,10 +592,14 @@ export const DECORATION_SERVICES: DecorationService[] = [
           a: "Patches are made with your garment order, so the minimum is 30 pieces per design of the garment.",
         },
         {
+          q: "Can you match patch colours to my brand?",
+          a: "Yes. Send your Pantone codes. Embroidered and woven patches are matched to the nearest thread colours, and rubber PVC patches are mixed to your Pantone shades.",
+        },
+        {
           q: "Can patches go on caps and beanies?",
           a: "Yes. Rubber, woven and embroidered patches are all popular on caps and beanies.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Chenille & tackle twill", href: "/services/chenille-tackle-twill" },
@@ -652,10 +685,14 @@ export const DECORATION_SERVICES: DecorationService[] = [
           a: "Yes. That is where DTF shines. The 30-piece minimum applies to the garment style, and designs can vary within it.",
         },
         {
+          q: "What file should I send for DTF printing?",
+          a: "A PNG with a transparent background at the final print size and 300 dpi, or a vector file. If you only have a lower-resolution image, send it and we will tell you whether it will print sharply.",
+        },
+        {
           q: "Is DTF the same as DTG?",
           a: "No. DTG prints ink straight into the fabric. DTF prints onto a film that is then heat-pressed on, which works on more fabric types and dark colours.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Screen printing", href: "/services/custom-screen-printing" },
@@ -730,10 +767,14 @@ export const DECORATION_SERVICES: DecorationService[] = [
           a: "Very little. The wash process pre-shrinks the fabric, and we measure after washing so the sizes match your chart.",
         },
         {
+          q: "Will every washed piece look exactly the same?",
+          a: "No, and that is part of the appeal. Each piece fades a little differently. We control the process so the whole batch matches the approved sample in overall colour and contrast.",
+        },
+        {
           q: "Can you add puff print or embroidery after washing?",
           a: "Yes. That is the most common combination for washed hoodies and tees.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Puff printing", href: "/services/puff-printing" },
@@ -806,10 +847,14 @@ export const DECORATION_SERVICES: DecorationService[] = [
           a: "Yes. Every garment gets a care and content label with \"Made in Pakistan\", as US rules require.",
         },
         {
+          q: "Do I need an RN number on my labels?",
+          a: "No. US rules ask for either your company name or an RN number on the label, along with fibre content, country of origin and care instructions. Many small brands use their registered company name. An RN number is free from the FTC if you prefer one.",
+        },
+        {
           q: "Can you apply my barcodes or marketplace labels?",
           a: "Yes. Send us your barcode or size sticker files and we apply them to each bag before cartoning. Tell us your warehouse's packing rules and we follow them.",
         },
-        US_SHIPPING_FAQ,
+        ...US_BUYER_FAQS,
       ],
       related: [
         { label: "Private label manufacturing", href: "/products/custom-manufacturing-private-label" },

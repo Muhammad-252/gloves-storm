@@ -361,7 +361,7 @@ export default function MultiStepInquiryClient({
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="w-full">
       {/* Step Indicator Header */}
       <div className="mb-8 sm:mb-10 text-center">
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-3">

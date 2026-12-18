@@ -373,7 +373,7 @@ export default function ManufacturersUkClient({
         </div>
 
         {/* FAQ Section */}
-        <div className="mb-12 sm:mb-20 lg:mb-24 max-w-4xl mx-auto">
+        <div className="mb-12 sm:mb-20 lg:mb-24">
           <div className="text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-[10px] sm:text-[11px] mb-3">
               <HelpCircle className="w-3.5 h-3.5 text-neutral-900" />
