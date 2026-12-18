@@ -18,11 +18,13 @@ const navLinks = [
     href: "/manufacturers-usa",
     hasDropdown: true,
   },
+  { name: "Team Uniforms", href: "/sports" },
   { name: "Services", href: "/services" },
   { name: "Previous Work", href: "/previous-work" },
   { name: "Pricing", href: "/pricing" },
-  { name: "About", href: "/about" },
-  { name: "Journal", href: "/journal" },
+  // Hidden between lg and xl so the single-row bar fits; still in the mobile menu and footer
+  { name: "About", href: "/about", wideOnly: true },
+  { name: "Journal", href: "/journal", wideOnly: true },
 ];
 
 // Country codes instead of flag emoji: Windows browsers show flag emoji as plain letters
@@ -203,7 +205,7 @@ export default function Navbar() {
               <span className="font-semibold tracking-[-0.03em] text-[15px] min-[380px]:text-base sm:text-[17px] text-ink leading-none truncate">
                 Gloves Storm
               </span>
-              <span className="text-[10px] sm:text-[11px] text-ink/55 mt-1 leading-none truncate">
+              <span className="text-[10px] sm:text-[11px] text-ink/55 mt-1 leading-none truncate lg:hidden xl:block">
                 Apparel manufacturer · Sialkot
               </span>
             </div>
@@ -317,6 +319,7 @@ export default function Navbar() {
                   href={link.href}
                   className={cn(
                     "text-[13.5px] font-medium tracking-[-0.01em] transition-all px-3 xl:px-3.5 py-2 rounded-full whitespace-nowrap shrink-0",
+                    link.wideOnly && "hidden xl:inline-block",
                     isActive
                       ? "text-ink bg-stone/70"
                       : "text-ink/65 hover:text-ink hover:bg-stone/50"

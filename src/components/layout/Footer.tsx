@@ -14,6 +14,7 @@ const categories = [
   { name: "Custom Manufacturing & Private Label", href: "/products/custom-manufacturing-private-label" },
   { name: "Fightwear (MMA, BJJ, Boxing)", href: "/fightwear-manufacturer" },
   { name: "Low MOQ for Startup Brands", href: "/clothing-manufacturer-for-startups" },
+  { name: "Team Uniforms by Sport", href: "/sports" },
   { name: "Printing & Embroidery Services", href: "/services" },
   { name: "All Apparel Catalog", href: "/products" },
 ];

@@ -24,7 +24,7 @@ const US_SHIPPING_FAQ = {
 };
 
 /** Questions US buyers ask on every decoration order. Facts match ORDER_TERMS in priceList.ts. */
-const US_BUYER_FAQS = [
+export const US_BUYER_FAQS = [
   US_SHIPPING_FAQ,
   {
     q: "Will I pay import duty when the order arrives in the US?",
