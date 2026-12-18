@@ -72,7 +72,9 @@ export default async function CertificationsStrip({ heading }: { heading?: strin
                         src={c.image_url}
                         alt={`${c.name} certificate`}
                         fill
-                        unoptimized={c.image_url.startsWith("data:")}
+                        // Served as uploaded: certificate files are already small, and this avoids
+                        // depending on Vercel's image optimizer for admin uploads.
+                        unoptimized
                         sizes="(min-width: 1024px) 240px, 50vw"
                         className="object-contain p-2"
                       />
