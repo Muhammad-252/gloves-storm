@@ -155,6 +155,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         ...US_BUYER_FAQS,
       ],
       related: [
+        { label: "Screen printed apparel", href: "/products/custom-manufacturing-private-label/custom-screen-printed-apparel" },
         { label: "Puff printing", href: "/services/puff-printing" },
         { label: "DTF printing", href: "/services/dtf-printing" },
         { label: "Streetwear & clothing", href: "/products/clothing-streetwear" },
@@ -242,6 +243,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         ...US_BUYER_FAQS,
       ],
       related: [
+        { label: "Puff printed apparel", href: "/products/custom-manufacturing-private-label/custom-puff-printed-apparel" },
         { label: "Screen printing", href: "/services/custom-screen-printing" },
         { label: "Embroidery", href: "/services/custom-embroidery" },
         { label: "Acid wash & garment dye", href: "/services/acid-wash-garment-dye" },
@@ -339,6 +341,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         ...US_BUYER_FAQS,
       ],
       related: [
+        { label: "Sublimated apparel", href: "/products/custom-manufacturing-private-label/custom-sublimation-apparel" },
         { label: "Sportswear & teamwear", href: "/products/sportswear-teamwear" },
         { label: "Custom team uniforms guide", href: "/journal/custom-team-uniforms-manufacturer-usa-guide" },
         { label: "How much do team uniforms cost?", href: "/journal/how-much-do-custom-team-uniforms-cost" },
@@ -436,6 +439,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         ...US_BUYER_FAQS,
       ],
       related: [
+        { label: "Embroidered apparel", href: "/products/custom-manufacturing-private-label/custom-embroidery-manufacturing" },
         { label: "Custom patches", href: "/services/custom-patches" },
         { label: "Puff printing", href: "/services/puff-printing" },
         { label: "Chenille & tackle twill", href: "/services/chenille-tackle-twill" },
@@ -695,6 +699,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         ...US_BUYER_FAQS,
       ],
       related: [
+        { label: "DTF printed apparel", href: "/products/custom-manufacturing-private-label/custom-dtf-printed-apparel" },
         { label: "Screen printing", href: "/services/custom-screen-printing" },
         { label: "Sublimation printing", href: "/services/dye-sublimation-printing" },
         { label: "Low MOQ for startup brands", href: "/clothing-manufacturer-for-startups" },
@@ -857,6 +862,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         ...US_BUYER_FAQS,
       ],
       related: [
+        { label: "Labels & hang tags product page", href: "/products/custom-manufacturing-private-label/custom-labels-and-hang-tags" },
         { label: "Private label manufacturing", href: "/products/custom-manufacturing-private-label" },
         { label: "Private label clothing guide", href: "/journal/private-label-clothing-manufacturer-guide" },
         { label: "Custom patches", href: "/services/custom-patches" },

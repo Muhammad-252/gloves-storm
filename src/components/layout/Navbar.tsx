@@ -10,6 +10,7 @@ import GooeyButton from "../ui/GooeyButton";
 import MegaMenu from "./MegaMenu";
 import { Category } from "@/types/database";
 import InteractiveRfqModal from "../ui/InteractiveRfqModal";
+import { PRODUCT_TYPES } from "@/lib/data/productTypes";
 
 const navLinks = [
   { name: "Products", href: "/products", hasMegaMenu: true },
@@ -440,19 +441,14 @@ export default function Navbar() {
                     → Browse All Products Catalog
                   </Link>
                   <div className="grid grid-cols-1 gap-1 max-h-56 overflow-y-auto pt-1">
-                    {categories.map((cat) => (
+                    {PRODUCT_TYPES.map((type) => (
                       <Link
-                        key={cat.id}
-                        href={`/products/${cat.slug}`}
+                        key={type.id}
+                        href={type.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className="text-xs font-medium text-neutral-700 hover:text-black py-2 px-3 rounded-lg hover:bg-neutral-50 flex items-center justify-between min-h-[38px] transition-colors"
                       >
-                        <span>{cat.name}</span>
-                        {cat.menu_badge && (
-                          <span className="text-[9px] font-mono bg-black text-[#FFB900] px-2 py-0.5 rounded font-bold">
-                            {cat.menu_badge}
-                          </span>
-                        )}
+                        <span>{type.name}</span>
                       </Link>
                     ))}
                   </div>

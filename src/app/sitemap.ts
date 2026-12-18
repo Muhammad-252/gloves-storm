@@ -3,6 +3,7 @@ import { getProducts, getBlogPosts } from "@/lib/data/store";
 import { getDbCategories } from "@/lib/data/fileDb";
 import { DECORATION_SERVICES } from "@/lib/data/decorationServices";
 import { SPORT_PAGES } from "@/lib/data/sportsUniforms";
+import { COLLECTION_PAGES } from "@/lib/data/productTypes";
 
 // Keep in sync with the same constant in /api/categories and /api/products
 const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
@@ -59,6 +60,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/services`, lastModified: SERVICES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     ...DECORATION_SERVICES.map((s) => ({
       url: `${baseUrl}/services/${s.slug}`,
+      lastModified: SERVICES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    // Product type collections (group existing product pages; product URLs unchanged)
+    ...COLLECTION_PAGES.map((t) => ({
+      url: `${baseUrl}/collections/${t.id}`,
       lastModified: SERVICES_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
