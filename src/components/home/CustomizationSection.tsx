@@ -173,9 +173,12 @@ export default function CustomizationSection() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-neutral-100">
-                <span className="text-xs text-neutral-500">
-                  All techniques available on direct OEM orders
-                </span>
+                <Link
+                  href="/services"
+                  className="text-xs text-neutral-600 underline underline-offset-4 hover:text-neutral-950"
+                >
+                  See all printing &amp; embroidery services
+                </Link>
                 <GooeyButton
                   href="/contact"
                   variant="gold-solid"

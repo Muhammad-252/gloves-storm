@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getProducts, getBlogPosts } from "@/lib/data/store";
 import { getDbCategories } from "@/lib/data/fileDb";
+import { DECORATION_SERVICES } from "@/lib/data/decorationServices";
 
 // Keep in sync with the same constant in /api/categories and /api/products
 const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
@@ -8,6 +9,7 @@ const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
 // Bump when the content of the core pages listed below changes. Reporting a new
 // date on every request teaches Google to ignore lastmod.
 const CORE_PAGES_UPDATED = new Date("2026-12-10");
+const SERVICES_UPDATED = new Date("2026-12-18");
 
 export const revalidate = 3600; // Pick up new products and journal posts within an hour
 
@@ -52,6 +54,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Niche landing pages
     { url: `${baseUrl}/fightwear-manufacturer`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/clothing-manufacturer-for-startups`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    // Printing, embroidery and finishing service pages
+    { url: `${baseUrl}/services`, lastModified: SERVICES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    ...DECORATION_SERVICES.map((s) => ({
+      url: `${baseUrl}/services/${s.slug}`,
+      lastModified: SERVICES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     // Location-targeted landing pages (high commercial value)
     { url: `${baseUrl}/manufacturers-usa`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
     { url: `${baseUrl}/manufacturers-uk`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
