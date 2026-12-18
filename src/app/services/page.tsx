@@ -57,8 +57,8 @@ export default function ServicesHubPage() {
     <div className="flex flex-col min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-[11px] text-neutral-500 mb-5">
             <Link href="/" className="hover:text-neutral-900">Home</Link>
             <span className="mx-1.5">/</span>
@@ -96,8 +96,8 @@ export default function ServicesHubPage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <section className="py-10 sm:py-14 border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {DECORATION_SERVICES.map((s) => (
             <Link
               key={s.slug}
@@ -114,16 +114,16 @@ export default function ServicesHubPage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-10 sm:py-14 border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">Decoration prices</h2>
           <p className="text-sm text-neutral-600 mb-6">
             Added to the garment price, in USD, from our 2026–27 price list. Most garments already include one print or
             embroidery.
           </p>
-          <div className="rounded-2xl border border-neutral-200 bg-white divide-y divide-neutral-100">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {DECORATION_ADD_ONS.map((a) => (
-              <div key={a.name} className="flex items-center justify-between gap-4 py-3 px-4 text-sm">
+              <div key={a.name} className="flex items-center justify-between gap-4 py-4 px-4 text-sm rounded-2xl border border-neutral-200 bg-white">
                 <span className="text-neutral-800">{a.name}</span>
                 <span className="font-semibold text-neutral-900 whitespace-nowrap">{a.price}</span>
               </div>

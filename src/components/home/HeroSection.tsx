@@ -97,7 +97,7 @@ export default function HeroSection() {
         </div>
 
         {/* ─── Hero content ─── */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-8 sm:pb-10 lg:pb-12">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-8 sm:pb-10 lg:pb-12">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
             <div className="max-w-4xl">
               <span className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] font-medium text-white/75 mb-5 sm:mb-7">

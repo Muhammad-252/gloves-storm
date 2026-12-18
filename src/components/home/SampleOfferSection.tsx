@@ -4,8 +4,9 @@ import { SAMPLE_OFFER } from "@/lib/sampleOffer";
 
 export default function SampleOfferSection() {
   return (
-    <section aria-labelledby="sample-offer-heading" className="px-2 sm:px-3 py-8 sm:py-12">
-      <div className="max-w-7xl mx-auto rounded-[22px] sm:rounded-[28px] bg-[#FFF6DD] border border-[#FFB900]/40 overflow-hidden">
+    <section aria-labelledby="sample-offer-heading" className="py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="rounded-[22px] sm:rounded-[28px] bg-[#FFF6DD] border border-[#FFB900]/40 overflow-hidden">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10 lg:p-12">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#FFB900]/50 text-[11px] font-semibold text-neutral-900 mb-4">
@@ -68,6 +69,7 @@ export default function SampleOfferSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
