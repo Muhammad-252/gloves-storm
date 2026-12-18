@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { SiteSettings } from "@/types/database";
+import { SiteSettings, SiteCertificate } from "@/types/database";
+import ImageUploadField from "@/components/admin/ImageUploadField";
+import { getYouTubeId } from "@/lib/youtube";
 import { saveSiteSettings } from "@/lib/data/clientStore";
 import { useToast } from "@/components/ui/Toast";
 import {
@@ -17,7 +19,14 @@ import {
   EyeOff,
   AlertCircle,
   Sparkles,
+  Plus,
+  Trash2,
 } from "lucide-react";
+
+const CERTIFICATE_PRESETS: SiteCertificate[] = [
+  { name: "FBR Registered (NTN)", issuer: "Federal Board of Revenue, Pakistan", image_url: "" },
+  { name: "Sialkot Chamber of Commerce & Industry", issuer: "SCCI member", image_url: "" },
+];
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 
 interface AdminSettingsClientProps {
@@ -37,6 +46,12 @@ export default function AdminSettingsClient({ initialSettings }: AdminSettingsCl
   useEffect(() => {
     setSettings(initialSettings);
   }, [initialSettings]);
+
+  const certificates: SiteCertificate[] = settings.certificates || [];
+  const setCertificates = (next: SiteCertificate[]) => setSettings({ ...settings, certificates: next });
+  const updateCertificate = (index: number, patch: Partial<SiteCertificate>) =>
+    setCertificates(certificates.map((c, i) => (i === index ? { ...c, ...patch } : c)));
+  const videoId = getYouTubeId(settings.factory_video_url);
 
   const handleTestInstagram = async () => {
     setTestingIg(true);
@@ -449,6 +464,136 @@ export default function AdminSettingsClient({ initialSettings }: AdminSettingsCl
             </div>
           </div>
         )}
+      </div>
+
+      {/* Factory Video & Certificates */}
+      <div className="p-6 sm:p-8 bg-white border border-neutral-200 rounded-3xl shadow-sm space-y-6">
+        <div className="border-b border-neutral-100 pb-3">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#0f172a]">
+            Factory Video & Certificates
+          </h2>
+          <p className="text-[11px] text-neutral-500 mt-1">
+            Shown on the Homepage, About page and USA pages. Empty sections stay hidden on the site.
+          </p>
+        </div>
+
+        <div>
+          <label className="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1 font-semibold">
+            Factory tour video (YouTube link)
+          </label>
+          <input
+            type="text"
+            inputMode="url"
+            placeholder="https://www.youtube.com/watch?v=... or a YouTube Shorts link"
+            value={settings.factory_video_url || ""}
+            onChange={(e) => setSettings({ ...settings, factory_video_url: e.target.value })}
+            className="w-full bg-neutral-50 border border-neutral-200 focus:bg-white focus:border-amber-600 text-[#0f172a] rounded-xl px-3.5 py-2 text-xs outline-none transition-colors"
+          />
+          <p className="text-[11px] mt-1.5 text-neutral-500">
+            Upload the video to your YouTube channel first (it can be Unlisted), then paste its link here.
+            {settings.factory_video_url && !videoId && (
+              <span className="text-red-600 font-semibold"> This doesn&apos;t look like a YouTube video link.</span>
+            )}
+            {videoId && <span className="text-emerald-700 font-semibold"> Video found.</span>}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <label className="block text-[11px] uppercase tracking-wider text-neutral-600 font-semibold">
+              Registrations & certificates
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {CERTIFICATE_PRESETS.filter((p) => !certificates.some((c) => c.name === p.name)).map((p) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  onClick={() => setCertificates([...certificates, { ...p }])}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-neutral-300 hover:border-neutral-900 text-[11px] font-semibold text-neutral-800"
+                >
+                  <Plus className="w-3 h-3" />
+                  {p.name}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setCertificates([...certificates, { name: "", issuer: "", image_url: "" }])}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0f172a] text-white text-[11px] font-semibold"
+              >
+                <Plus className="w-3 h-3" />
+                Add other certificate
+              </button>
+            </div>
+          </div>
+
+          {certificates.length === 0 && (
+            <p className="text-[11px] text-neutral-500">
+              No certificates yet. Add one, upload a clear photo or scan of the certificate, then Save Settings.
+            </p>
+          )}
+
+          {certificates.map((cert, i) => (
+            <div key={i} className="p-4 rounded-2xl border border-neutral-200 bg-neutral-50/60 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1 font-semibold">
+                    Name shown on site
+                  </label>
+                  <input
+                    type="text"
+                    value={cert.name}
+                    onChange={(e) => updateCertificate(i, { name: e.target.value })}
+                    className="w-full bg-white border border-neutral-200 focus:border-amber-600 text-[#0f172a] rounded-xl px-3.5 py-2 text-xs outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1 font-semibold">
+                    Issued by
+                  </label>
+                  <input
+                    type="text"
+                    value={cert.issuer}
+                    onChange={(e) => updateCertificate(i, { issuer: e.target.value })}
+                    className="w-full bg-white border border-neutral-200 focus:border-amber-600 text-[#0f172a] rounded-xl px-3.5 py-2 text-xs outline-none"
+                  />
+                </div>
+              </div>
+              <ImageUploadField
+                value={cert.image_url}
+                onChange={(url) => updateCertificate(i, { image_url: url })}
+                label="Certificate image"
+                folder="settings"
+                helperText="Upload a photo or scan of the certificate (PNG, JPG or WEBP). Hide any private numbers you don't want public."
+              />
+              <div className="flex items-end gap-3">
+                <div className="flex-1">
+                  <label className="block text-[11px] uppercase tracking-wider text-neutral-600 mb-1 font-semibold">
+                    Verify link (optional)
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="url"
+                    placeholder="Link where buyers can check it, if there is one"
+                    value={cert.verify_url || ""}
+                    onChange={(e) => updateCertificate(i, { verify_url: e.target.value })}
+                    className="w-full bg-white border border-neutral-200 focus:border-amber-600 text-[#0f172a] rounded-xl px-3.5 py-2 text-xs outline-none"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCertificates(certificates.filter((_, j) => j !== i))}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-[11px] font-semibold"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Remove
+                </button>
+              </div>
+              {!cert.image_url && (
+                <p className="text-[11px] text-amber-700 font-semibold">Add an image, or this certificate won&apos;t be saved.</p>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Hero Headline Configuration */}

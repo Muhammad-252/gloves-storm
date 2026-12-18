@@ -336,6 +336,9 @@ export default function AboutPage() {
           </Link>
         </div>
       </div>
+
+      {/* Factory video and certificates (Admin > Settings) */}
+      <CertificationsStrip heading="Visit our Sialkot factory" />
     </div>
   );
 }

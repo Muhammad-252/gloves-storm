@@ -186,5 +186,17 @@ export interface SiteSettings {
   instagram_access_token?: string | null;
   instagram_feed_mode?: "api" | "widget" | null;
   instagram_widget_code?: string | null;
+  /** YouTube link for the factory tour video (shown on Home and About). Empty = hidden. */
+  factory_video_url?: string | null;
+  /** Registration and certificate images, managed in Admin > Settings. */
+  certificates?: SiteCertificate[] | null;
   updated_at: string;
+}
+
+export interface SiteCertificate {
+  name: string;
+  issuer: string;
+  image_url: string;
+  /** Optional link to verify the registration, e.g. the issuer's member list */
+  verify_url?: string;
 }

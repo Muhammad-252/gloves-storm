@@ -1,4 +1,7 @@
 import { Metadata } from "next";
+import Link from "next/link";
+import { CITY_PAGES } from "@/lib/data/usCities";
+import CertificationsStrip from "@/components/trust/CertificationsStrip";
 import ManufacturersUsaClient from "@/components/manufacturers/ManufacturersUsaClient";
 import { usaFaqs } from "@/lib/data/exportFaqs";
 import { BUSINESS_CONFIG } from "@/lib/business";
@@ -98,6 +101,24 @@ export default function ManufacturersUsaPage() {
           />
         }
       />
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink">Where we ship in the USA</h2>
+        <p className="mt-2 text-neutral-700 leading-relaxed max-w-2xl">
+          We deliver to every US state. These pages cover what buyers in each market order and how goods reach them.
+        </p>
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {CITY_PAGES.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/manufacturers-usa/${c.slug}`}
+              className="rounded-xl border border-line bg-white px-4 py-3 font-semibold text-ink hover:border-ink transition-colors"
+            >
+              {c.city}
+            </Link>
+          ))}
+        </div>
+      </section>
+      <CertificationsStrip heading="The factory behind your US orders" />
     </>
   );
 }

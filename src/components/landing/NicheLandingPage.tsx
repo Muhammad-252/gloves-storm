@@ -5,6 +5,7 @@ import { getCategories, getProducts } from "@/lib/data/store";
 import { SPORTSWEAR_PRICES, STREETWEAR_PRICES, PRICE_TIERS, DECORATION_ADD_ONS, unitLabel } from "@/lib/data/priceList";
 import { BUSINESS_CONFIG } from "@/lib/business";
 import SampleOfferSection from "@/components/home/SampleOfferSection";
+import CertificationsStrip from "@/components/trust/CertificationsStrip";
 
 export interface NicheLandingConfig {
   path: string;
@@ -308,6 +309,8 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
           </div>
         </section>
       )}
+
+      <CertificationsStrip />
 
       <SampleOfferSection />
 

@@ -3,6 +3,7 @@ import { getProducts, getBlogPosts } from "@/lib/data/store";
 import { getDbCategories } from "@/lib/data/fileDb";
 import { DECORATION_SERVICES } from "@/lib/data/decorationServices";
 import { SPORT_PAGES } from "@/lib/data/sportsUniforms";
+import { CITY_PAGES } from "@/lib/data/usCities";
 import { COLLECTION_PAGES } from "@/lib/data/productTypes";
 
 // Keep in sync with the same constant in /api/categories and /api/products
@@ -81,6 +82,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     // Location-targeted landing pages (high commercial value)
     { url: `${baseUrl}/manufacturers-usa`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
+    ...CITY_PAGES.map((c) => ({
+      url: `${baseUrl}/manufacturers-usa/${c.slug}`,
+      lastModified: SERVICES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     { url: `${baseUrl}/manufacturers-uk`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
     { url: `${baseUrl}/manufacturers-europe`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },
     { url: `${baseUrl}/manufacturers-germany`, lastModified: CORE_PAGES_UPDATED, changeFrequency: "monthly", priority: 0.95 },

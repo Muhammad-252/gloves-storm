@@ -7,7 +7,7 @@ interface ImageUploadFieldProps {
   value: string;
   onChange: (url: string) => void;
   label?: string;
-  folder?: "categories" | "products" | "projects" | "blog" | "general";
+  folder?: "categories" | "products" | "projects" | "blog" | "general" | "settings";
   helperText?: string;
   placeholder?: string;
 }
