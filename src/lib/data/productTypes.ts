@@ -511,6 +511,90 @@ export const PRODUCT_TYPES: ProductType[] = [
     },
   },
   {
+    id: "blank-apparel",
+    name: "Blank Apparel",
+    blurb: "Plain tees, hoodies, sweats and polos made to order",
+    href: "/collections/blank-apparel",
+    icon: "shirt",
+    productSlugs: [
+      "custom-heavyweight-t-shirts",
+      "custom-oversized-t-shirts",
+      "custom-long-sleeve-shirts",
+      "custom-polo-shirts",
+      "custom-hoodies",
+      "custom-zip-up-hoodies",
+      "custom-sweatshirts",
+      "custom-sweatpants",
+      "custom-sweatsuit-sets",
+      "custom-fleece-mesh-shorts",
+    ],
+    page: {
+      title: "Blank Apparel Manufacturer: Plain Tees, Hoodies & Sweats",
+      description:
+        "Blank T-shirts, hoodies, sweatshirts and sweatpants made to order in your fabric weight, fit and colour. Your own neck labels, MOQ 30 per style.",
+      config: {
+        eyebrow: "Blank apparel",
+        serviceName: "Blank apparel manufacturing",
+        h1: "Blank apparel made to your spec",
+        intro:
+          "Stock blanks all look the same. We cut and sew plain garments to order in Sialkot, so your blanks have the fabric weight, fit and colour you choose, with your own neck label instead of someone else's. Print or embroider them yourself, or add decoration here.",
+        highlights: [
+          "Your fabric weight, fit and colour",
+          "Your own woven neck label",
+          "MOQ 30 per style, sizes can be mixed",
+          "Samples in 5–7 days",
+        ],
+        productsHeading: "Garments we make blank",
+        priceSlugs: [],
+        addOns: ["Custom woven label"],
+        sections: [
+          {
+            heading: "Why made-to-order blanks",
+            body:
+              "Off-the-shelf blanks limit you to the colours and fits a wholesaler stocks. Made-to-order blanks let you set the fabric, GSM, fit and colour, so your products feel different from everyone else's that print on the same stock blank.",
+            bullets: [
+              "Heavyweight jersey for tees and 350–500 gsm fleece for hoodies and sweats",
+              "Boxy, oversized or regular fits, or copied from your reference garment",
+              "Dyed to your Pantone colour",
+              "Your woven neck label, care label and packaging",
+            ],
+          },
+          {
+            heading: "Pricing for blanks",
+            body:
+              "Our price list shows decorated prices, which include one print or embroidery. Blank garments are quoted on request, based on fabric, fit and quantity. Send us the styles and quantities you need and we reply with a quote.",
+          },
+          {
+            heading: "Decorate them later or here",
+            body:
+              "Order blanks to print in your own shop, or have us add screen printing, embroidery or DTF printing before they ship.",
+          },
+        ],
+        faqs: [
+          {
+            q: "Do you sell blank garments with no print?",
+            a: "Yes. We make plain garments to order in your fabric, fit and colour. They are quoted on request.",
+          },
+          {
+            q: "What is the minimum order for blanks?",
+            a: "30 pieces per style, and sizes can be mixed within those 30.",
+          },
+          {
+            q: "Can blanks have our own neck label?",
+            a: "Yes. We sew in your woven neck label and care label, so the garments carry your brand, not ours.",
+          },
+          ...US_BUYER_FAQS,
+        ],
+        related: [
+          { label: "Private label clothing", href: "/products/custom-manufacturing-private-label/private-label-clothing-manufacturing" },
+          { label: "Custom labels & packaging", href: "/services/custom-labels-packaging" },
+          { label: "Hoodies & sweatshirts", href: "/collections/hoodies-sweatshirts" },
+          { label: "Price list", href: "/pricing" },
+        ],
+      },
+    },
+  },
+  {
     id: "custom-services",
     name: "Printing & Private Label",
     blurb: "Printing, embroidery, labels, packaging and development",
