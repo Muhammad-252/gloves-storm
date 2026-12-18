@@ -18,6 +18,7 @@ const navLinks = [
     href: "/manufacturers-usa",
     hasDropdown: true,
   },
+  { name: "Services", href: "/services" },
   { name: "Previous Work", href: "/previous-work" },
   { name: "Pricing", href: "/pricing" },
   { name: "About", href: "/about" },

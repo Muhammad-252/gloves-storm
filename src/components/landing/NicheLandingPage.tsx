@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { getCategories, getProducts } from "@/lib/data/store";
-import { SPORTSWEAR_PRICES, STREETWEAR_PRICES, PRICE_TIERS, unitLabel } from "@/lib/data/priceList";
+import { SPORTSWEAR_PRICES, STREETWEAR_PRICES, PRICE_TIERS, DECORATION_ADD_ONS, unitLabel } from "@/lib/data/priceList";
 import { BUSINESS_CONFIG } from "@/lib/business";
 import SampleOfferSection from "@/components/home/SampleOfferSection";
 
@@ -21,6 +21,14 @@ export interface NicheLandingConfig {
   sections: { heading: string; body: string; bullets?: string[] }[];
   faqs: { q: string; a: string }[];
   related: { label: string; href: string }[];
+  /** Middle breadcrumb, e.g. the services hub */
+  breadcrumbParent?: { label: string; href: string };
+  /** Decoration add-on rows to show, matched by the start of their name in DECORATION_ADD_ONS */
+  addOns?: string[];
+  /** Optional comparison table, e.g. this method against others */
+  comparison?: { heading: string; intro?: string; columns: string[]; rows: string[][] };
+  /** When set, adds Service structured data aimed at US buyers */
+  serviceName?: string;
 }
 
 const SITE = "https://www.glovesstorm.com";
@@ -38,16 +46,38 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
     item.slugs.some((s) => config.priceSlugs.includes(s))
   );
 
+  const addOnRows = (config.addOns ?? [])
+    .map((name) => DECORATION_ADD_ONS.find((a) => a.name.startsWith(name)))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+  const crumbs = [
+    { name: "Home", item: SITE },
+    ...(config.breadcrumbParent
+      ? [{ name: config.breadcrumbParent.label, item: `${SITE}${config.breadcrumbParent.href}` }]
+      : []),
+    { name: config.eyebrow, item: `${SITE}${config.path}` },
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-          { "@type": "ListItem", position: 2, name: config.h1, item: `${SITE}${config.path}` },
-        ],
+        itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })),
       },
+      ...(config.serviceName
+        ? [
+            {
+              "@type": "Service",
+              name: config.serviceName,
+              serviceType: config.serviceName,
+              description: config.intro,
+              url: `${SITE}${config.path}`,
+              provider: { "@type": "Organization", name: BUSINESS_CONFIG.name, url: SITE },
+              areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Place", name: "Worldwide" }],
+            },
+          ]
+        : []),
       {
         "@type": "FAQPage",
         mainEntity: config.faqs.map((f) => ({
@@ -69,6 +99,14 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
           <nav aria-label="Breadcrumb" className="text-[11px] text-neutral-500 mb-5">
             <Link href="/" className="hover:text-neutral-900">Home</Link>
             <span className="mx-1.5">/</span>
+            {config.breadcrumbParent && (
+              <>
+                <Link href={config.breadcrumbParent.href} className="hover:text-neutral-900">
+                  {config.breadcrumbParent.label}
+                </Link>
+                <span className="mx-1.5">/</span>
+              </>
+            )}
             <span className="text-neutral-800">{config.eyebrow}</span>
           </nav>
           <span className="inline-flex items-center gap-2 text-xs font-medium text-neutral-600 mb-4">
@@ -190,6 +228,30 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
         </section>
       )}
 
+      {/* Decoration add-on prices */}
+      {addOnRows.length > 0 && (
+        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">What it costs</h2>
+            <p className="text-sm text-neutral-600 mb-6">
+              Added to the garment price, in USD, from our 2026–27 price list. Most garments already include one print or
+              embroidery, so you only pay these for extra placements or upgrades.
+            </p>
+            <div className="rounded-2xl border border-neutral-200 bg-white divide-y divide-neutral-100">
+              {addOnRows.map((a) => (
+                <div key={a.name} className="flex items-center justify-between gap-4 py-3 px-4 text-sm">
+                  <span className="text-neutral-800">{a.name}</span>
+                  <span className="font-semibold text-neutral-900 whitespace-nowrap">{a.price}</span>
+                </div>
+              ))}
+            </div>
+            <Link href="/pricing" className="inline-block mt-4 text-xs font-medium underline underline-offset-4 text-neutral-700 hover:text-neutral-950">
+              Full price list and order terms
+            </Link>
+          </div>
+        </section>
+      )}
+
       {/* Content sections */}
       <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
         <div className="max-w-3xl mx-auto space-y-10">
@@ -211,6 +273,37 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
           ))}
         </div>
       </section>
+
+      {config.comparison && (
+        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-t border-line">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">{config.comparison.heading}</h2>
+            {config.comparison.intro && <p className="text-sm text-neutral-600 mb-6">{config.comparison.intro}</p>}
+            <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+              <table className="w-full text-left text-xs sm:text-sm min-w-[560px]">
+                <thead className="bg-neutral-50 text-neutral-600">
+                  <tr>
+                    {config.comparison.columns.map((c) => (
+                      <th key={c} className="py-3 px-4 font-medium">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-100">
+                  {config.comparison.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, i) => (
+                        <td key={i} className={i === 0 ? "py-3 px-4 font-medium text-neutral-900" : "py-3 px-4 text-neutral-800"}>
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
 
       <SampleOfferSection />
 
