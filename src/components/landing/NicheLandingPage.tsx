@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { getCategories, getProducts } from "@/lib/data/store";
 import { SPORTSWEAR_PRICES, STREETWEAR_PRICES, PRICE_TIERS, DECORATION_ADD_ONS, unitLabel } from "@/lib/data/priceList";
 import { BUSINESS_CONFIG } from "@/lib/business";
+import { LANDING_CARD_IMAGES } from "@/lib/data/landingCardImages";
 import SampleOfferSection from "@/components/home/SampleOfferSection";
 import CertificationsStrip from "@/components/trust/CertificationsStrip";
 
@@ -42,6 +43,9 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
   const cards = config.productSlugs
     .map((slug) => products.find((p) => p.slug === slug && p.is_active))
     .filter((p): p is NonNullable<typeof p> => Boolean(p && categorySlugById.get(p.category_id)));
+
+  // Sport and service pages show their own photo on each card; other pages use the product's photo.
+  const cardImages = LANDING_CARD_IMAGES[config.path] ?? {};
 
   const priceRows = allPriceItems.filter((item) =>
     item.slugs.some((s) => config.priceSlugs.includes(s))
@@ -159,7 +163,10 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
               {cards.map((p) => {
-                const img = p.images?.[0];
+                const own = p.images?.[0];
+                const img = cardImages[p.slug]
+                  ? { image_url: cardImages[p.slug].src, alt_text: cardImages[p.slug].alt }
+                  : own;
                 return (
                   <Link
                     key={p.id}
