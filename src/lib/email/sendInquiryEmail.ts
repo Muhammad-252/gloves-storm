@@ -340,7 +340,7 @@ export async function sendInquiryNotificationEmail(
 
   // 3. Automated Webhook / FormSubmit fallback to guarantee delivery to glovesstorm@gmail.com
   try {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://glovesstorm.com";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.glovesstorm.com";
     const customSpecsSummary = inquiry.customization_details
       ? Object.entries(inquiry.customization_details)
           .map(([k, v]) => `${k}: ${v}`)

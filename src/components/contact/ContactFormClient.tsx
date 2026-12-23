@@ -55,7 +55,7 @@ export default function ContactFormClient({ categories }: ContactFormClientProps
         message: formData.message,
         tech_pack_url: formData.tech_pack_url || null,
         reference_files: [],
-      });
+      }, "contact_form");
 
       // Reset form field values immediately after submission
       resetForm();

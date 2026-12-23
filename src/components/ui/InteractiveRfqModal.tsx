@@ -96,7 +96,7 @@ export default function InteractiveRfqModal({
         message: `Tech Pack Inquiry: ${quantity} units @ ~$${unitPrice}/pc. Fabric: ${fabric}, Technique: ${branding}. Files attached: ${files.join(", ") || "None"}. Notes: ${notes}`,
         tech_pack_url: files.length > 0 ? files[0] : null,
         reference_files: files,
-      });
+      }, "tech_pack_rfq");
 
       // Reset form field values immediately after submission
       resetFields();

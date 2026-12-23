@@ -317,7 +317,7 @@ export default function MultiStepInquiryClient({
         brand_instagram: brandInfo.instagram || null,
         timeline: timeline,
         priority: true,
-      });
+      }, "project_inquiry");
 
       // Clear session storage payload
       if (typeof window !== "undefined") {

@@ -18,6 +18,7 @@ import CatalogDownloadSection from "@/components/trust/CatalogDownloadSection";
 import CertificationsStrip from "@/components/trust/CertificationsStrip";
 import VerifiedTestimonialsSection from "@/components/trust/VerifiedTestimonialsSection";
 import BuyerGuidesSection from "@/components/trust/BuyerGuidesSection";
+import ProductDirectorySection from "@/components/home/ProductDirectorySection";
 import type { Metadata } from "next";
 import { projectProductCard } from "@/lib/products";
 import { HOME_FAQS } from "@/lib/data/homeFaqs";
@@ -156,6 +157,11 @@ export default async function HomePage() {
       {/* 13b — BUYER GUIDES (LINKS TO THE JOURNAL) */}
       <div className="content-auto">
         <BuyerGuidesSection context="home" />
+      </div>
+
+      {/* 13c — EVERY PRODUCT, LINKED (HELPS GOOGLE FIND NEW PRODUCT PAGES) */}
+      <div className="content-auto">
+        <ProductDirectorySection categories={categories} products={products} />
       </div>
 
       {/* 14 — FAQS (FOR HUMAN BUYERS & AI SEARCH OVERVIEWS) */}
