@@ -19,13 +19,13 @@
 import fs from "fs";
 import path from "path";
 import { createClient } from "@supabase/supabase-js";
-import { SERIES, LIVE, TODAY, KNOWN_ARTICLES, render } from "./series.mjs";
+import { ALL, LIVE, TODAY, KNOWN_ARTICLES, render } from "./series.mjs";
 
 const publish = process.argv.includes("--publish");
 const previewOnly = process.argv.includes("--preview");
 
 // Preview shows every article (as it looks on TODAY); saving only touches live ones
-const rendered = (previewOnly ? SERIES : LIVE).map((a) => ({ ...a, html: render(a) }));
+const rendered = (previewOnly ? ALL : LIVE).map((a) => ({ ...a, html: render(a) }));
 if (!rendered.length) {
   console.log(`No article is due yet (today is ${TODAY}).`);
   process.exit(0);
@@ -39,7 +39,7 @@ for (const a of rendered) {
     if (!/rel="[^"]*nofollow/.test(m[0])) throw new Error(`${a.slug}: outside link without nofollow: ${href}`);
   }
   for (const m of a.html.matchAll(/href="\/journal\/([a-z0-9-]+)/g)) {
-    const known = SERIES.some((s) => s.slug === m[1]) || KNOWN_ARTICLES.includes(m[1]);
+    const known = ALL.some((s) => s.slug === m[1]) || KNOWN_ARTICLES.includes(m[1]);
     if (!known) throw new Error(`${a.slug}: unknown journal link /journal/${m[1]}`);
   }
   for (const m of a.html.matchAll(/src="(\/images\/[^"]+)"/g)) {

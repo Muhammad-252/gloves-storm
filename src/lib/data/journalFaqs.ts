@@ -974,4 +974,42 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
         "Not to sell on your own website. Most retail stores and marketplaces such as Amazon ask for GS1 UPC barcodes, one for each size and color of each style.",
     },
   ],
+  // Stand-alone hoodie post: best hoodie manufacturers for small brands
+  "best-hoodie-manufacturers-for-small-brands": [
+    {
+      question: "What is the lowest minimum for custom hoodies?",
+      answer:
+        "No-minimum services can print on their own hoodie styles one at a time. For hoodies made to your own pattern and fabric, published minimums for small-batch manufacturers often start around 30 to 50 pieces per style. Gloves Storm's minimum is 30 pieces per style, with sizes mixed.",
+    },
+    {
+      question: "What GSM is best for a streetwear hoodie?",
+      answer:
+        "Most streetwear brands want 400 GSM or heavier for a thick, structured feel, and 450 GSM and up for boxy oversized fits. For gym or layering hoodies, 280 to 350 GSM is usually more comfortable.",
+    },
+    {
+      question: "Is 80/20 cotton-poly or 100% cotton fleece better?",
+      answer:
+        "Both make good hoodies. 80/20 has slight stretch and holds its shape well, while 100% cotton feels thicker and firmer with no stretch. They look the same in photos, so compare swatches before you decide.",
+    },
+    {
+      question: "How much does a custom hoodie sample cost?",
+      answer:
+        "It varies by manufacturer and by how complex the design is. Gloves Storm's hoodie samples cost $70 to $80, including pattern, fabric, making and express courier.",
+    },
+    {
+      question: "How long does it take to make custom hoodies?",
+      answer:
+        "At Gloves Storm, a sample takes 5 to 7 days to make and 4 to 7 working days by courier to the USA. Bulk hoodie production takes 3 to 4 weeks after you approve the sample and artwork, plus shipping time.",
+    },
+    {
+      question: "Can I start without a tech pack?",
+      answer:
+        "Yes. Send a sketch, reference images or your logo, and Gloves Storm makes a free digital mockup and quote within 48 hours.",
+    },
+    {
+      question: "Will I pay import duty on hoodies made in Pakistan?",
+      answer:
+        "Hoodies imported into the USA are subject to US duties. Gloves Storm can ship door to door on DDP (delivered duty paid) terms on request, so ask when you order what the quote covers and whether any charge could apply at delivery.",
+    },
+  ],
 };

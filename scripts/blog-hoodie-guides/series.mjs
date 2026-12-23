@@ -81,8 +81,27 @@ export const SERIES = [
   },
 ];
 
+// Stand-alone articles that belong with the series but sit outside its weekly order and its
+// "part of" box. They show the series box as related reading and link into the series.
+export const EXTRA = [
+  {
+    slug: "best-hoodie-manufacturers-for-small-brands",
+    file: "scripts/blog-drafts/blog-28-best-hoodie-manufacturers-small-brands.html",
+    id: "b0000001-0000-0000-0000-000000000034",
+    publishOn: "2026-12-23",
+    extra: true,
+    short: "Best hoodie manufacturers for small brands",
+    title: "Best Hoodie Manufacturers for Small Brands (2027)",
+    seoTitle: "Best Hoodie Manufacturers for Small Brands",
+    description:
+      "Compare hoodie manufacturers for small US brands: low MOQs, fleece GSM, sample costs and shipping, with facts from each maker's own site.",
+    image: "/images/journal/hoodie-guides/hoodie-manufacturers-minimums-compared.webp",
+  },
+];
+
 export const isLive = (a) => a.publishOn <= TODAY;
-export const LIVE = SERIES.filter(isLive);
+export const ALL = [...SERIES, ...EXTRA];
+export const LIVE = ALL.filter(isLive);
 
 // Older articles the series links to (checked by publish.mjs)
 export const KNOWN_ARTICLES = [
@@ -102,6 +121,7 @@ export const KNOWN_ARTICLES = [
   "clothing-manufacturer-mistakes-startups",
   "puff-print-vs-screen-print",
   "how-long-does-a-clothing-sample-take",
+  "importing-clothing-tariffs-duties-landed-cost-guide",
 ];
 
 const LINK =
@@ -173,8 +193,12 @@ function seriesBox(currentSlug, position) {
     }
     return `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span><a href="/journal/${a.slug}" ${LINK}>${label}</a></li>`;
   }).join("\n      ");
-  const heading =
-    position === "top" ? "Part of our custom hoodie manufacturing guides" : "Keep reading: custom hoodie manufacturing";
+  const isExtra = EXTRA.some((a) => a.slug === currentSlug);
+  const heading = isExtra
+    ? "Related: our custom hoodie manufacturing guides"
+    : position === "top"
+      ? "Part of our custom hoodie manufacturing guides"
+      : "Keep reading: custom hoodie manufacturing";
   return `<div class="p-5 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
     <p class="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500 mb-3">${heading}</p>
     <ul class="space-y-2 text-sm">
@@ -189,7 +213,7 @@ export function render(article) {
   html = html.replace("{{SERIES_BOTTOM}}", seriesBox(article.slug, "bottom"));
   // Links in the text to a series article that is not live yet become plain text
   html = html.replace(/<a href="\/journal\/([a-z0-9-]+)" \{\{L\}\}>([\s\S]*?)<\/a>/g, (m, slug, text) => {
-    const target = SERIES.find((a) => a.slug === slug);
+    const target = ALL.find((a) => a.slug === slug);
     return target && !isLive(target) && target.slug !== article.slug ? text : m;
   });
   // Longest tokens first so {{TRH}} isn't eaten by {{TR}}
