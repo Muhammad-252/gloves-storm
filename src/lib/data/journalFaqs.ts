@@ -994,7 +994,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How much does a custom hoodie sample cost?",
       answer:
-        "It varies by manufacturer and by how complex the design is. Gloves Storm's hoodie samples cost $70 to $80, including pattern, fabric, making and express courier.",
+        "It varies by manufacturer and by how complex the design is. Gloves Storm's hoodie samples cost $70 to $80, including pattern, fabric, making and express courier, and the sample fee is credited against your bulk order.",
     },
     {
       question: "How long does it take to make custom hoodies?",
@@ -1009,7 +1009,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Will I pay import duty on hoodies made in Pakistan?",
       answer:
-        "Hoodies imported into the USA are subject to US duties. Gloves Storm can ship door to door on DDP (delivered duty paid) terms on request, so ask when you order what the quote covers and whether any charge could apply at delivery.",
+        "Hoodies imported into the USA are subject to US duties. Shipping to the USA is included in Gloves Storm's prices; ask when you order how import duty is handled for your shipment.",
     },
   ],
 };
