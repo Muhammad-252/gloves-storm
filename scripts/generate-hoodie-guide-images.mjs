@@ -498,6 +498,95 @@ images["us-care-label-example"] = (() => {
   return frame("A US-compliant hoodie care label", "What the FTC requires on clothing sold in the USA · example only", body, "Gloves Storm hoodie guides · not legal advice");
 })();
 
+// ------------------------------------------------------------------ 11. Best manufacturers: published minimums
+images["hoodie-manufacturers-minimums-compared"] = (() => {
+  const rows = [
+    ["Tapstitch", 0, 0, "No minimum, made to order", "Own styles only"],
+    ["Gloves Storm", 30, 30, "30 per style, sizes mixed", "Your fabric, fit and labels"],
+    ["Affix Apparel", 50, 50, "As low as 50 pieces", "Los Angeles"],
+    ["Bryden Apparel", 80, 100, "80–100 per color per design", "480–500 per order, 6 designs"],
+    ["Bomme Studio", 150, 150, "150 per style, cut and sew", "Los Angeles · 600 full package"],
+  ];
+  const left = 300;
+  const maxV = 160;
+  const scale = (W - 60 - left - 340) / maxV;
+  let body = "";
+  rows.forEach(([n, lo, hi, label, note], i) => {
+    const y = 165 + i * 82;
+    const hl = n === "Gloves Storm";
+    body += `<rect x="50" y="${y}" width="${W - 100}" height="70" rx="12" fill="${hl ? "#fff3cc" : "#fff"}" stroke="${hl ? GOLD : LINE}" stroke-width="${hl ? 2.5 : 1.5}"/>`;
+    body += t(74, y + 43, n, 22, { bold: true });
+    if (hi > 0) {
+      body += `<rect x="${left}" y="${y + 22}" width="${lo * scale}" height="26" rx="5" fill="${hl ? GOLD : GREY}"/>`;
+      if (hi > lo) body += `<rect x="${left + lo * scale}" y="${y + 22}" width="${(hi - lo) * scale}" height="26" rx="0" fill="${hl ? GOLD : GREY}" opacity="0.5"/>`;
+    } else {
+      body += `<circle cx="${left + 8}" cy="${y + 35}" r="8" fill="${GREY}"/>`;
+    }
+    const tx = left + Math.max(hi, 2) * scale + 18;
+    body += t(tx, y + 32, label, 17, { bold: true });
+    body += t(tx, y + 55, note, 15, { fill: MUTED });
+  });
+  body += t(60, H - 76, "Published minimums from each company's own website, checked December 23, 2026. Confirm before ordering.", 15, { fill: MUTED });
+  return frame("Hoodie manufacturers for small brands: published minimums", "Pieces per style or design · bar length to scale", body, "Gloves Storm hoodie guides");
+})();
+
+// ------------------------------------------------------------------ 12. Best manufacturers: oz to GSM
+images["hoodie-oz-to-gsm"] = (() => {
+  const rows = [8, 9, 10, 11, 12, 13, 14, 15, 16];
+  const left = 150;
+  const bw = (W - 120 - left + 60) / rows.length - 14;
+  const base = 530;
+  const sc = 0.58;
+  let body = "";
+  const band = (from, to, label, color) => {
+    const x1 = left + (from - 8) * (bw + 14);
+    const x2 = left + (to - 8) * (bw + 14) + bw;
+    return `<rect x="${x1 - 6}" y="140" width="${x2 - x1 + 12}" height="34" rx="8" fill="${color}"/>${t((x1 + x2) / 2, 163, label, 17, { bold: true, anchor: "middle" })}`;
+  };
+  body += band(8, 9, "Midweight", "#e9e6df");
+  body += band(10, 12, "All-season", "#e9e6df");
+  body += band(13, 16, "Heavyweight", "#fff3cc");
+  rows.forEach((oz, i) => {
+    const gsm = Math.round(oz * 33.906);
+    const x = left + i * (bw + 14);
+    const h = gsm * sc;
+    const hl = oz >= 13;
+    body += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="6" fill="${hl ? GOLD : GREY}"/>`;
+    body += t(x + bw / 2, base - h - 10, `${gsm}`, 18, { bold: true, anchor: "middle" });
+    body += t(x + bw / 2, base + 28, `${oz} oz`, 18, { anchor: "middle" });
+  });
+  body += t(60, base - 6, "GSM", 17, { bold: true, fill: MUTED });
+  body += t(60, base + 28, "oz/yd²", 17, { bold: true, fill: MUTED });
+  body += t(60, base + 70, "GSM ≈ ounces per square yard × 34. A 14 oz fleece is about 475 GSM.", 18, { fill: MUTED });
+  return frame("Hoodie fabric weight: ounces to GSM", "US blank brands list oz per square yard; factories quote grams per square meter", body, "Gloves Storm hoodie guides");
+})();
+
+// ------------------------------------------------------------------ 13. Best manufacturers: checklist
+images["hoodie-manufacturer-checklist"] = (() => {
+  const items = [
+    ["Minimum order", "Per style, per color and per order? Sizes mixed?"],
+    ["Fabric", "GSM, cotton/poly mix, fleece or French terry, swatches"],
+    ["Sample", "Cost, days to make, courier time, credited to bulk?"],
+    ["Decoration", "Embroidery, print and labels done in-house or sent out?"],
+    ["Shipping", "Courier or sea, DDP or not, what the quote covers"],
+    ["Approvals", "Mockup, sample photos and bulk photos before you pay"],
+  ];
+  const cw = (W - 120 - 30) / 2;
+  let body = "";
+  items.forEach(([h, d], i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const x = 60 + col * (cw + 30);
+    const y = 150 + row * 132;
+    body += `<rect x="${x}" y="${y}" width="${cw}" height="112" rx="16" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>`;
+    body += `<rect x="${x + 22}" y="${y + 28}" width="40" height="40" rx="9" fill="${INK}"/>`;
+    body += `<path d="M ${x + 31},${y + 48} l 8,9 l 15,-18" fill="none" stroke="${GOLD}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    body += t(x + 80, y + 50, `${i + 1}. ${h}`, 23, { bold: true });
+    body += t(x + 80, y + 82, d, 16, { fill: MUTED });
+  });
+  return frame("6 things to check before you choose a hoodie manufacturer", "Get each answer in writing before you pay a deposit", body, "Gloves Storm hoodie guides");
+})();
+
 for (const [name, svg] of Object.entries(images)) {
   const file = path.join(OUT, `${name}.webp`);
   await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(file);
