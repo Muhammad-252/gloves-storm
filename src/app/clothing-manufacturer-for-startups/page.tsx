@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NicheLandingPage, { type NicheLandingConfig } from "@/components/landing/NicheLandingPage";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export const revalidate = 3600;
 
@@ -63,7 +64,7 @@ const config: NicheLandingConfig = {
     {
       heading: "How your first order works",
       body:
-        "Send us what you have: a sketch, a reference photo or a tech pack. We confirm fabric weight, fit and decoration, then make your sample in 5–7 working days and courier it to you. After you approve it, bulk production usually takes 2–6 weeks depending on the product, then ships by DHL or FedEx in 4–7 working days. DDP door-to-door delivery can be quoted on request.",
+        `Send us what you have: a sketch, a reference photo or a tech pack. We confirm fabric weight, fit and decoration, then make your sample in 5–7 working days and courier it to you. After you approve it, bulk production usually takes 2–6 weeks depending on the product, then ships by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}. DDP door-to-door delivery can be quoted on request.`,
       bullets: [
         "Step 1: send your design and quantities",
         "Step 2: approve a quote and pay for the sample",
@@ -96,7 +97,7 @@ const config: NicheLandingConfig = {
     },
     {
       q: "Do you ship to the USA, UK and Europe?",
-      a: "Yes. Orders ship by DHL or FedEx in 4–7 working days, and we can quote DDP delivery with duties handled.",
+      a: `Yes. Orders ship by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, and we can quote DDP delivery with duties handled.`,
     },
   ],
   related: [

@@ -19,6 +19,13 @@ export const BUSINESS_CONFIG = {
   bulkLeadTime: "2–6 weeks",
   bulkDaysShort: "2–6 weeks",
 
+  // Shipping transit times. Every page should read these instead of writing its own figures.
+  // TODO-CONFIRM: sea figure awaiting owner confirmation (site showed both 22–26 and 24–32 days)
+  airTransit: "4–7 working days", // DHL / FedEx / air express, door to door
+  airTransitShort: "4–7 days",
+  seaTransit: "22–26 days", // sea freight, port to port
+  seaTransitShort: "22–26 days",
+
   // Contact Information
   // TODO-CONFIRM: Switch to a domain address (e.g. sales@glovesstorm.com) once that mailbox exists.
   // Inquiry notifications are delivered separately (see lib/email/sendInquiryEmail.ts).
@@ -31,16 +38,17 @@ export const BUSINESS_CONFIG = {
     "https://wa.me/923417146935?text=Hi%20Gloves%20Storm%2C%20I'm%20interested%20in%20custom%20manufacturing%20and%20would%20like%20to%20discuss%20a%20project.",
 
   // Physical Factory Location
+  // Matches the address saved in Admin > Settings (shown in the footer and contact page).
   address: {
-    street: "Industrial Estate",
+    street: "Doburji Araiyan Rd, Neka Pura",
     city: "Sialkot",
     state: "Punjab",
     region: "Punjab",
     postalCode: "51310",
     country: "PK",
     countryName: "Pakistan",
-    full: "Industrial Estate, Sialkot 51310, Punjab, Pakistan",
-    mapUrl: "https://maps.google.com/?q=Sialkot+Industrial+Estate",
+    full: "Doburji Araiyan Rd, Neka Pura, Sialkot 51310, Punjab, Pakistan",
+    mapUrl: "https://maps.google.com/?q=Doburji+Araiyan+Rd%2C+Neka+Pura%2C+Sialkot+51310",
   },
 
   // Operating Hours

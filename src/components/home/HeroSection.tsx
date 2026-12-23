@@ -52,7 +52,7 @@ export default function HeroSection() {
     { value: `${BUSINESS_CONFIG.moq} pcs`, label: "Minimum per style" },
     { value: BUSINESS_CONFIG.samplingDaysShort, label: "Physical samples" },
     { value: "AQL 2.5", label: "Pre-shipment inspection" },
-    { value: "4–7 days", label: "Courier to USA, UK & EU" },
+    { value: BUSINESS_CONFIG.airTransitShort, label: "Courier to USA, UK & EU" },
   ];
 
   return (

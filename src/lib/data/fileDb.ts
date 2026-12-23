@@ -617,7 +617,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   email: "glovesstorm@gmail.com",
   phone: "+923417146935",
   whatsapp: "+923417146935",
-  address: "Industrial Estate, Sialkot 51310, Punjab, Pakistan",
+  address: "Doburji Araiyan Rd, Neka Pura, Sialkot, 51310",
   instagram: "https://www.instagram.com/glovesstorm/",
   facebook: "https://facebook.com/glovesstorm",
   linkedin: "https://www.linkedin.com/company/gloves-storm/",

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import StaticMapFallback from "./StaticMapFallback";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 const InteractiveGlobe = dynamic(() => import("./InteractiveGlobe"), {
   ssr: false,
@@ -56,7 +57,7 @@ export default function GlobalReachSection() {
               </div>
               <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-black/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
                 <span className="text-xl sm:text-2xl md:text-3xl font-black text-[#1A1A1A] font-mono block mb-0.5 sm:mb-1">
-                  4–7 Days
+                  {BUSINESS_CONFIG.airTransitShort}
                 </span>
                 <span className="text-[11px] sm:text-xs text-[#6B7280] font-medium leading-tight block">
                   Air Express DDP to USA &amp; UK

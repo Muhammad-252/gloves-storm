@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NicheLandingPage, { type NicheLandingConfig } from "@/components/landing/NicheLandingPage";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export const revalidate = 3600;
 
@@ -66,7 +67,7 @@ const config: NicheLandingConfig = {
     {
       heading: "From design to your first delivery",
       body:
-        "Send artwork, a reference photo or a full tech pack. We confirm fabric, sizes and decoration, make your sample in 5–7 working days and courier it to you. Once you approve fit and print, bulk production usually takes 2–3 weeks, then ships by DHL or FedEx in 4–7 working days. Door-to-door DDP delivery can be quoted on request.",
+        `Send artwork, a reference photo or a full tech pack. We confirm fabric, sizes and decoration, make your sample in 5–7 working days and courier it to you. Once you approve fit and print, bulk production usually takes 2–3 weeks, then ships by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}. Door-to-door DDP delivery can be quoted on request.`,
     },
     {
       heading: "Who we work with",
@@ -93,7 +94,7 @@ const config: NicheLandingConfig = {
     },
     {
       q: "How long does a fightwear order take?",
-      a: "Samples take 5–7 working days. After you approve the sample, bulk production usually takes 2–3 weeks, plus 4–7 working days by express courier.",
+      a: `Samples take 5–7 working days. After you approve the sample, bulk production usually takes 2–3 weeks, plus ${BUSINESS_CONFIG.airTransit} by express courier.`,
     },
   ],
   related: [

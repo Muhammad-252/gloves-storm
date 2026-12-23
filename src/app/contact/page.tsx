@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin, Globe, ShieldCheck, Clock, MessageSquare, Loader2 
 import SocialLinks from "@/components/ui/SocialLinks";
 import { getPublicSiteSettings, mapsHref, telHref, whatsappHref } from "@/lib/siteSettings";
 import type { Metadata } from "next";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Get Custom Apparel Manufacturing Quote",
@@ -69,16 +70,17 @@ export default async function ContactPage() {
           "Connect directly with GLOVES STORM factory engineers in Sialkot, Pakistan. Submit CAD tech packs, request rapid prototyping samples, and get bulk pricing.",
         mainEntity: {
           "@type": "Organization",
-          name: "GLOVES STORM",
+          "@id": "https://www.glovesstorm.com/#organization",
+          name: BUSINESS_CONFIG.name,
           telephone: settings.phone,
           email: settings.email,
           address: {
             "@type": "PostalAddress",
-            streetAddress: "Industrial Estate",
-            addressLocality: "Sialkot",
-            addressRegion: "Punjab",
-            postalCode: "51310",
-            addressCountry: "PK",
+            streetAddress: BUSINESS_CONFIG.address.street,
+            addressLocality: BUSINESS_CONFIG.address.city,
+            addressRegion: BUSINESS_CONFIG.address.region,
+            postalCode: BUSINESS_CONFIG.address.postalCode,
+            addressCountry: BUSINESS_CONFIG.address.country,
           },
         },
       },

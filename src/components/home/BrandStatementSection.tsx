@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import GooeyButton from "../ui/GooeyButton";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 const preProductionStages = [
   {
@@ -66,17 +67,17 @@ const productionStages = [
     description:
       "Computerized Gerber laser spreading, master Juki 4-needle stitching lines, and Italian digital dye sublimation running at volume.",
     deliverables: ["Laser Cut Precision", "Reinforced Seam Thread", "Sublimation / Screen Print"],
-    timeline: "Scalable • 50–50k Pcs",
+    timeline: `From ${BUSINESS_CONFIG.moqShort} per style`,
   },
   {
     step: "06",
     name: "Triple-Point Quality Control",
-    phase: "Zero-Defect Audit",
+    phase: "Pre-Shipment Audit",
     icon: ShieldCheck,
     description:
       "In-line needle detection, pull-force hardware testing, color fastness checks, and AQL 2.5 dimensional verification before packing.",
-    deliverables: ["AQL 2.5 Standard", "Needle Detection", "Defect-Free Guarantee"],
-    timeline: "100% Inspected",
+    deliverables: ["AQL 2.5 Standard", "Needle Detection", "Pre-Shipment Inspection"],
+    timeline: "Checked Before Packing",
   },
   {
     step: "07",
@@ -86,7 +87,7 @@ const productionStages = [
     description:
       "Custom woven damask neck labels, soft-touch matte hang tags, barcoded frosted zip bags, and door-to-door air or ocean dispatch.",
     deliverables: ["Custom Hang Tags", "Frosted Zip Bags", "Door-to-Door Air/Sea"],
-    timeline: "Air: 3–6d • Sea: 24–32d",
+    timeline: `Air: ${BUSINESS_CONFIG.airTransitShort} • Sea: ${BUSINESS_CONFIG.seaTransitShort}`,
   },
 ];
 
@@ -111,7 +112,7 @@ export default function BrandStatementSection() {
             </h2>
 
             <p className="text-xs sm:text-base lg:text-lg text-[#6B7280] leading-relaxed max-w-2xl">
-              GLOVES STORM provides comprehensive turnkey OEM/ODM manufacturing and export for sports brands, athletic clubs, and designer streetwear labels worldwide. We combine precision textile engineering with automated industrial machinery to guarantee consistent, defect-free apparel production.
+              GLOVES STORM provides comprehensive turnkey OEM/ODM manufacturing and export for sports brands, athletic clubs, and designer streetwear labels worldwide. We combine precision textile engineering with automated industrial machinery to keep every production run consistent.
             </p>
           </div>
 

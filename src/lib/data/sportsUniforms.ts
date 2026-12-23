@@ -1,5 +1,6 @@
 import type { NicheLandingConfig } from "@/components/landing/NicheLandingPage";
 import { US_BUYER_FAQS } from "@/lib/data/decorationServices";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 /**
  * Sport uniform hub pages, served at /sports/[slug]. Each one targets "custom X uniforms"
@@ -34,7 +35,7 @@ const TEAM_FAQS = [
   },
   {
     q: "Our season starts soon. Can you hit our deadline?",
-    a: "Tell us your date when you ask for a quote. A typical order takes about 5–7 working days for the sample, 2–3 weeks for production after approval, and 4–7 working days by courier to the US. Plan for about 5–6 weeks in total.",
+    a: `Tell us your date when you ask for a quote. A typical order takes about 5–7 working days for the sample, 2–3 weeks for production after approval, and ${BUSINESS_CONFIG.airTransit} by courier to the US. Plan for about 5–6 weeks in total.`,
   },
 ];
 
