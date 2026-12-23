@@ -19,6 +19,13 @@ export const BUSINESS_CONFIG = {
   bulkLeadTime: "2–6 weeks",
   bulkDaysShort: "2–6 weeks",
 
+  // Shipping transit times. Every page should read these instead of writing its own figures.
+  // TODO-CONFIRM: sea figure awaiting owner confirmation (site showed both 22–26 and 24–32 days)
+  airTransit: "4–7 working days", // DHL / FedEx / air express, door to door
+  airTransitShort: "4–7 days",
+  seaTransit: "22–26 days", // sea freight, port to port
+  seaTransitShort: "22–26 days",
+
   // Contact Information
   // TODO-CONFIRM: Switch to a domain address (e.g. sales@glovesstorm.com) once that mailbox exists.
   // Inquiry notifications are delivered separately (see lib/email/sendInquiryEmail.ts).
