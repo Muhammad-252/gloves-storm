@@ -5,6 +5,74 @@ export interface JournalFaqItem {
 }
 
 export const journalFaqs: Record<string, JournalFaqItem[]> = {
+  // Best fight shorts manufacturers (scripts/blog-best-manufacturers)
+  "best-fight-shorts-manufacturers": [
+    {
+      question: "How much do custom MMA shorts cost to make?",
+      answer:
+        "From a factory, custom sublimated MMA shorts cost about $14 to $17 a pair at 30 to 300 pairs. Gloves Storm charges $17 a pair for 30 to 99, $15.30 for 100 to 299 and $13.94 for 300 or more, with shipping to the USA included. One-off custom pairs from no-minimum services cost roughly $35 to $100.",
+    },
+    {
+      question: "What is the minimum order for custom fight shorts?",
+      answer:
+        "It depends on the maker. Some services make a single custom pair; factories usually start at 30 to 50 pairs per design. Gloves Storm's minimum is 30 pairs per style, with sizes mixed.",
+    },
+    {
+      question: "What is the difference between MMA shorts and Muay Thai shorts?",
+      answer:
+        "MMA shorts are longer board-style shorts in stretch polyester with a velcro and drawcord closure and a split side or stretch gusset for kicks. Muay Thai shorts are much shorter and wider, usually satin, with a high elastic waistband and side slits.",
+    },
+    {
+      question: "What fabric is best for MMA shorts?",
+      answer:
+        "Polyester with a 4-way stretch panel is the standard, because it takes sublimation printing, dries quickly and lets fighters kick and sprawl. Satin is used for Muay Thai shorts and boxing trunks.",
+    },
+    {
+      question: "How long does it take to get custom fight shorts made?",
+      answer:
+        "At Gloves Storm, a first order takes about 6 to 7 weeks: a mockup in 48 hours, a sample in 5 to 7 days plus 4 to 7 working days by courier, 3 weeks of production after approval and 4 to 7 working days of delivery to the USA.",
+    },
+    {
+      question: "Is the sample fee refunded?",
+      answer:
+        "At Gloves Storm, the fight shorts sample costs $60 to $65 including express courier, and the fee is credited against your bulk order.",
+    },
+  ],
+
+  // Best custom tracksuit and sweatsuit manufacturers (scripts/blog-best-manufacturers)
+  "best-custom-tracksuit-sweatsuit-manufacturers": [
+    {
+      question: "What is the difference between a tracksuit and a sweatsuit?",
+      answer:
+        "A sweatsuit is a hoodie or sweatshirt with matching sweatpants in cotton-rich fleece or French terry, popular with streetwear brands. A tracksuit is a full-zip track jacket with track pants in polyester tricot or sublimated polyester, popular with teams and clubs.",
+    },
+    {
+      question: "How much does a custom sweatsuit cost to make?",
+      answer:
+        "At Gloves Storm, a 400 GSM fleece sweatsuit set (hoodie and pants) costs $58 a set for 30 to 99 sets, $49.30 for 100 to 299 and $40.60 for 300 or more, with one logo and shipping to the USA included.",
+    },
+    {
+      question: "How much do custom team tracksuits cost?",
+      answer:
+        "At Gloves Storm, a team tracksuit (jacket and pants) with an embroidered or printed crest costs $39 a set for 30 to 99, $35.10 for 100 to 299 and $31.98 for 300 or more.",
+    },
+    {
+      question: "What is the minimum order for custom sweatsuits?",
+      answer:
+        "Published minimums range from no minimum for decorated blanks to 100 pieces per design and colour at many cut-and-sew factories. Gloves Storm's minimum is 30 sets per style, with sizes mixed.",
+    },
+    {
+      question: "How do I make sure the top and pants match in color?",
+      answer:
+        "Ask the manufacturer to cut both pieces from the same fabric dye lot, to use pre-shrunk fabric, and to send photos of the top and bottom side by side in daylight before the bulk order ships.",
+    },
+    {
+      question: "What GSM should a sweatsuit be?",
+      answer:
+        "About 350 to 400 GSM fleece is a comfortable all-season set, and 450 GSM or heavier gives the thick, structured feel many streetwear brands want.",
+    },
+  ],
+
   // 1. Top 10 Low MOQ Clothing Manufacturers for Startups (2026)
   "low-moq-clothing-manufacturers-for-startups": [
     {

@@ -124,10 +124,10 @@ export const KNOWN_ARTICLES = [
   "importing-clothing-tariffs-duties-landed-cost-guide",
 ];
 
-const LINK =
+export const LINK =
   'class="text-neutral-900 font-bold underline decoration-[#FFB900] decoration-2 underline-offset-4 hover:text-[#FFB900] transition-colors"';
 
-function tokens(article) {
+export function tokens(article) {
   const SERIES_DATE_LABEL = label(article.publishOn);
   return {
   "{{L}}": LINK,
