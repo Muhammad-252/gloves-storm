@@ -26,6 +26,14 @@ export const BUSINESS_CONFIG = {
   seaTransit: "22–26 days", // sea freight, port to port
   seaTransitShort: "22–26 days",
 
+  // What our prices include for delivery. Confirmed by the owner 2026-12-23: shipping to the
+  // USA is included in the price. DRAFT: wording for US import duty, order sizes, air vs sea
+  // and UK/EU is waiting on the owner's answers. Change it here and every page follows.
+  priceBasis: "including shipping to the USA",
+  priceBasisShort: "USA shipping included",
+  priceTerms:
+    "In USD per piece, set or pair, including shipping to your door in the USA by DHL or FedEx.",
+
   // Contact Information
   // TODO-CONFIRM: Switch to a domain address (e.g. sales@glovesstorm.com) once that mailbox exists.
   // Inquiry notifications are delivered separately (see lib/email/sendInquiryEmail.ts).

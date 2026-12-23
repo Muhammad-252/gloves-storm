@@ -171,7 +171,7 @@ export const DECORATION_ADD_ONS: { name: string; price: string }[] = [
 ];
 
 export const ORDER_TERMS: { title: string; body: string }[] = [
-  { title: "Prices", body: "In USD per piece, set or pair, ex-factory Sialkot. Bulk shipping is quoted for each order; door-to-door DDP delivery is available on request." },
+  { title: "Prices", body: BUSINESS_CONFIG.priceTerms },
   { title: "What's included", body: "Fabric, pattern, cutting, stitching, sublimation on sportswear, one logo position and standard poly-bag packing." },
   { title: "Minimum order", body: "30 pieces per style. Sizes can be mixed within a style." },
   { title: "Samples", body: `All-in price covering pattern, materials, making and express courier (DHL or FedEx). Made in 5–7 days, then ${BUSINESS_CONFIG.airTransit} by courier.` },

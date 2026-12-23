@@ -121,7 +121,7 @@ export default function SportsHubPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">Team uniform prices</h2>
           <p className="text-sm text-neutral-600 mb-6">
-            Guide prices in USD, ex-factory Sialkot, from our 2026–27 price list. Names and numbers are included on sublimated
+            Guide prices in USD, {BUSINESS_CONFIG.priceBasis}, from our 2026–27 price list. Names and numbers are included on sublimated
             kits.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">

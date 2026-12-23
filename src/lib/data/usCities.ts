@@ -73,7 +73,7 @@ export const CITY_PAGES: CityPage[] = [
         remoteFaq("Los Angeles"),
         {
           q: "Is it cheaper than manufacturing in LA?",
-          a: "Usually, yes, by a wide margin even after shipping and US duty. A 450–500 gsm heavyweight hoodie starts at $28 per piece ex-factory at 300+ pieces. Our landed cost guide shows how to compare the full cost.",
+          a: "Usually, yes, by a wide margin even after US duty. A 450–500 gsm heavyweight hoodie starts at $28 per piece at 300+ pieces, with shipping to the USA included. Our landed cost guide shows how to compare the full cost.",
         },
         ...US_BUYER_FAQS,
       ],

@@ -154,7 +154,7 @@ export default function ProductDetailClient({
     { label: "Minimum order", value: `${moq} pcs` },
     { label: "Sample", value: `Made in ${BUSINESS_CONFIG.samplingDaysShort}` },
     { label: "Production", value: product.lead_time || BUSINESS_CONFIG.bulkDaysShort },
-    { label: "Shipping", value: "DHL / FedEx · DDP on request" },
+    { label: "Shipping", value: `DHL / FedEx · ${BUSINESS_CONFIG.priceBasisShort}` },
   ];
 
   const openInquiry = (type: "Quote" | "Sample") => {
@@ -268,7 +268,7 @@ export default function ProductDetailClient({
             <div className="rounded-[22px] bg-white border border-line p-5 sm:p-6 space-y-5">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-[15px] font-medium text-ink">Price {unitLabel(priceUnit)}</span>
-                <span className="text-[12px] text-ink/55">USD · ex-factory Sialkot</span>
+                <span className="text-[12px] text-ink/55">USD · {BUSINESS_CONFIG.priceBasisShort}</span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {tiers.map((tier, idx) => {
@@ -341,8 +341,7 @@ export default function ProductDetailClient({
               ) : null}
 
               <p className="text-[12px] text-ink/55 leading-relaxed">
-                Includes fabric, making and one logo position. Extra branding is priced per piece. Bulk shipping is quoted
-                with your order, and DDP door-to-door delivery is available on request.
+                Includes fabric, making, one logo position and shipping to the USA. Extra branding is priced per piece.
               </p>
             </div>
           ) : (

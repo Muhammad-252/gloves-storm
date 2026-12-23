@@ -10,6 +10,7 @@ import {
   unitLabel,
 } from "@/lib/data/priceList";
 import CatalogDownloadSection from "@/components/trust/CatalogDownloadSection";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Custom Apparel Prices & Order Terms 2026",
@@ -86,7 +87,7 @@ export default function PricingPage() {
       "@type": "Question",
       name:
         term.title === "Prices"
-          ? "Are Gloves Storm prices ex-factory or delivered?"
+          ? "Do Gloves Storm prices include shipping?"
           : term.title === "Minimum order"
           ? "What is the minimum order quantity?"
           : term.title === "Samples"
@@ -115,7 +116,7 @@ export default function PricingPage() {
           Clear factory prices, <em className="accent-serif text-ink/70">from 30 pieces.</em>
         </h1>
         <p className="mt-6 text-[15px] sm:text-lg text-ink/65 leading-relaxed max-w-2xl">
-          Guide prices in USD, ex-factory Sialkot, Pakistan. Every price includes fabric, pattern, making and one logo
+          Guide prices in USD, {BUSINESS_CONFIG.priceBasis}. Every price includes fabric, pattern, making and one logo
           position. Sportswear prices include full sublimation. Sizes can be mixed within a style.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
