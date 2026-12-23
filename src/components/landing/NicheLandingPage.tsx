@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -36,7 +37,14 @@ export interface NicheLandingConfig {
 const SITE = "https://www.glovesstorm.com";
 const allPriceItems = [...SPORTSWEAR_PRICES, ...STREETWEAR_PRICES].flatMap((g) => g.items);
 
-export default async function NicheLandingPage({ config }: { config: NicheLandingConfig }) {
+export default async function NicheLandingPage({
+  config,
+  children,
+}: {
+  config: NicheLandingConfig;
+  /** Extra server-rendered content shown after the content sections, e.g. LocalMarketFacts */
+  children?: React.ReactNode;
+}) {
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);
   const categorySlugById = new Map(categories.map((c) => [c.id, c.slug]));
 
@@ -285,6 +293,12 @@ export default async function NicheLandingPage({ config }: { config: NicheLandin
           ))}
         </div>
       </section>
+
+      {children && (
+        <div className="pt-10 sm:pt-14 border-t border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{children}</div>
+        </div>
+      )}
 
       {config.comparison && (
         <section className="py-10 sm:py-14 border-t border-line">

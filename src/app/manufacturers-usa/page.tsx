@@ -6,6 +6,8 @@ import ManufacturersUsaClient from "@/components/manufacturers/ManufacturersUsaC
 import { usaFaqs } from "@/lib/data/exportFaqs";
 import { BUSINESS_CONFIG } from "@/lib/business";
 import DynamicProductGrid from "@/components/products/DynamicProductGrid";
+import LocalMarketFacts from "@/components/locations/LocalMarketFacts";
+import { COUNTRY_MARKETS } from "@/lib/data/localMarkets";
 
 export const revalidate = 3600;
 
@@ -48,7 +50,7 @@ const localBusinessSchema = {
   description:
     "Direct OEM factory manufacturing custom clothing, team sportswear, gym activewear, and streetwear for American brands with DDP USA shipping.",
   url: "https://www.glovesstorm.com/manufacturers-usa",
-  telephone: "+92-341-7146935",
+  telephone: BUSINESS_CONFIG.phone,
   email: BUSINESS_CONFIG.email,
   areaServed: {
     "@type": "Country",
@@ -58,11 +60,11 @@ const localBusinessSchema = {
   paymentAccepted: "Bank Wire Transfer, L/C, Western Union",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Industrial Estate",
-    addressLocality: "Sialkot",
-    addressRegion: "Punjab",
-    postalCode: "51310",
-    addressCountry: "PK",
+    streetAddress: BUSINESS_CONFIG.address.street,
+    addressLocality: BUSINESS_CONFIG.address.city,
+    addressRegion: BUSINESS_CONFIG.address.region,
+    postalCode: BUSINESS_CONFIG.address.postalCode,
+    addressCountry: BUSINESS_CONFIG.address.country,
   },
 };
 
@@ -91,6 +93,7 @@ export default function ManufacturersUsaPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <ManufacturersUsaClient
+        marketSection={<LocalMarketFacts market={COUNTRY_MARKETS.usa} />}
         productSection={
           <DynamicProductGrid
             eyebrow="From our product catalog"

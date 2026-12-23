@@ -55,9 +55,12 @@ const usaSteps = [
 
 export default function ManufacturersUsaClient({
   productSection,
+  marketSection,
 }: {
   /** Live product grid rendered on the server (DynamicProductGrid) */
   productSection?: React.ReactNode;
+  /** Delivery, duty, local rules and local client reviews (LocalMarketFacts) */
+  marketSection?: React.ReactNode;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -98,7 +101,7 @@ export default function ManufacturersUsaClient({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 text-xs">
               <div className="flex items-center gap-2 text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB900] shrink-0" />
-                <span>DHL / FedEx in 4–7 working days</span>
+                <span>DHL / FedEx in {BUSINESS_CONFIG.airTransit}</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB900] shrink-0" />
@@ -183,6 +186,8 @@ export default function ManufacturersUsaClient({
         </div>
 
         {/* Live products from the admin catalog */}
+        {marketSection}
+
         {productSection}
 
         {/* Section: Shipping & Logistics to the USA */}
@@ -204,7 +209,7 @@ export default function ManufacturersUsaClient({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
                 <Plane className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white">Air Freight: 3–5 Days</h3>
+              <h3 className="text-sm sm:text-base font-bold text-white">Air Freight: {BUSINESS_CONFIG.airTransitShort}</h3>
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                 Direct express air via DHL Express and FedEx. Ideal for master sample prototypes, urgent replenishment runs, and high-margin seasonal drops.
               </p>
@@ -214,7 +219,7 @@ export default function ManufacturersUsaClient({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
                 <Ship className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white">Sea Freight: 24–30 Days</h3>
+              <h3 className="text-sm sm:text-base font-bold text-white">Sea Freight: {BUSINESS_CONFIG.seaTransitShort}</h3>
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                 Cost-effective LCL and FCL ocean container shipping into major US ports (Long Beach, Los Angeles, New York/New Jersey, Savannah).
               </p>

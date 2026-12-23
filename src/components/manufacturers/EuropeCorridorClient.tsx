@@ -42,10 +42,13 @@ export interface EuropeCorridorConfig {
 export default function EuropeCorridorClient({
   config,
   productSection,
+  marketSection,
 }: {
   config: EuropeCorridorConfig;
   /** Live product grid rendered on the server (DynamicProductGrid) */
   productSection?: React.ReactNode;
+  /** Delivery, duty and local rules for this country (LocalMarketFacts) */
+  marketSection?: React.ReactNode;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -134,7 +137,7 @@ export default function EuropeCorridorClient({
                 <span>Turnkey DDP Delivery &amp; Air Express</span>
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                On DDP (Delivered Duty Paid) orders, Gloves Storm manages the entire logistics chain from our Sialkot factory to your doorstep. Express air cargo departs directly into major European transit gateways ({config.airHub}) with final delivery via DHL, UPS, or DPD in 4 to 7 working days.
+                On DDP (Delivered Duty Paid) orders, Gloves Storm manages the entire logistics chain from our Sialkot factory to your doorstep. Express air cargo departs directly into major European transit gateways ({config.airHub}) with final delivery via DHL, UPS, or DPD in {BUSINESS_CONFIG.airTransit}.
               </p>
             </div>
 
@@ -161,16 +164,19 @@ export default function EuropeCorridorClient({
             <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs space-y-3">
               <h3 className="text-base sm:text-lg font-bold text-ink tracking-[-0.02em] flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-slate-900 shrink-0" />
-                <span>EU REACH &amp; OEKO-TEX Standard 100</span>
+                <span>EU REACH &amp; fabric safety</span>
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                All performance textiles, synthetic blends, dyes, and trims meet European REACH chemical safety requirements and OEKO-TEX parameters. We use certified non-toxic Italian sublimation inks, nickel-free hardware, and hypoallergenic combed cottons.
+                Tell us the rules your products must meet, such as EU REACH limits on dyes and chemicals, and we choose fabrics, inks and trims to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.
               </p>
             </div>
           </div>
         </div>
 
-        {/* 3. Live products from the admin catalog */}
+        {/* 3. Delivery, duty and local rules for this country */}
+        {marketSection}
+
+        {/* 4. Live products from the admin catalog */}
         {productSection}
 
         {/* 4. FAQs Section */}
