@@ -1,4 +1,5 @@
 import type { NicheLandingConfig } from "@/components/landing/NicheLandingPage";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 /**
  * Printing, embroidery and finishing service pages, served at /services/[slug].
@@ -20,7 +21,7 @@ export const SERVICES_HUB = { label: "Printing & embroidery", href: "/services" 
 
 const US_SHIPPING_FAQ = {
   q: "Do you ship to the USA, and how long does it take?",
-  a: "Yes, most of our orders go to US brands. Samples reach the US in about 4–7 working days by DHL or FedEx. Bulk orders ship by express courier or air freight, and we can quote door-to-door DDP delivery so duties and customs are handled before the boxes reach you.",
+  a: `Yes, most of our orders go to US brands. Samples reach the US in about ${BUSINESS_CONFIG.airTransit} by DHL or FedEx. Bulk orders ship by express courier or air freight, and we can quote door-to-door DDP delivery so duties and customs are handled before the boxes reach you.`,
 };
 
 /** Questions US buyers ask on every decoration order. Facts match ORDER_TERMS in priceList.ts. */

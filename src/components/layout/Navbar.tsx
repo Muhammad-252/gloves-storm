@@ -259,9 +259,8 @@ export default function Navbar() {
                     onMouseLeave={handleMouseLeaveMarkets}
                     className="relative py-1"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setMarketsDropdownOpen(!marketsDropdownOpen)}
+                    <Link
+                      href={link.href}
                       className={cn(
                         "text-[13.5px] font-medium tracking-[-0.01em] transition-all px-3 xl:px-3.5 py-2 rounded-full whitespace-nowrap flex items-center gap-1.5 cursor-pointer",
                         isMarketActive || marketsDropdownOpen
@@ -276,10 +275,15 @@ export default function Navbar() {
                           marketsDropdownOpen ? "rotate-180 text-slate-900" : "text-slate-400"
                         )}
                       />
-                    </button>
+                    </Link>
 
-                    {marketsDropdownOpen && (
-                      <div className="absolute top-full left-0 pt-2 z-50 w-72 xl:w-[34rem] animate-in fade-in slide-in-from-top-1 duration-150">
+                    {/* Always in the HTML so crawlers see every market link; hidden until hover */}
+                    <div
+                      className={cn(
+                        "absolute top-full left-0 pt-2 z-50 w-72 xl:w-[34rem] animate-in fade-in slide-in-from-top-1 duration-150",
+                        !marketsDropdownOpen && "hidden"
+                      )}
+                    >
                         <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xl p-2 grid grid-cols-1 xl:grid-cols-2 gap-0.5 xl:gap-1">
                           {EXPORT_MARKETS.map((m) => {
                             const active = pathname === m.href;
@@ -308,8 +312,7 @@ export default function Navbar() {
                             );
                           })}
                         </div>
-                      </div>
-                    )}
+                    </div>
                   </div>
                 );
               }

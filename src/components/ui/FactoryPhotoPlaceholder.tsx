@@ -76,10 +76,6 @@ export default function FactoryPhotoPlaceholder({
           {specification}
         </span>
 
-        {/* Subtle note requested */}
-        <div className="mt-4 px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-[10px] font-mono text-slate-400 tracking-wide">
-          Real facility photo coming soon
-        </div>
       </div>
 
       {/* Corner Status Badge */}

@@ -43,23 +43,6 @@ export const metadata: Metadata = {
   },
   description:
     "Direct OEM apparel factory in Sialkot, Pakistan. Custom sportswear, team uniforms, gym wear, and hoodies. Low MOQ 30 pcs, 5–7 day samples, DDP shipping.",
-  keywords: [
-    "custom clothing manufacturer",
-    "custom sportswear manufacturer",
-    "clothing manufacturing",
-    "sportswear manufacturing",
-    "private label clothing",
-    "apparel exports",
-    "OEM sportswear manufacturer",
-    "custom team uniforms manufacturer",
-    "custom gym wear manufacturer",
-    "private label activewear manufacturer",
-    "custom streetwear manufacturer",
-    "wholesale apparel manufacturer",
-    "cut and sew clothing manufacturer",
-    "sublimation sports jerseys manufacturer",
-    "apparel exporter USA UK",
-  ],
   authors: [{ name: "Gloves Storm", url: "https://www.glovesstorm.com" }],
   creator: "Gloves Storm",
   publisher: "Gloves Storm",
@@ -145,9 +128,6 @@ const organizationSchema = {
         "International OEM and private label manufacturer and exporter of custom clothing, sportswear, activewear, streetwear, and team uniforms. Direct factory manufacturing facility with global export corridors to the USA, UK, EU, and worldwide.",
       telephone: BUSINESS_CONFIG.phone,
       email: BUSINESS_CONFIG.email,
-      priceRange: "$$",
-      currenciesAccepted: "USD, EUR, GBP, AUD, CAD",
-      paymentAccepted: "Wire Transfer, Bank Transfer, L/C, Western Union",
       areaServed: [
         "United States",
         "United Kingdom",
@@ -165,11 +145,6 @@ const organizationSchema = {
         addressRegion: BUSINESS_CONFIG.address.region,
         postalCode: BUSINESS_CONFIG.address.postalCode,
         addressCountry: BUSINESS_CONFIG.address.country,
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "32.4945",
-        longitude: "74.5229",
       },
       hasMap: BUSINESS_CONFIG.address.mapUrl,
       openingHoursSpecification: [
@@ -271,18 +246,9 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
-        {/* Google Tag Manager */}
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-MRDB4P5J"
-          strategy="afterInteractive"
-        />
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
+        {/* Google Tag Manager: the standard loader lives in public/gtm.js so no script code
+            is printed into the page itself. */}
+        <Script src="/gtm.js" strategy="afterInteractive" />
       </head>
       <body
         className="min-h-full flex flex-col bg-bone text-ink relative"

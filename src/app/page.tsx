@@ -20,6 +20,7 @@ import VerifiedTestimonialsSection from "@/components/trust/VerifiedTestimonials
 import BuyerGuidesSection from "@/components/trust/BuyerGuidesSection";
 import type { Metadata } from "next";
 import { projectProductCard } from "@/lib/products";
+import { HOME_FAQS } from "@/lib/data/homeFaqs";
 import {
   getCategories,
   getProducts,
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
     canonical: "https://www.glovesstorm.com",
   },
   openGraph: {
+    type: "website",
     title: "Custom Sportswear Manufacturer, Low MOQ | Gloves Storm",
     description:
       "Direct OEM apparel factory in Sialkot, Pakistan. Custom sportswear, team uniforms, gym wear, and hoodies. Low MOQ 30 pcs, 5–7 day samples, DDP shipping.",
@@ -64,48 +66,11 @@ export const revalidate = 300; // ISR cache revalidation (5 mins) for sub-50ms T
 const homeFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What custom apparel and sportswear does Gloves Storm manufacture?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Gloves Storm specializes in custom clothing and sportswear manufacturing, including custom team uniforms, athletic jerseys, gym and fitness activewear, compression sets, heavyweight streetwear hoodies, varsity jackets, and complete private label apparel lines.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the minimum order quantity (MOQ) for custom clothing and sportswear?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Our minimum order quantity starts from 30 pieces per style/colorway. This allows growing apparel brands, sports clubs, and established fashion labels to produce custom designs with low risk and flexible sizing breakdowns.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you manufacture and export custom apparel to the USA and UK?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The USA and UK are our primary export corridors, alongside the EU, Canada, and Australia. Prices are ex-factory Sialkot. Orders ship by DHL or FedEx in 4–7 working days, and we can quote door-to-door DDP (Delivered Duty Paid) delivery with customs clearance and duties handled.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does custom clothing sampling take?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Pre-production master samples are typically completed in 5–7 working days once tech packs or design mockups are finalized. Master samples are shipped via express courier directly to you for fit, fabric hand-feel, and construction approval before full production.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What private label branding options are available for custom clothing?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We provide full turnkey private label manufacturing: custom woven neck labels, satin wash care labels, high-density embroidery, screen printing, silicone heat transfers, custom hang tags, barcoded polybags, and retail-ready packaging.",
-      },
-    },
-  ],
+  mainEntity: HOME_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
 };
 
 export default async function HomePage() {
@@ -114,6 +79,7 @@ export default async function HomePage() {
     getProducts(),
     getProjects(),
   ]);
+  const productCount = products.filter((p) => p.is_active).length;
 
   return (
     <div className="flex flex-col min-h-screen bg-transparent">
@@ -140,6 +106,7 @@ export default async function HomePage() {
       <CategoryShowcaseSection
         products={products.slice(0, 18).map(projectProductCard)}
         categories={categories}
+        totalCount={productCount}
       />
 
       {/* 05 — PREMIUM OEM & PRIVATE LABEL BRANDING BANNER */}
@@ -177,7 +144,7 @@ export default async function HomePage() {
 
       {/* 12 — TRUSTED BY BRANDS IN (OPTION B TRUST SIGNALS) */}
       <div className="content-auto">
-        <TestimonialsSection />
+        <TestimonialsSection productCount={productCount} />
         <VerifiedTestimonialsSection />
       </div>
 

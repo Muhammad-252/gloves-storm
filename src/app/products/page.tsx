@@ -26,6 +26,7 @@ const baseMetadata: Metadata = {
     canonical: CATALOG_URL,
   },
   openGraph: {
+    type: "website",
     title: "Custom Sportswear & Apparel Catalog | Gloves Storm",
     description:
       "Explore custom apparel specs: team sportswear, uniforms, gym activewear, hoodies, and streetwear. Direct factory private label manufacturing with low MOQ.",

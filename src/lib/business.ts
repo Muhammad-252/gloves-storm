@@ -38,16 +38,17 @@ export const BUSINESS_CONFIG = {
     "https://wa.me/923417146935?text=Hi%20Gloves%20Storm%2C%20I'm%20interested%20in%20custom%20manufacturing%20and%20would%20like%20to%20discuss%20a%20project.",
 
   // Physical Factory Location
+  // Matches the address saved in Admin > Settings (shown in the footer and contact page).
   address: {
-    street: "Industrial Estate",
+    street: "Doburji Araiyan Rd, Neka Pura",
     city: "Sialkot",
     state: "Punjab",
     region: "Punjab",
     postalCode: "51310",
     country: "PK",
     countryName: "Pakistan",
-    full: "Industrial Estate, Sialkot 51310, Punjab, Pakistan",
-    mapUrl: "https://maps.google.com/?q=Sialkot+Industrial+Estate",
+    full: "Doburji Araiyan Rd, Neka Pura, Sialkot 51310, Punjab, Pakistan",
+    mapUrl: "https://maps.google.com/?q=Doburji+Araiyan+Rd%2C+Neka+Pura%2C+Sialkot+51310",
   },
 
   // Operating Hours

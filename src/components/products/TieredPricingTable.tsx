@@ -301,7 +301,7 @@ export default function TieredPricingTable({
           <div className="bg-neutral-50 p-3 rounded-xl border border-neutral-100">
             <span className="block text-[11px] text-neutral-500">Production Lead Time</span>
             <span className="block text-xs font-bold text-neutral-900 mt-0.5">
-              2-4 Weeks (Air / Ocean Cargo)
+              {BUSINESS_CONFIG.bulkLeadTime}, then {BUSINESS_CONFIG.airTransit} by air
             </span>
           </div>
         </div>

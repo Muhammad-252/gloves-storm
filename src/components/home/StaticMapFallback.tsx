@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Plane, Ship, ShieldCheck, MapPin, CheckCircle2 } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 interface RouteInfo {
   id: string;
@@ -21,8 +22,8 @@ const DESTINATIONS: RouteInfo[] = [
     name: "New York / East Coast",
     country: "United States",
     flag: "🇺🇸",
-    air: "4–7 Days (DHL / FedEx Express)",
-    sea: "22–26 Days",
+    air: `${BUSINESS_CONFIG.airTransit} (DHL / FedEx Express)`,
+    sea: `${BUSINESS_CONFIG.seaTransit}`,
     terms: "DDP Air & Sea / Amazon FBA Ready",
     x: 24,
     y: 36,
@@ -32,8 +33,8 @@ const DESTINATIONS: RouteInfo[] = [
     name: "Los Angeles / West Coast",
     country: "United States",
     flag: "🇺🇸",
-    air: "4–6 Days (Direct Air Corridor)",
-    sea: "28–32 Days",
+    air: `${BUSINESS_CONFIG.airTransit} (DHL / FedEx Express)`,
+    sea: `${BUSINESS_CONFIG.seaTransit}`,
     terms: "Full US Customs Clearance Included",
     x: 16,
     y: 40,
@@ -43,8 +44,8 @@ const DESTINATIONS: RouteInfo[] = [
     name: "London / Heathrow Hub",
     country: "United Kingdom",
     flag: "🇬🇧",
-    air: "4–7 Days (DHL Express)",
-    sea: "20–25 Days (Felixstowe / Southampton)",
+    air: `${BUSINESS_CONFIG.airTransit} (DHL Express)`,
+    sea: `${BUSINESS_CONFIG.seaTransit} (Felixstowe / Southampton)`,
     terms: "DDP Duty-Paid / EORI Compliant",
     x: 48,
     y: 28,
@@ -54,8 +55,8 @@ const DESTINATIONS: RouteInfo[] = [
     name: "Frankfurt / Rotterdam Hub",
     country: "European Union",
     flag: "🇪🇺",
-    air: "4–7 Days (Air Cargo)",
-    sea: "22–28 Days (Rotterdam)",
+    air: `${BUSINESS_CONFIG.airTransit} (Air Cargo)`,
+    sea: `${BUSINESS_CONFIG.seaTransit} (Rotterdam)`,
     terms: "CE Certified / Duty Paid Delivery",
     x: 52,
     y: 31,
@@ -76,7 +77,7 @@ const DESTINATIONS: RouteInfo[] = [
     name: "Sydney / Melbourne Hub",
     country: "Australia",
     flag: "🇦🇺",
-    air: "5–7 Days (Air Freight)",
+    air: `${BUSINESS_CONFIG.airTransit} (Air Freight)`,
     sea: "28–34 Days",
     terms: "Door-to-Door Delivery",
     x: 88,

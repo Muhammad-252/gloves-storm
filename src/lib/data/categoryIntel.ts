@@ -72,7 +72,7 @@ export const CATEGORY_INTEL: Record<
       },
       {
         q: "How does shipping and customs clearance work for USA and UK sports brands?",
-        a: "We provide turnkey DDP (Delivered Duty Paid) shipping to the USA and UK. We handle all export paperwork in Pakistan, air freight (4–7 working days), customs clearance, and import duties directly to your doorstep with no surprise fees.",
+        a: `We provide turnkey DDP (Delivered Duty Paid) shipping to the USA and UK. We handle all export paperwork in Pakistan, air freight (${BUSINESS_CONFIG.airTransit}), customs clearance, and import duties directly to your doorstep with no surprise fees.`,
       },
     ],
     sampleLeadTime: "5–7 Days",
@@ -227,7 +227,7 @@ export const CATEGORY_INTEL: Record<
       },
       {
         title: "Turnkey DDP Global Freight Logistics",
-        desc: "Door-to-door air courier (4–7 working days) and ocean container shipping to USA, UK, and European ports with all customs clearance handled.",
+        desc: `Door-to-door air courier (${BUSINESS_CONFIG.airTransit}) and ocean container shipping to USA, UK, and European ports with all customs clearance handled.`,
         icon: "check",
       },
     ],

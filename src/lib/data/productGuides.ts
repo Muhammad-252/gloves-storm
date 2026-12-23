@@ -1,3 +1,4 @@
+import { BUSINESS_CONFIG } from "@/lib/business";
 /**
  * Extra buying-guide content for product pages that need more than the short
  * description from admin: headed sections, internal links and FAQs.
@@ -24,10 +25,10 @@ export const PRODUCT_GUIDES: Record<string, ProductGuide> = {
         body: "Every OEM order follows the same five steps, so you always know what happens next.",
         bullets: [
           "Send your tech pack or references. We reply within 48 hours with questions, a free digital mockup and a quote.",
-          "Pattern and sample. Your first sample is made in 5–7 days and couriered to you in 4–7 working days.",
+          `Pattern and sample. Your first sample is made in 5–7 days and couriered to you in ${BUSINESS_CONFIG.airTransit}.`,
           "Approve fit, fabric and print. Changes are made on a second sample if needed.",
           "Bulk production in 2–4 weeks after approval, with 50% paid to start and 50% before dispatch.",
-          "Shipping by DHL or FedEx in 4–7 working days, or door-to-door DDP delivery on request.",
+          `Shipping by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, or door-to-door DDP delivery on request.`,
         ],
       },
       {
@@ -64,7 +65,7 @@ export const PRODUCT_GUIDES: Record<string, ProductGuide> = {
       {
         question: "How long does OEM production take?",
         answer:
-          "Samples take 5–7 days to make plus 4–7 working days by courier. Bulk production takes 2–4 weeks after you approve the sample.",
+          `Samples take 5–7 days to make plus ${BUSINESS_CONFIG.airTransit} by courier. Bulk production takes 2–4 weeks after you approve the sample.`,
       },
     ],
   },
@@ -163,7 +164,7 @@ export const PRODUCT_GUIDES: Record<string, ProductGuide> = {
       {
         question: "How long do custom caps take?",
         answer:
-          "The sample is made in 5–7 days and couriered to you. After you approve it, bulk production takes about 3 weeks, then shipping by DHL or FedEx takes 4–7 working days.",
+          `The sample is made in 5–7 days and couriered to you. After you approve it, bulk production takes about 3 weeks, then shipping by DHL or FedEx takes ${BUSINESS_CONFIG.airTransit}.`,
       },
     ],
   },

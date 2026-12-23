@@ -1,3 +1,4 @@
+import { BUSINESS_CONFIG } from "@/lib/business";
 export interface JournalFaqItem {
   question: string;
   answer: string;
@@ -53,7 +54,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How long does it take to manufacture private label clothing?",
       answer:
-        "From confirmed order to shipped goods, you should plan for 6–8 weeks on a first order, which includes sampling (7–14 days), sample approval, bulk production (25–35 days) and logistics. Repeat orders where sampling is already approved can move significantly faster — typically 4–5 weeks.",
+        `From confirmed order to delivery, plan for about 4–6 weeks on a first order. That covers sampling (${BUSINESS_CONFIG.sampleLeadTime}), your sample approval, bulk production (${BUSINESS_CONFIG.bulkLeadTime} depending on the product) and air shipping (${BUSINESS_CONFIG.airTransit}). Repeat orders where the sample is already approved typically move in 3–4 weeks.`,
     },
     {
       question: "How much does private label clothing manufacturing cost?",
@@ -122,7 +123,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "What is the lead time from order confirmation to delivery in the USA?",
       answer:
-        "For first orders including sampling, plan for approximately 4–6 weeks from order confirmation to delivery at your US address. This breaks down as follows: pre-production sample (5–7 working days), sample review and approval (your timeline), bulk production (2–6 weeks, depending on the product), and DDP air freight to USA (4–7 working days). Repeat orders where samples are already approved typically move in 3–4 weeks.",
+        `For first orders including sampling, plan for approximately 4–6 weeks from order confirmation to delivery at your US address. This breaks down as follows: pre-production sample (5–7 working days), sample review and approval (your timeline), bulk production (2–6 weeks, depending on the product), and DDP air freight to USA (${BUSINESS_CONFIG.airTransit}). Repeat orders where samples are already approved typically move in 3–4 weeks.`,
     },
   ],
 
@@ -151,7 +152,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "What is the lead time for a full team uniform order?",
       answer:
-        "For a first order including pre-production sampling: 4–6 weeks from confirmed order to delivery at your address. This covers: sample production and approval (approximately 5–7 working days sampling plus your review), bulk production (2–6 weeks, depending on the product), and DDP air freight to the USA or UK (4–7 working days). Repeat orders for the same team with existing samples approved typically move in 3–4 weeks.",
+        `For a first order including pre-production sampling: 4–6 weeks from confirmed order to delivery at your address. This covers: sample production and approval (approximately 5–7 working days sampling plus your review), bulk production (2–6 weeks, depending on the product), and DDP air freight to the USA or UK (${BUSINESS_CONFIG.airTransit}). Repeat orders for the same team with existing samples approved typically move in 3–4 weeks.`,
     },
     {
       question: "Can you ship directly to multiple team locations or club addresses?",
@@ -392,7 +393,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How much does a hoodie sample cost?",
       answer:
-        "$70 to $80 all-in, covering pattern, fabric, making, your branding and express courier. Samples are made in 5–7 days and arrive in 4–7 working days.",
+        `$70 to $80 all-in, covering pattern, fabric, making, your branding and express courier. Samples are made in 5–7 days and arrive in ${BUSINESS_CONFIG.airTransit}.`,
     },
     {
       question: "Does the price include shipping?",
@@ -419,7 +420,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How much does a team uniform sample cost?",
       answer:
-        "$60 to $100 all-in depending on the uniform, covering pattern, fabric, printing, making and express courier. Samples are made in 5–7 days and arrive in 4–7 working days.",
+        `$60 to $100 all-in depending on the uniform, covering pattern, fabric, printing, making and express courier. Samples are made in 5–7 days and arrive in ${BUSINESS_CONFIG.airTransit}.`,
     },
     {
       question: "How long does it take to make team uniforms?",
@@ -472,7 +473,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How long do custom basketball uniforms take?",
       answer:
-        "Samples take 5–7 days to make plus 4–7 working days by courier. Bulk production takes 2–3 weeks after approval, or about 3 weeks for reversibles.",
+        `Samples take 5–7 days to make plus ${BUSINESS_CONFIG.airTransit} by courier. Bulk production takes 2–3 weeks after approval, or about 3 weeks for reversibles.`,
     },
   ],
   "custom-baseball-uniforms-guide": [
@@ -514,7 +515,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How early should we order football uniforms?",
       answer:
-        "About 8–10 weeks before your first game. That leaves time for the sample, any changes, about 3 weeks of production and 4–7 working days of shipping.",
+        `About 8–10 weeks before your first game. That leaves time for the sample, any changes, about 3 weeks of production and ${BUSINESS_CONFIG.airTransit} of shipping.`,
     },
   ],
   // Import duties series (scripts/blog-import-tariffs/)
@@ -618,7 +619,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Should I ship clothing by air or sea?",
       answer:
-        "Air or courier takes 4–7 working days and suits samples, first orders and anything under about 500 kg. Sea freight takes about 4–7 weeks and is much cheaper per piece on repeat orders of 1,000 pieces or more.",
+        `Air or courier takes ${BUSINESS_CONFIG.airTransit} and suits samples, first orders and anything under about 500 kg. Sea freight takes about ${BUSINESS_CONFIG.seaTransit} port to port and is much cheaper per piece on repeat orders of 1,000 pieces or more.`,
     },
     {
       question: "How should I price clothing from landed cost?",

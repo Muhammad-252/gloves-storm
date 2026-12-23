@@ -66,16 +66,12 @@ export async function generateMetadata({ params }: ProductPageProps) {
     adminDescription.length >= 100 && adminDescription.length <= 160
       ? adminDescription
       : buildProductDescription(prod.name, prod.materials);
-  const keywords = [prod.primary_keyword, ...(prod.secondary_keywords || "").split(",")]
-    .map((k) => (k || "").trim())
-    .filter(Boolean);
   const canonicalUrl = `https://www.glovesstorm.com/products/${categorySlug}/${slug}`;
   const ogImage = prod.images?.[0]?.image_url || "https://www.glovesstorm.com/images/og-default.jpg";
 
   return {
     title: titlePhrase,
     description,
-    ...(keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -122,59 +118,56 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   // Filter out current product from related items
   const filteredRelated = relatedProducts.filter((p) => p.id !== product.id).slice(0, 4);
 
-  const lowTierPrice = product.pricing_tiers?.length
-    ? Math.min(...product.pricing_tiers.map((t) => t.unit_price))
-    : (product.sample_price ? product.sample_price * 0.4 : 15.0);
-  const highTierPrice = product.sample_price || 35.0;
+  // Schema only states prices the page itself shows: the tiers entered in the admin panel.
+  const enteredTiers = product.pricing_tiers || [];
+  const bulkTiers = enteredTiers.filter((t) => t.min_quantity > 1);
+  const shownTiers = bulkTiers.length > 0 ? bulkTiers : enteredTiers;
+  const tierPrices = product.show_pricing !== false
+    ? shownTiers.map((t) => Number(t.unit_price)).filter((n) => Number.isFinite(n) && n > 0)
+    : [];
 
-  const productImages = product.images?.length
-    ? product.images.map((img) => img.image_url)
-    : ["https://www.glovesstorm.com/images/og-default.jpg"];
+  const productImages = (product.images || []).map((img) => img.image_url).filter(Boolean);
+  const productUrl = `https://www.glovesstorm.com/products/${categorySlug}/${productSlug}`;
+  const material = Array.isArray(product.materials)
+    ? product.materials.join(", ")
+    : typeof product.materials === "string" && product.materials.trim()
+    ? product.materials
+    : undefined;
 
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
+    url: productUrl,
     description:
       product.seo_description ||
       product.short_description ||
       product.description ||
-      `Custom ${product.name} OEM manufacturer Sialkot Pakistan. High-precision manufacturing for USA and UK brands.`,
+      `Custom ${product.name} made to order by Gloves Storm in Sialkot, Pakistan.`,
     brand: {
       "@type": "Brand",
       name: "Gloves Storm",
     },
     manufacturer: {
-      "@type": "Organization",
-      name: "Gloves Storm",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Sialkot",
-        addressRegion: "Punjab",
-        addressCountry: "PK",
-      },
+      "@id": "https://www.glovesstorm.com/#organization",
     },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      url: `https://www.glovesstorm.com/products/${categorySlug}/${productSlug}`,
-      priceCurrency: "USD",
-      price: lowTierPrice.toFixed(2),
-      seller: {
-        "@type": "Organization",
-        name: "Gloves Storm",
-      },
-    },
-    image: productImages[0],
-    material: Array.isArray(product.materials)
-      ? product.materials.join(", ")
-      : typeof product.materials === "string"
-      ? product.materials
-      : "Premium Technical Fabric / Cut-and-Sew Construction",
-    audience: {
-      "@type": "Audience",
-      audienceType: "B2B — Sports brands, athletic clubs, gyms, retailers, and distributors",
-    },
+    ...(category?.name ? { category: category.name } : {}),
+    ...(productImages.length > 0 ? { image: productImages } : {}),
+    ...(material ? { material } : {}),
+    ...(tierPrices.length > 0
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            url: productUrl,
+            priceCurrency: "USD",
+            lowPrice: Math.min(...tierPrices).toFixed(2),
+            highPrice: Math.max(...tierPrices).toFixed(2),
+            offerCount: tierPrices.length,
+            availability: "https://schema.org/MadeToOrder",
+            seller: { "@id": "https://www.glovesstorm.com/#organization" },
+          },
+        }
+      : {}),
   };
 
   const breadcrumbsJsonLd = {

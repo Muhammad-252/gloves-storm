@@ -2,15 +2,16 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, CheckCircle2, Factory, Clock, Award, Globe, Truck } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ productCount }: { productCount: number }) {
   const regions = [
     {
       flag: "🇺🇸",
       country: "United States",
       role: "Primary Export Market",
       desc: "Sports apparel brands, collegiate teams, Amazon FBA sellers & streetwear labels across California, Texas, Florida & New York.",
-      speed: "4–7 Days Air",
+      speed: `${BUSINESS_CONFIG.airTransitShort} air`,
       href: "/manufacturers-usa",
     },
     {
@@ -18,7 +19,7 @@ export default function TestimonialsSection() {
       country: "United Kingdom",
       role: "Athletic Clubs & Teamwear",
       desc: "Premier sports academies, athletic clubs & sportswear brands in London, Manchester, Birmingham & Leeds.",
-      speed: "4–7 Days Air Express",
+      speed: `${BUSINESS_CONFIG.airTransitShort} air express`,
       href: "/manufacturers-uk",
     },
     {
@@ -26,7 +27,7 @@ export default function TestimonialsSection() {
       country: "Australia",
       role: "Fitness & Athleisure",
       desc: "Fitness studios, training gyms & outdoor activewear brands in Sydney, Melbourne, Brisbane & Perth.",
-      speed: "5–7 Days Air",
+      speed: `${BUSINESS_CONFIG.airTransitShort} air`,
       href: "/contact",
     },
     {
@@ -34,7 +35,7 @@ export default function TestimonialsSection() {
       country: "Germany",
       role: "Technical Sportswear",
       desc: "Performance fitness labels, athletic distributors & club sportswear across Berlin, Munich & Hamburg.",
-      speed: "4–5 Days Air Cargo",
+      speed: `${BUSINESS_CONFIG.airTransitShort} air cargo`,
       href: "/manufacturers-germany",
     },
     {
@@ -42,7 +43,7 @@ export default function TestimonialsSection() {
       country: "France",
       role: "Activewear & Streetwear",
       desc: "Sports clubs, training studios & bespoke luxury streetwear labels in Paris & Lyon.",
-      speed: "4–5 Days Air Freight",
+      speed: `${BUSINESS_CONFIG.airTransitShort} air freight`,
       href: "/manufacturers-france",
     },
     {
@@ -50,7 +51,7 @@ export default function TestimonialsSection() {
       country: "Canada",
       role: "Gym & Outerwear",
       desc: "Athletic clubs, collegiate athletics & heavyweight fleece streetwear across Toronto, Vancouver & Montreal.",
-      speed: "4–6 Days Door-to-Door",
+      speed: `${BUSINESS_CONFIG.airTransitShort} door to door`,
       href: "/contact",
     },
   ];
@@ -64,8 +65,8 @@ export default function TestimonialsSection() {
     },
     {
       icon: Award,
-      value: "90+ Product Specs",
-      label: "Verified Technical Patterns",
+      value: `${productCount} Product Designs`,
+      label: "Ready-Made Patterns to Start From",
       sub: "Teamwear, Gym Wear, Streetwear & Private Label",
     },
     {

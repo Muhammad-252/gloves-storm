@@ -1,3 +1,4 @@
+import { BUSINESS_CONFIG } from "@/lib/business";
 /**
  * Public price list 2026–27 (from Gloves_Storm_Price_List.xlsx).
  *
@@ -173,10 +174,10 @@ export const ORDER_TERMS: { title: string; body: string }[] = [
   { title: "Prices", body: "In USD per piece, set or pair, ex-factory Sialkot. Bulk shipping is quoted for each order; door-to-door DDP delivery is available on request." },
   { title: "What's included", body: "Fabric, pattern, cutting, stitching, sublimation on sportswear, one logo position and standard poly-bag packing." },
   { title: "Minimum order", body: "30 pieces per style. Sizes can be mixed within a style." },
-  { title: "Samples", body: "All-in price covering pattern, materials, making and express courier (DHL or FedEx). Made in 5–7 days, then 4–7 working days by courier." },
+  { title: "Samples", body: `All-in price covering pattern, materials, making and express courier (DHL or FedEx). Made in 5–7 days, then ${BUSINESS_CONFIG.airTransit} by courier.` },
   { title: "Production", body: "2–4 weeks for sportswear and 3–6 weeks for streetwear, starting after sample and artwork approval." },
   { title: "Payment", body: "50% advance to start production, 50% before dispatch." },
-  { title: "Delivery", body: "DHL or FedEx: 4–7 working days to the USA, UK, Europe and Australia." },
+  { title: "Delivery", body: `DHL or FedEx: ${BUSINESS_CONFIG.airTransit} to the USA, UK, Europe and Australia.` },
   { title: "Design", body: "Free digital mockup and quote within 48 hours of receiving your design." },
 ];
 

@@ -11,6 +11,8 @@ import { getProductFabricTag } from "@/lib/products";
 interface CategoryShowcaseProps {
   products: Product[];
   categories: Category[];
+  /** Number of live products in the full catalog, so every count on the page agrees. */
+  totalCount: number;
 }
 
 const CATEGORY_CHIPS = [
@@ -135,6 +137,7 @@ const HIDDEN_CATEGORY_SLUGS = ["boxing-equipment", "swimwear-beachwear"];
 export default function CategoryShowcaseSection({
   products,
   categories,
+  totalCount,
 }: CategoryShowcaseProps) {
   const [liveCategories, setLiveCategories] = useState<Category[]>(() =>
     categories.filter((c) => !HIDDEN_CATEGORY_SLUGS.includes(c.slug))
@@ -306,7 +309,7 @@ export default function CategoryShowcaseSection({
           </div>
 
           <div className="text-[11px] sm:text-xs text-neutral-500 font-mono">
-            Showing <span className="font-bold text-neutral-900">{filteredProducts.length}</span> verified specifications
+            Showing <span className="font-bold text-neutral-900">{filteredProducts.length}</span> of {totalCount} products
           </div>
         </div>
 
@@ -549,7 +552,7 @@ export default function CategoryShowcaseSection({
             href="/products"
             className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-neutral-950 hover:bg-[#FFB900] text-white hover:text-black font-medium text-[11px] sm:text-xs transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98] touch-manipulation w-full sm:w-auto"
           >
-            <span>EXPLORE FULL {products.length}+ SPECIFICATION CATALOG</span>
+            <span>EXPLORE ALL {totalCount} PRODUCTS</span>
             <ArrowUpRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>

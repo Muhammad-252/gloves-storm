@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import createGlobe from "cobe";
 import { MapPin, Compass, Sparkles } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export interface GlobeHub {
   id: string;
@@ -35,8 +36,8 @@ export const HUBS: GlobeHub[] = [
     coords: [40.7128, -74.0060],
     phi: 2.35,
     theta: 0.65,
-    transitAir: "4–6 Days (DHL Express)",
-    transitSea: "28–35 Days (Maersk Ocean)",
+    transitAir: `${BUSINESS_CONFIG.airTransit} (DHL Express)`,
+    transitSea: `${BUSINESS_CONFIG.seaTransit}`,
     popular: "Varsity Jackets, Activewear, Streetwear",
   },
   {
@@ -46,8 +47,8 @@ export const HUBS: GlobeHub[] = [
     coords: [51.5074, -0.1278],
     phi: 0.05,
     theta: 0.85,
-    transitAir: "4–7 Days (DHL / FedEx)",
-    transitSea: "24–30 Days (Port of Felixstowe/Rotterdam)",
+    transitAir: `${BUSINESS_CONFIG.airTransit} (DHL / FedEx)`,
+    transitSea: `${BUSINESS_CONFIG.seaTransit} (Felixstowe / Rotterdam)`,
     popular: "Teamwear Uniforms, Football Kits, Activewear",
   },
   {
@@ -57,8 +58,8 @@ export const HUBS: GlobeHub[] = [
     coords: [25.2048, 55.2708],
     phi: 4.65,
     theta: 0.45,
-    transitAir: "2–4 Days (Emirates SkyCargo)",
-    transitSea: "12–16 Days (Jebel Ali)",
+    transitAir: "2–3 Days (Emirates SkyCargo)",
+    transitSea: "10–14 Days (Jebel Ali)",
     popular: "Gym Activewear, Luxury Athleisure, Custom Hoodies",
   },
   {
@@ -68,8 +69,8 @@ export const HUBS: GlobeHub[] = [
     coords: [-33.8688, 151.2093],
     phi: 3.65,
     theta: -0.55,
-    transitAir: "5–7 Days (Air Freight)",
-    transitSea: "30–38 Days (Sydney/Melbourne)",
+    transitAir: `${BUSINESS_CONFIG.airTransit} (Air Freight)`,
+    transitSea: "28–34 Days (Sydney/Melbourne)",
     popular: "Compression Sets, Activewear, Gym Uniforms",
   },
   {
@@ -79,7 +80,7 @@ export const HUBS: GlobeHub[] = [
     coords: [35.6762, 139.6503],
     phi: 3.9,
     theta: 0.6,
-    transitAir: "4–7 Days (Air Express)",
+    transitAir: `${BUSINESS_CONFIG.airTransit} (Air Express)`,
     transitSea: "18–24 Days (Tokyo/Busan)",
     popular: "Leather Craftsmanship, Custom Team Caps",
   },

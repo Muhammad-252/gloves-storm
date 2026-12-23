@@ -60,6 +60,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
       canonical: `https://www.glovesstorm.com/products/${slug}`,
     },
     openGraph: {
+      type: "website",
       title: `${title} | Gloves Storm`,
       description,
       url: `https://www.glovesstorm.com/products/${slug}`,
