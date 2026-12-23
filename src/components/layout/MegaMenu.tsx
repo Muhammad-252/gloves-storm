@@ -537,7 +537,7 @@ export default function MegaMenu({
           <div className="flex items-center gap-4 sm:gap-6 font-mono">
             <span className="flex items-center gap-1.5 text-neutral-700 font-semibold">
               <ShieldCheck className="w-3.5 h-3.5 text-black" />
-              Certified Apparel OEM &amp; Exporter
+              Apparel OEM &amp; Exporter
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="hidden sm:inline">100% Export Quality Guarantee</span>

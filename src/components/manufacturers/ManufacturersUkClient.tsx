@@ -192,7 +192,7 @@ export default function ManufacturersUkClient({
                 <span>UK REACH &amp; Fabric Safety</span>
               </h3>
               <p>
-                For UK fashion brands, fitness labels, and school or club academies, material safety and fabric durability are non-negotiable. Tell us the rules your products must meet, such as UK REACH limits on dyes and chemicals, and we choose fabrics, inks and trims to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.
+                For UK fashion brands, fitness labels, and school or club academies, material safety and fabric durability are non-negotiable. Tell us the rules your products must meet, such as UK REACH limits on dyes and chemicals, and we choose fabrics, inks and trims to match. Where a mill can supply a test report for a fabric, we share it with you before production.
               </p>
               <p>
                 We ensure anti-pilling treatments, four-way stretch recovery, colourfastness to British washing standards, and hypoallergenic properties across all activewear, teamwear, and streetwear lines.

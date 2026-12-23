@@ -17,7 +17,7 @@ export default function StoreMessagesBar() {
     {
       icon: ShieldCheck,
       title: "Direct Sialkot Factory Craftsmanship",
-      subtitle: "No middlemen • Certified production",
+      subtitle: "No middlemen • Direct factory production",
     },
     {
       icon: Award,

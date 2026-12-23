@@ -71,7 +71,7 @@ const customizationItems = [
       "Complete your retail experience with custom woven damask neck labels, soft-touch matte hang tags, branded metal aglets, and biodegradable frosted zip slider polybags.",
     specs: [
       "High-definition 100-denier woven damask labels",
-      "FSC-certified heavyweight hang tags with metal grommets",
+      "Heavyweight hang tags with metal grommets",
       "Custom barcoded retail packaging",
     ],
     image:

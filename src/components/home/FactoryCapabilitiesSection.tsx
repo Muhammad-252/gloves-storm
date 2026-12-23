@@ -124,7 +124,7 @@ export default function FactoryCapabilitiesSection() {
 
                 <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-line flex items-center justify-between">
                   <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium">
-                    Export Certified Unit
+                    FBR-Registered Exporter
                   </span>
                   <Link
                     href="/about"

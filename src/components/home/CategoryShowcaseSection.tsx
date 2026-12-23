@@ -126,7 +126,7 @@ function getTechnicalBullets(product: Product, categorySlug?: string): string[] 
 
   // Default Technical Spec
   return [
-    "OEKO-TEX Certified Technical Fabric",
+    "Technical Performance Fabric",
     "Reinforced High-Tensile Stitching",
     "Pre-Shrunk & Silicon Washed",
   ];
