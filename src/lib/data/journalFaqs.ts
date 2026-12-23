@@ -653,4 +653,174 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
         "From September 27, 2026, only with proof. Vague claims such as \"eco-friendly\" or \"sustainable\" and uncertified sustainability labels are banned. Specific claims backed by certificates, such as \"60% organic cotton (GOTS certified)\", are allowed.",
     },
   ],
+  // Startup clothing brand series: main guide
+  "how-to-start-a-clothing-brand": [
+    {
+      question: "How much money do I need to start a clothing brand?",
+      answer:
+        "About $5,500 for a lean first drop of two styles and 100 pieces made with a low-MOQ factory and delivered to the USA, including samples, labels, shipping, duty, a store and launch marketing. A 3-style streetwear capsule costs about $17,000. Print on demand can start from $500 to $1,500, but with thin margins.",
+    },
+    {
+      question: "How long does it take to start a clothing brand?",
+      answer:
+        "About 4 months from idea to first sales with a low-MOQ manufacturer: 2 to 3 weeks for branding, 2 to 3 weeks for designs and tech packs, 3 to 5 weeks for samples, 3 to 6 weeks for bulk production and about a week for courier delivery.",
+    },
+    {
+      question: "Can I start a clothing brand with no experience?",
+      answer:
+        "Yes. Most founders start without fashion training. A manufacturer that builds tech packs from your sketches, sends samples and accepts small orders lets you learn on a low-risk first drop.",
+    },
+    {
+      question: "What is the minimum order for a new clothing brand?",
+      answer:
+        "With us, 30 pieces per style, and sizes can be mixed within that quantity. Many larger factories ask for 300 to 1,000 pieces, which is too much risk for a first drop.",
+    },
+    {
+      question: "Do I need an LLC to start a clothing brand in the USA?",
+      answer:
+        "It is not required, but an LLC separates your personal assets from the business and is the most common choice. You will also want a free EIN from the IRS, a business bank account and a seller's permit for sales tax in most states.",
+    },
+    {
+      question: "Should I start with print on demand or private label?",
+      answer:
+        "Print on demand is good for testing designs with almost no money. Private label gives you your own fabric, fit, labels and much better margins from 30 pieces per style, so it suits a brand you want to grow.",
+    },
+    {
+      question: "How do I find a clothing manufacturer for a small brand?",
+      answer:
+        "Look for low published minimums, clear sample prices, photos or video of similar work and written payment terms. Order a sample before bulk, and compare suppliers on landed cost, not just factory price.",
+    },
+  ],
+  // Startup clothing brand series: startup cost
+  "how-much-does-it-cost-to-start-a-clothing-brand": [
+    {
+      question: "What is the cheapest way to start a clothing brand?",
+      answer:
+        "Print on demand, from about $500 to $1,500, because you hold no stock. The cheapest way to start with your own product is a lean drop of one or two styles at 30 to 50 pieces each, which costs about $5,500 all in.",
+    },
+    {
+      question: "How much does it cost to start a streetwear brand?",
+      answer:
+        "About $17,000 for a typical 3-style capsule of 350 heavyweight pieces with an acid wash, delivered to the USA, including samples, branding, a store and $3,000 of launch marketing. A lean test drop costs about $5,500.",
+    },
+    {
+      question: "What percentage of my budget goes on inventory?",
+      answer:
+        "Usually 45 to 50 percent. Shipping and US duty add 15 to 20 percent, and the rest goes on samples, branding, your store and marketing.",
+    },
+    {
+      question: "What profit margin can a clothing brand make?",
+      answer:
+        "On a $95 heavyweight hoodie with a landed cost of about $46, gross margin is about 49 percent after card fees, before customer shipping, returns and ads. Price at 2.5 to 3.5 times landed cost.",
+    },
+    {
+      question: "How can I start a clothing line with little money?",
+      answer:
+        "Launch fewer styles, keep one print location, use stock fabric colors, mix sizes within the minimum order and open pre-orders once your sample is approved to fund the balance payment.",
+    },
+    {
+      question: "Is US import duty included in clothing startup costs?",
+      answer:
+        "It should be. US duty on a cotton hoodie from Pakistan is about 26.5 percent of its value in 2026. We can ship to the USA duty paid, so the duty is in your quote.",
+    },
+  ],
+  // Startup clothing brand series: manufacturer mistakes
+  "clothing-manufacturer-mistakes-startups": [
+    {
+      question: "What is the biggest mistake new clothing brands make?",
+      answer:
+        "Ordering bulk production before approving a physical sample. A sample costs $60 to $80 for a tee or hoodie; a bulk order with a fit or print problem can cost the whole first drop.",
+    },
+    {
+      question: "Should I pay a clothing manufacturer 100% up front?",
+      answer:
+        "Not with a new supplier. The norm for small orders is a deposit to start production and the balance before shipping, after you have seen photos of finished goods. Our terms are 50 percent and 50 percent.",
+    },
+    {
+      question: "How should I split sizes on my first order?",
+      answer:
+        "Use a size curve, not an even split. For 100 US unisex streetwear pieces a common split is about 4 XS, 14 S, 28 M, 28 L, 18 XL and 8 2XL. Choose a factory that lets you mix sizes within the minimum order.",
+    },
+    {
+      question: "What labels does clothing sold in the USA need?",
+      answer:
+        "A permanent label with fiber content, country of origin and your company name or RN number, plus care instructions under the FTC Care Labeling Rule.",
+    },
+    {
+      question: "What are red flags in a clothing manufacturer?",
+      answer:
+        "No sample, prices that drop with no change in spec, no photos of their own production, changing terms after you pay for the sample, and requests to pay a personal account or another company name.",
+    },
+    {
+      question: "Do I need a tech pack before contacting a manufacturer?",
+      answer:
+        "No, but you need one before sampling. A good factory can build it from your sketches and reference garments. Approve it in writing so the sample and bulk follow the same spec.",
+    },
+  ],
+  // Startup clothing brand series: puff vs screen print
+  "puff-print-vs-screen-print": [
+    {
+      question: "What is the difference between puff print and screen print?",
+      answer:
+        "Both are printed through a mesh screen. Screen print leaves a thin, flat ink film. Puff print adds an expanding agent to the ink, so it rises about 1 to 2 mm when cured and gives a soft, raised 3D finish.",
+    },
+    {
+      question: "Is puff print more expensive than screen print?",
+      answer:
+        "Yes. On our 2026 to 2027 price list one print is included in the garment, an extra screen print location is $1.00 and a puff print location is $2.00. US print shops also usually charge more for puff.",
+    },
+    {
+      question: "Does puff print crack or peel?",
+      answer:
+        "A properly cured puff print holds up well, but its raised surface can soften or show fine cracks after many washes. Wash inside out in cold water, dry on low or hang dry and never iron over the print.",
+    },
+    {
+      question: "What is the minimum line thickness for puff print?",
+      answer:
+        "Keep lines at least 2 mm thick and letters at least about 0.5 inch tall. Thinner lines and small text fill in as the ink rises.",
+    },
+    {
+      question: "Is puff print or puff embroidery better for caps?",
+      answer:
+        "Puff embroidery. Thread stitched over foam holds a sharp 3D shape on a structured cap front. Puff print suits larger logos on hoodies and tees.",
+    },
+    {
+      question: "Can you combine puff print and flat screen print in one design?",
+      answer:
+        "Yes. A flat graphic with a raised puff logo on top is one of the most popular streetwear looks. Each element is priced as its own location.",
+    },
+  ],
+  // Startup clothing brand series: sample timeline
+  "how-long-does-a-clothing-sample-take": [
+    {
+      question: "How long does it take to get a clothing sample?",
+      answer:
+        "About 2 to 3 weeks from tech pack to your door with an overseas factory: 1 to 2 days to quote, 2 to 3 days for pattern and fabric, 5 to 7 days to make and 4 to 7 working days by express courier to the USA.",
+    },
+    {
+      question: "How much does a clothing sample cost?",
+      answer:
+        "About $50 to $160 per piece with us, depending on the garment: $60 for a tee, $80 for a heavyweight hoodie, $100 for a sweatsuit set. The price includes pattern, materials, making and express courier.",
+    },
+    {
+      question: "How many sample rounds does a new style need?",
+      answer:
+        "One for private label styles on proven patterns, two when you change the fit or use a new print technique, and three or more for a pattern made from scratch.",
+    },
+    {
+      question: "What is a pre-production sample?",
+      answer:
+        "A sample in the final fabric, color, print, labels and trims, approved before bulk production. It becomes the standard the whole order must match.",
+    },
+    {
+      question: "How long does bulk production take after the sample is approved?",
+      answer:
+        "With us, 3 to 6 weeks for streetwear and 2 to 4 weeks for sportswear, then 4 to 7 working days by courier to the USA. Plan about 8 to 12 weeks from first contact to stock.",
+    },
+    {
+      question: "How can I get my clothing sample faster?",
+      answer:
+        "Send a complete tech pack with measurements and vector artwork, use stock fabric colors and trims for the first sample, and give feedback in one written list with photos.",
+    },
+  ],
 };
