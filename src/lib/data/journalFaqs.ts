@@ -298,7 +298,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Do you ship private label activewear to the UK?",
       answer:
-        "Yes, DDP to the UK, with air freight taking about 4 to 7 working days. Confirm current UK import VAT and duty for your product.",
+        "Yes. Shipping to the UK is included, duty-paid delivery is available and we confirm the terms on your quote. Air delivery takes about 4 to 7 working days.",
     },
   ],
 
@@ -398,7 +398,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Does the price include shipping?",
       answer:
-        "No. Prices are ex-factory Sialkot. Bulk shipping is quoted for each order, and door-to-door DDP delivery with duties handled is available on request.",
+        "Yes. Our prices include shipping to the USA, and bulk orders to the USA are delivered duty paid: we cover the US import duty. Samples go by express courier for speed, and any US duty on a sample is paid on arrival unless you ask for duty-paid delivery, which takes a little longer.",
     },
   ],
   "how-much-do-custom-team-uniforms-cost": [
@@ -430,7 +430,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Do the prices include shipping and import duties?",
       answer:
-        "No. Prices are ex-factory Sialkot. Bulk shipping is quoted for each order, and door-to-door DDP delivery with customs and duties handled is available on request.",
+        "Yes for the USA: prices include shipping, and bulk orders are delivered duty paid, so we cover the US import duty. Any US duty on a sample is paid on arrival unless you ask for duty-paid delivery. For the UK and Europe, shipping is included and duty-paid delivery is available; we confirm the terms on your quote.",
     },
   ],
   "custom-soccer-uniforms-guide": [
@@ -543,7 +543,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Can Gloves Storm deliver with duties paid?",
       answer:
-        "Yes. To the USA we ship door to door with duties paid (DDP), so nothing is due on arrival. To the UK and Europe we ship duty paid from our side, and any local charges on arrival, such as import VAT or a courier clearance fee, are paid by the buyer.",
+        "Yes. Bulk orders to the USA are delivered duty paid: we cover the US import duty, so nothing is due on arrival. Samples go by express courier for speed, and any US duty on a sample is paid by you unless you ask for duty-paid delivery. For the UK and Europe, shipping is included and duty-paid delivery is available; we confirm the terms on your quote.",
     },
   ],
   "us-import-duty-on-clothing-from-pakistan": [
@@ -1009,7 +1009,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Will I pay import duty on hoodies made in Pakistan?",
       answer:
-        "Hoodies imported into the USA are subject to US duties. Shipping to the USA is included in Gloves Storm's prices; ask when you order how import duty is handled for your shipment.",
+        "Hoodies imported into the USA are subject to US duties. Gloves Storm's prices include shipping to the USA, and bulk orders ship duty-paid, so we cover the US import duty. Samples go by express courier for speed, so any duty on a sample is paid on arrival unless you ask for slower duty-paid delivery.",
     },
   ],
 };

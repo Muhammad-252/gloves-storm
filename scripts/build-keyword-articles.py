@@ -201,7 +201,7 @@ pk_cn = page([
         [
             ["Sample", "5–7 working days"],
             ["Bulk production", "2–4 weeks after sample approval"],
-            ["Courier delivery", "4–7 working days to the USA, UK and EU (DDP on request)"],
+            ["Courier delivery", "4–7 working days to the USA, UK and EU (shipping included; US bulk orders duty paid)"],
         ],
     ),
     h2("communication-and-quality-control", "Communication and quality control"),
@@ -296,7 +296,7 @@ bjj = page([
         ("Send your design", "Share artwork, sizes and sleeve options, or ask us to help turn a sketch into a print-ready design."),
         ("Approve a sample", "We make a physical sample in 5–7 working days and courier it to you to test on the mat."),
         ("Bulk production", "After approval, bulk takes about 3 weeks, with checks during sewing and a final inspection."),
-        ("Delivery", "DHL or FedEx to your academy or warehouse in the USA, UK or EU in 4–7 working days. DDP with duties handled is available on request."),
+        ("Delivery", "DHL or FedEx to your academy or warehouse in the USA, UK or EU in 4–7 working days. Shipping is included. Bulk orders to the USA are delivered duty paid: we cover the US import duty."),
     ]),
     p(
         f"See the full specification on our {a('/products/gym-fitness-wear/custom-rash-guard-manufacturer', 'custom rash guard page')}, "
@@ -327,7 +327,7 @@ hoodie_cost = page([
     ),
     image("/images/products/hoodie-black.png", "Heavyweight custom hoodie made by Gloves Storm in Sialkot"),
     h2("hoodie-prices-by-type", "Hoodie prices by type and quantity"),
-    p("Prices are in USD per piece, ex-factory Sialkot, and include fabric, pattern, making and one print or embroidery position."),
+    p("Prices are in USD per piece and include shipping to the USA, fabric, pattern, making and one print or embroidery position."),
     table(
         ["Hoodie", "Fabric", "30–99 pcs", "100–299 pcs", "300+ pcs", "Sample, all-in"],
         [
