@@ -210,7 +210,7 @@ export default async function NicheLandingPage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.04em] text-ink mb-2">Factory prices</h2>
             <p className="text-sm text-neutral-600 mb-6">
-              Guide prices in USD, ex-factory Sialkot, from our 2026–27 price list. Final price depends on fabric, print and trims.
+              Guide prices in USD, {BUSINESS_CONFIG.priceBasis}, from our 2026–27 price list. Final price depends on fabric, print and trims.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
               <table className="w-full text-left text-xs sm:text-sm min-w-[560px]">

@@ -72,7 +72,7 @@ export const CATEGORY_INTEL: Record<
       },
       {
         q: "How does shipping and customs clearance work for USA and UK sports brands?",
-        a: `We provide turnkey DDP (Delivered Duty Paid) shipping to the USA and UK. We handle all export paperwork in Pakistan, air freight (${BUSINESS_CONFIG.airTransit}), customs clearance, and import duties directly to your doorstep with no surprise fees.`,
+        a: `Shipping is included in our prices. We handle export paperwork in Pakistan and air freight (${BUSINESS_CONFIG.airTransit}) to your door. ${BUSINESS_CONFIG.usBulkDuty} ${BUSINESS_CONFIG.ukEuDuty}`,
       },
     ],
     sampleLeadTime: "5–7 Days",
@@ -258,7 +258,7 @@ export const CATEGORY_INTEL: Record<
       },
       {
         q: "Do you handle international customs clearance and shipping to the USA and UK?",
-        a: "Yes. With our DDP (Delivered Duty Paid) shipping service, Gloves Storm handles export documentation in Pakistan, US Customs / HMRC UK entry, payment of applicable import duties, and final delivery directly to your facility or Amazon FBA warehouse.",
+        a: `Yes. Shipping is included in our prices, and we handle export documentation in Pakistan and delivery to your facility or Amazon FBA warehouse. ${BUSINESS_CONFIG.usBulkDuty} ${BUSINESS_CONFIG.ukEuDuty}`,
       },
     ],
     sampleLeadTime: "5–7 Days",

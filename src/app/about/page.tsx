@@ -98,8 +98,8 @@ const keyFacts = [
   {
     icon: Truck,
     label: "Worldwide Logistics",
-    value: "DDP air and sea worldwide",
-    detail: "Customs duties and import clearance documentation handled",
+    value: "Shipping included in our prices",
+    detail: "US bulk orders delivered duty paid; we cover the duty",
   },
 ];
 

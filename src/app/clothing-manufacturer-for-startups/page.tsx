@@ -97,7 +97,7 @@ const config: NicheLandingConfig = {
     },
     {
       q: "Do you ship to the USA, UK and Europe?",
-      a: `Yes. Orders ship by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, and we can quote DDP delivery with duties handled.`,
+      a: `Yes. Orders ship by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, and shipping is included in our prices. ${BUSINESS_CONFIG.usBulkDuty} ${BUSINESS_CONFIG.sampleDuty}`,
     },
   ],
   related: [

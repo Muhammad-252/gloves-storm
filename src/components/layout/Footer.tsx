@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Globe, Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 import SocialLinks from "../ui/SocialLinks";
 import { telHref, type PublicSiteSettings } from "@/lib/siteSettings";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 const categories = [
   { name: "Sportswear & Teamwear", href: "/products/sportswear-teamwear" },
@@ -218,7 +219,7 @@ export default function Footer({ settings }: { settings: PublicSiteSettings }) {
             <Link href="/privacy" className="hover:text-slate-900 transition-colors underline-offset-4 hover:underline">
               Privacy &amp; IP Protection
             </Link>
-            <span>Worldwide shipping · DDP on request</span>
+            <span>Shipping included · {BUSINESS_CONFIG.usBulkDutyShort}</span>
           </div>
         </div>
       </div>

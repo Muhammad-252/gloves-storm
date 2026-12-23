@@ -112,7 +112,7 @@ export default function HeroSection() {
 
               <p className="mt-5 sm:mt-7 text-[15px] sm:text-lg text-white/75 leading-relaxed max-w-xl">
                 Private label teamwear, gym wear and heavyweight streetwear for brands in the USA, UK and Europe.
-                From {BUSINESS_CONFIG.moq} pieces per style, samples in {BUSINESS_CONFIG.samplingDaysShort}, DDP delivery on request.
+                From {BUSINESS_CONFIG.moq} pieces per style, samples in {BUSINESS_CONFIG.samplingDaysShort}, shipping included and US bulk orders duty paid.
               </p>
 
               <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3">
