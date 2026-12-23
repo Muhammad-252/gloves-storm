@@ -199,3 +199,16 @@ export const CATALOGS = [
 export function unitLabel(unit: PriceUnit) {
   return unit === "set" ? "per set" : unit === "pair" ? "per pair" : "per piece";
 }
+
+/**
+ * Lowest and highest per-piece price on the published price list (all tiers, items sold
+ * per piece only). Used for the Organization schema's priceRange so it follows the price list.
+ */
+export function perPiecePriceRange(): string {
+  const prices = [...SPORTSWEAR_PRICES, ...STREETWEAR_PRICES]
+    .flatMap((g) => g.items)
+    .filter((i) => i.unit === "pc")
+    .flatMap((i) => i.prices);
+  const fmt = (n: number) => `$${n.toFixed(2)}`;
+  return `${fmt(Math.min(...prices))}–${fmt(Math.max(...prices))} per piece`;
+}
