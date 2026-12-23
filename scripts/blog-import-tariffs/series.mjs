@@ -134,7 +134,7 @@ const TOKENS = {
       <div class="w-14 h-14 rounded-2xl bg-neutral-900 text-[#FFB900] font-black text-xl flex items-center justify-center shrink-0 border border-neutral-700 shadow-sm">MA</div>
       <div>
         <h4 class="text-base font-bold text-neutral-900 mb-1">About the Author: Muhammad Arslan</h4>
-        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">Muhammad Arslan is the founder of Gloves Storm in Sialkot, Pakistan, which makes streetwear, gym wear and team uniforms for brands, clubs and distributors in the USA, UK and Europe, and ships them ex-factory or door to door with duties paid.</p>
+        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">Muhammad Arslan is the founder of Gloves Storm in Sialkot, Pakistan, which makes streetwear, gym wear and team uniforms for brands, clubs and distributors in the USA, UK and Europe, and ships them door to door, with shipping included in the price.</p>
       </div>
     </div>
   </div>`,
