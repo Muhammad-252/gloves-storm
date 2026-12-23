@@ -57,7 +57,7 @@ const DESTINATIONS: RouteInfo[] = [
     flag: "🇪🇺",
     air: `${BUSINESS_CONFIG.airTransit} (Air Cargo)`,
     sea: `${BUSINESS_CONFIG.seaTransit} (Rotterdam)`,
-    terms: "CE Certified / Duty Paid Delivery",
+    terms: "DDP Duty-Paid Delivery",
     x: 52,
     y: 31,
   },

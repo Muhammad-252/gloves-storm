@@ -216,8 +216,8 @@ export const CATEGORY_INTEL: Record<
         icon: "shield",
       },
       {
-        title: "Certified Mill Sourcing & Technical Knits",
-        desc: "Direct integration with OEKO-TEX Standard 100 certified knitting mills and sustainable organic cotton, poly-spandex, and fleece suppliers.",
+        title: "Mill Sourcing & Technical Knits",
+        desc: "Fabric sourced directly from knitting mills, including organic cotton, poly-spandex and fleece suppliers.",
         icon: "layers",
       },
       {

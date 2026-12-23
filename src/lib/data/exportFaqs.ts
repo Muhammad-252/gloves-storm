@@ -52,7 +52,7 @@ export const ukFaqs: ExportFaqItem[] = [
   {
     question: "Do your custom garments and sportswear meet UK safety and textile standards?",
     answer:
-      "We make garments to meet the UK rules you sell under, including UK REACH limits on dyes and chemicals and the fibre labelling regulations. Tell us your requirements before sampling and we choose fabrics, inks and trims to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.",
+      "We make garments to meet the UK rules you sell under, including UK REACH limits on dyes and chemicals and the fibre labelling regulations. Tell us your requirements before sampling and we choose fabrics, inks and trims to match. Where a mill can supply a test report for a fabric, we share it with you before production.",
   },
   {
     question: "What is the delivery time to the UK from order confirmation?",
@@ -85,9 +85,9 @@ export const europeFaqs: ExportFaqItem[] = [
       "Yes. We support commercial invoicing and international bank wire payments in Euros (EUR) to prevent currency conversion costs for EU registered businesses.",
   },
   {
-    question: "Can you make garments that meet EU REACH and OEKO-TEX requirements?",
+    question: "Can you make garments that meet EU REACH requirements?",
     answer:
-      "Yes. Tell us the rules your products must meet, such as EU REACH limits on dyes and chemicals, and we choose fabrics, threads, trims and inks to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.",
+      "Yes. Tell us the rules your products must meet, such as EU REACH limits on dyes and chemicals, and we choose fabrics, threads, trims and inks to match. Where a mill can supply a test report for a fabric, we share it with you before production.",
   },
 ];
 

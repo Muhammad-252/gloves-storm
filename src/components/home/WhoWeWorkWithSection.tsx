@@ -34,7 +34,7 @@ const segments = [
   },
   {
     title: "Wholesale suppliers",
-    desc: "Wholesalers requiring bulk container-load production of certified sportswear, team uniforms, and activewear with consistent QC.",
+    desc: "Wholesalers requiring bulk container-load production of sportswear, team uniforms, and activewear with consistent QC.",
     icon: Store,
     href: "/pricing",
   },

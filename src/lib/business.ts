@@ -20,7 +20,7 @@ export const BUSINESS_CONFIG = {
   bulkDaysShort: "2–6 weeks",
 
   // Shipping transit times. Every page should read these instead of writing its own figures.
-  // TODO-CONFIRM: sea figure awaiting owner confirmation (site showed both 22–26 and 24–32 days)
+  // Confirmed by the owner 2026-12-23.
   airTransit: "4–7 working days", // DHL / FedEx / air express, door to door
   airTransitShort: "4–7 days",
   seaTransit: "22–26 days", // sea freight, port to port
@@ -38,7 +38,7 @@ export const BUSINESS_CONFIG = {
     "https://wa.me/923417146935?text=Hi%20Gloves%20Storm%2C%20I'm%20interested%20in%20custom%20manufacturing%20and%20would%20like%20to%20discuss%20a%20project.",
 
   // Physical Factory Location
-  // Matches the address saved in Admin > Settings (shown in the footer and contact page).
+  // Confirmed by the owner 2026-12-23; matches the address in Admin > Settings.
   address: {
     street: "Doburji Araiyan Rd, Neka Pura",
     city: "Sialkot",
@@ -66,8 +66,9 @@ export const BUSINESS_CONFIG = {
     facebook: "https://facebook.com/glovesstorm",
   },
 
-  // Certifications list (Empty by default until owner provides verified documentation)
-  // TODO-CONFIRM: Provide verified factory certifications (e.g. ISO 9001, OEKO-TEX Standard 100, BSCI, WRAP, SEDEX)
+  // Certifications list. Confirmed by the owner (2026-12-23): only FBR registration and
+  // Sialkot Chamber (SCCI) membership, both uploaded in Admin > Settings. No OEKO-TEX, ISO,
+  // BSCI, WRAP or SEDEX certificates, so pages must not claim them.
   certifications: [] as Array<{
     name: string;
     issuer: string;

@@ -118,7 +118,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Do you offer eco-friendly or sustainable gym wear manufacturing?",
       answer:
-        "We offer recycled polyester (rPET) and REPREVE-certified fabric options for brands committed to more sustainable production. These carry a small premium over virgin fabric but are increasingly important for brands targeting the UK and European market where sustainability is a stronger purchase driver. Ask about this option when requesting your quote.",
+        "We offer recycled polyester (rPET) fabric options for brands committed to more sustainable production. These carry a small premium over virgin fabric but are increasingly important for brands targeting the UK and European market where sustainability is a stronger purchase driver. Ask about this option when requesting your quote.",
     },
     {
       question: "What is the lead time from order confirmation to delivery in the USA?",

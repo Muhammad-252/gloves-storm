@@ -299,7 +299,7 @@ export default function AboutPage() {
                 Zero Child Labor Guarantee
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Zero tolerance policy with certified age verification, audited by third-party international trade monitors.
+                Zero tolerance policy: we check the age of every worker before they join.
               </p>
             </div>
             <div className="p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] hover:-translate-y-1 transition-all duration-300 sm:col-span-2 lg:col-span-1">

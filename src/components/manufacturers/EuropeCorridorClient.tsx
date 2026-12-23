@@ -167,7 +167,7 @@ export default function EuropeCorridorClient({
                 <span>EU REACH &amp; fabric safety</span>
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Tell us the rules your products must meet, such as EU REACH limits on dyes and chemicals, and we choose fabrics, inks and trims to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.
+                Tell us the rules your products must meet, such as EU REACH limits on dyes and chemicals, and we choose fabrics, inks and trims to match. Where a mill can supply a test report for a fabric, we share it with you before production.
               </p>
             </div>
           </div>

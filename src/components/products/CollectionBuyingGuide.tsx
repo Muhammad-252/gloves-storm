@@ -65,7 +65,7 @@ export default function CollectionBuyingGuide({
             1. Premium Raw Materials
           </h3>
           <p className="text-[11px] sm:text-xs text-neutral-600 leading-relaxed">
-            From certified full-grain cowhides and butter-soft sheepskin to 450+ GSM loopback French Terry and Italian sublimation inks, all textiles undergo colorfastness and tensile stress testing.
+            From full-grain cowhides and butter-soft sheepskin to 450+ GSM loopback French Terry and Italian sublimation inks, all textiles undergo colorfastness and tensile stress testing.
           </p>
         </div>
 
