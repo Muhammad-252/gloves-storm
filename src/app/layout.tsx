@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import Script from "next/script";
 import { BUSINESS_CONFIG } from "@/lib/business";
+import { perPiecePriceRange } from "@/lib/data/priceList";
 import { getPublicSiteSettings } from "@/lib/siteSettings";
 
 const geistSans = Geist({
@@ -128,6 +129,7 @@ const organizationSchema = {
         "International OEM and private label manufacturer and exporter of custom clothing, sportswear, activewear, streetwear, and team uniforms. Direct factory manufacturing facility with global export corridors to the USA, UK, EU, and worldwide.",
       telephone: BUSINESS_CONFIG.phone,
       email: BUSINESS_CONFIG.email,
+      priceRange: perPiecePriceRange(),
       areaServed: [
         "United States",
         "United Kingdom",
