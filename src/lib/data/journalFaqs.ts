@@ -1009,7 +1009,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Will I pay import duty on hoodies made in Pakistan?",
       answer:
-        "Hoodies imported into the USA are subject to US duties. Shipping to the USA is included in Gloves Storm's prices; ask when you order how import duty is handled for your shipment.",
+        "Hoodies imported into the USA are subject to US duties. Gloves Storm's prices include shipping to the USA, and bulk orders ship duty-paid, so we cover the US import duty. Samples go by express courier for speed, so any duty on a sample is paid on arrival unless you ask for slower duty-paid delivery.",
     },
   ],
 };
