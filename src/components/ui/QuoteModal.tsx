@@ -83,7 +83,7 @@ export default function QuoteModal({
         message: formData.message || "Requested direct factory quotation.",
         tech_pack_url: null,
         reference_files: [],
-      });
+      }, inquiryType === "Sample" ? "sample_request" : "quote_request");
 
       // Reset form field values immediately after submission
       resetForm();

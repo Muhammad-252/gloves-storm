@@ -8,6 +8,7 @@ import {
   SiteSettings,
   InquiryStatus,
 } from "@/types/database";
+import { trackLead } from "@/lib/analytics";
 
 export async function saveProduct(product: Partial<Product>): Promise<Product> {
   const res = await fetch("/api/products", {
@@ -143,7 +144,8 @@ export async function saveSiteSettings(settings: Partial<SiteSettings>): Promise
 }
 
 export async function createInquiry(
-  inquiry: Omit<Inquiry, "id" | "status" | "created_at">
+  inquiry: Omit<Inquiry, "id" | "status" | "created_at">,
+  formType = "inquiry"
 ): Promise<Inquiry> {
   // Direct client-side dispatch to FormSubmit so notification reaches glovesstorm@gmail.com immediately
   if (typeof window !== "undefined") {
@@ -192,6 +194,14 @@ export async function createInquiry(
   if (!res.ok || !data.success) {
     throw new Error(data.error || "Failed to submit inquiry");
   }
+  // Count the lead in Google Analytics only once it is saved.
+  trackLead({
+    formType,
+    productCategory: inquiry.product_category,
+    productName: inquiry.product_name,
+    quantity: inquiry.estimated_quantity,
+    country: inquiry.country,
+  });
   return data.inquiry;
 }
 

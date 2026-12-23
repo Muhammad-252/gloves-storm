@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import ContactClickTracker from "@/components/layout/ContactClickTracker";
 import Script from "next/script";
 import { BUSINESS_CONFIG } from "@/lib/business";
 import { perPiecePriceRange } from "@/lib/data/priceList";
@@ -269,6 +270,7 @@ export default async function RootLayout({
         <main className="flex-1 w-full">{children}</main>
         <Footer settings={settings} />
         <WhatsAppButton phoneNumber={settings.whatsapp} />
+        <ContactClickTracker />
 
         {/* Global SVG Gooey Filter for Liquid Pill Buttons */}
         <svg
