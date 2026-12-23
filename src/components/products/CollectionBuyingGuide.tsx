@@ -36,7 +36,7 @@ export default function CollectionBuyingGuide({
     },
     {
       q: "Do you ship door-to-door with customs clearance included?",
-      a: "Yes. We provide DDP (Delivered Duty Paid) express air and ocean freight to the United States, United Kingdom, Canada, Australia, and European Union with all customs duties handled.",
+      a: `Yes. Shipping is included in our prices. ${BUSINESS_CONFIG.usBulkDuty} ${BUSINESS_CONFIG.ukEuDuty}`,
     },
   ];
 

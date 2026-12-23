@@ -62,7 +62,7 @@ const US_DUTY: LocalMarket["duty"] = {
     "A 10% Section 301 tariff has applied to goods from Pakistan since July 24, 2026. It is being challenged at the US Court of International Trade, but US Customs is still collecting it.",
     "There is no duty-free allowance any more. The $800 de minimis exemption ended on August 29, 2025, so samples pay duty too.",
     "Shipments worth more than $2,500 need a formal customs entry, usually through a licensed customs broker. Smaller ones can clear through DHL or FedEx.",
-    "Ask for a DDP quote and we include duty and customs clearance in the price.",
+    BUSINESS_CONFIG.usBulkDuty,
   ],
   guide: US_DUTY_GUIDE,
   sources: [

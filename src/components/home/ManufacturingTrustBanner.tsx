@@ -7,7 +7,7 @@ const credentials = [
   "Tajima embroidery",
   "Italian Kiian sublimation",
   "AQL 2.5 inspection",
-  "DDP delivery on request",
+  `Shipping included · ${BUSINESS_CONFIG.usBulkDutyShort}`,
 ];
 
 export default function ManufacturingTrustBanner() {

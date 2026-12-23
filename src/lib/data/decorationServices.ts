@@ -21,7 +21,7 @@ export const SERVICES_HUB = { label: "Printing & embroidery", href: "/services" 
 
 const US_SHIPPING_FAQ = {
   q: "Do you ship to the USA, and how long does it take?",
-  a: `Yes, most of our orders go to US brands. Samples reach the US in about ${BUSINESS_CONFIG.airTransit} by DHL or FedEx. Bulk orders ship by express courier or air freight, and we can quote door-to-door DDP delivery so duties and customs are handled before the boxes reach you.`,
+  a: `Yes, most of our orders go to US brands. Samples reach the US in about ${BUSINESS_CONFIG.airTransit} by DHL or FedEx. Shipping is included in our prices, and ${BUSINESS_CONFIG.usBulkDuty.charAt(0).toLowerCase() + BUSINESS_CONFIG.usBulkDuty.slice(1)}`,
 };
 
 /** Questions US buyers ask on every decoration order. Facts match ORDER_TERMS in priceList.ts. */
@@ -29,7 +29,7 @@ export const US_BUYER_FAQS = [
   US_SHIPPING_FAQ,
   {
     q: "Will I pay import duty when the order arrives in the US?",
-    a: "Yes, clothing imported into the US pays duty. The rate depends on the fabric: cotton knits such as hoodies and tees pay around 16–17%, while polyester and nylon knits such as jerseys and leggings pay more, plus a 10% tariff on goods from Pakistan (as of December 2026). If you would rather not deal with customs, ask for a DDP quote and we include duties and clearance in the price. Our US import duty guide has the details.",
+    a: `Not on bulk orders. Clothing imported into the US pays duty (around 16–17% for cotton knits such as hoodies and tees, more for polyester and nylon knits, plus a 10% tariff on goods from Pakistan as of December 2026), but bulk orders are delivered duty paid and we cover it. ${BUSINESS_CONFIG.sampleDuty} Our US import duty guide has the details.`,
   },
   {
     q: "How do I pay, and what are your payment terms?",
@@ -75,7 +75,7 @@ export const DECORATION_SERVICES: DecorationService[] = [
         "MOQ 30 pieces per design, sizes can be mixed",
         "Plastisol and water-based inks, Pantone matched",
         "One print included on most garments, extra locations $1.00",
-        "Shipped to the USA by DHL or FedEx, DDP on request",
+        "Shipped to the USA by DHL or FedEx, bulk orders duty paid",
       ],
       productsHeading: "Garments we screen print most",
       productSlugs: [

@@ -26,13 +26,21 @@ export const BUSINESS_CONFIG = {
   seaTransit: "22–26 days", // sea freight, port to port
   seaTransitShort: "22–26 days",
 
-  // What our prices include for delivery. Confirmed by the owner 2026-12-23: shipping to the
-  // USA is included in the price. DRAFT: wording for US import duty, order sizes, air vs sea
-  // and UK/EU is waiting on the owner's answers. Change it here and every page follows.
-  priceBasis: "including shipping to the USA",
-  priceBasisShort: "USA shipping included",
-  priceTerms:
-    "In USD per piece, set or pair, including shipping to your door in the USA by DHL or FedEx.",
+  // What our prices include for delivery, confirmed by the owner 2026-12-23. Every page and
+  // journal post should use this wording. Say "duty paid, we cover the duty", never "no duty"
+  // or "tax-free": duty is still owed on clothing from Pakistan, we just pay it.
+  // Sea freight is not confirmed either way, so do not mention it in price terms.
+  priceBasis: "including shipping",
+  priceBasisShort: "Shipping included",
+  usBulkDuty: "Bulk orders to the USA are delivered duty paid: we cover the US import duty.",
+  usBulkDutyShort: "US bulk orders duty paid",
+  sampleDuty:
+    "Samples go straight to you by express courier for speed, and any US import duty on a sample is paid by you on arrival. If you prefer, we can send your sample duty paid; it takes a little longer.",
+  ukEuDuty:
+    "For the UK and Europe, shipping is included and duty-paid delivery is available; we confirm the terms on your quote.",
+  get priceTerms() {
+    return `In USD per piece, set or pair, including shipping to your door. ${this.usBulkDuty} ${this.ukEuDuty}`;
+  },
 
   // Contact Information
   // TODO-CONFIRM: Switch to a domain address (e.g. sales@glovesstorm.com) once that mailbox exists.

@@ -28,7 +28,7 @@ export const PRODUCT_GUIDES: Record<string, ProductGuide> = {
           `Pattern and sample. Your first sample is made in 5–7 days and couriered to you in ${BUSINESS_CONFIG.airTransit}.`,
           "Approve fit, fabric and print. Changes are made on a second sample if needed.",
           "Bulk production in 2–4 weeks after approval, with 50% paid to start and 50% before dispatch.",
-          `Shipping by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, or door-to-door DDP delivery on request.`,
+          `Shipping by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, included in the price. ${BUSINESS_CONFIG.usBulkDuty}`,
         ],
       },
       {

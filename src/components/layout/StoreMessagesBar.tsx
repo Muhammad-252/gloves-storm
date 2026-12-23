@@ -1,6 +1,7 @@
 "use client";
 
 import { Scissors, Plane, ShieldCheck, Award } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export default function StoreMessagesBar() {
   const messages = [
@@ -12,7 +13,7 @@ export default function StoreMessagesBar() {
     {
       icon: Plane,
       title: "Worldwide Express Air Shipping",
-      subtitle: "DDP door-to-door delivery on request",
+      subtitle: `Shipping included · ${BUSINESS_CONFIG.usBulkDutyShort}`,
     },
     {
       icon: ShieldCheck,

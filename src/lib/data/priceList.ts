@@ -174,7 +174,7 @@ export const ORDER_TERMS: { title: string; body: string }[] = [
   { title: "Prices", body: BUSINESS_CONFIG.priceTerms },
   { title: "What's included", body: "Fabric, pattern, cutting, stitching, sublimation on sportswear, one logo position and standard poly-bag packing." },
   { title: "Minimum order", body: "30 pieces per style. Sizes can be mixed within a style." },
-  { title: "Samples", body: `All-in price covering pattern, materials, making and express courier (DHL or FedEx). Made in 5–7 days, then ${BUSINESS_CONFIG.airTransit} by courier.` },
+  { title: "Samples", body: `All-in price covering pattern, materials, making and express courier (DHL or FedEx). Made in 5–7 days, then ${BUSINESS_CONFIG.airTransit} by courier. ${BUSINESS_CONFIG.sampleDuty}` },
   { title: "Production", body: "2–4 weeks for sportswear and 3–6 weeks for streetwear, starting after sample and artwork approval." },
   { title: "Payment", body: "50% advance to start production, 50% before dispatch." },
   { title: "Delivery", body: `DHL or FedEx: ${BUSINESS_CONFIG.airTransit} to the USA, UK, Europe and Australia.` },

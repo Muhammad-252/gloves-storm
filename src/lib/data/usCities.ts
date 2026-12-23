@@ -49,7 +49,7 @@ export const CITY_PAGES: CityPage[] = [
       highlights: [
         "450–500 gsm French terry and acid washes",
         "Puff print, embroidery and custom labels",
-        "Air freight into LAX, DDP on request",
+        "Air freight into LAX, bulk orders duty paid",
         "MOQ 30 per style, ideal for drops",
       ],
       productsHeading: "What LA brands order from us",
@@ -73,7 +73,7 @@ export const CITY_PAGES: CityPage[] = [
         remoteFaq("Los Angeles"),
         {
           q: "Is it cheaper than manufacturing in LA?",
-          a: "Usually, yes, by a wide margin even after US duty. A 450–500 gsm heavyweight hoodie starts at $28 per piece at 300+ pieces, with shipping to the USA included. Our landed cost guide shows how to compare the full cost.",
+          a: "Usually, yes, by a wide margin. A 450–500 gsm heavyweight hoodie starts at $28 per piece at 300+ pieces, with shipping included and US duty paid by us on bulk orders. Our landed cost guide shows how to compare the full cost.",
         },
         ...US_BUYER_FAQS,
       ],
@@ -100,7 +100,7 @@ export const CITY_PAGES: CityPage[] = [
       highlights: [
         "Private label streetwear and essentials",
         "Sublimated team uniforms with names and numbers",
-        "Air freight into JFK, DDP on request",
+        "Air freight into JFK, bulk orders duty paid",
         "MOQ 30 per style",
       ],
       productsHeading: "Popular with New York buyers",
@@ -156,7 +156,7 @@ export const CITY_PAGES: CityPage[] = [
         "Lightweight, quick-dry activewear fabrics",
         "Leggings, sports bras and gym sets",
         "Sublimated soccer kits for clubs",
-        "Air freight into MIA, DDP on request",
+        "Air freight into MIA, bulk orders duty paid",
       ],
       productsHeading: "What Miami buyers order",
       productSlugs: [
@@ -206,7 +206,7 @@ export const CITY_PAGES: CityPage[] = [
         "Hockey, baseball, basketball and soccer uniforms",
         "Heavyweight fleece and puffer jackets",
         "Team warm-ups and quarter-zips",
-        "Air freight via O'Hare, DDP on request",
+        "Air freight via O'Hare, bulk orders duty paid",
       ],
       productsHeading: "What Chicago buyers order",
       productSlugs: [
@@ -256,7 +256,7 @@ export const CITY_PAGES: CityPage[] = [
         "Football jerseys from $20.50, pants from $23.78",
         "7v7 and flag football uniforms",
         "Gym wear and streetwear for Texas brands",
-        "Air freight into DFW or IAH, DDP on request",
+        "Air freight into DFW or IAH, bulk orders duty paid",
       ],
       productsHeading: "What Texas buyers order",
       productSlugs: [

@@ -15,7 +15,7 @@ export const HOME_FAQS = [
   {
     question: "Do you manufacture and export custom apparel to the USA and UK?",
     answer:
-      `Yes. The USA and UK are our primary export corridors, alongside the EU, Canada, and Australia. Our prices include shipping to the USA. Orders ship by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}, and we can quote door-to-door DDP (Delivered Duty Paid) delivery with customs clearance and duties handled.`,
+      `Yes. The USA and UK are our primary export corridors, alongside the EU, Canada, and Australia. Our prices include shipping, and orders ship by DHL or FedEx in ${BUSINESS_CONFIG.airTransit}. ${BUSINESS_CONFIG.usBulkDuty} ${BUSINESS_CONFIG.ukEuDuty}`,
   },
   {
     question: "How long does custom clothing sampling take?",

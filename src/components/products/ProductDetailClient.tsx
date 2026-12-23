@@ -154,7 +154,7 @@ export default function ProductDetailClient({
     { label: "Minimum order", value: `${moq} pcs` },
     { label: "Sample", value: `Made in ${BUSINESS_CONFIG.samplingDaysShort}` },
     { label: "Production", value: product.lead_time || BUSINESS_CONFIG.bulkDaysShort },
-    { label: "Shipping", value: `DHL / FedEx · ${BUSINESS_CONFIG.priceBasisShort}` },
+    { label: "Shipping", value: `DHL / FedEx · included in price` },
   ];
 
   const openInquiry = (type: "Quote" | "Sample") => {
@@ -341,7 +341,7 @@ export default function ProductDetailClient({
               ) : null}
 
               <p className="text-[12px] text-ink/55 leading-relaxed">
-                Includes fabric, making, one logo position and shipping to the USA. Extra branding is priced per piece.
+                Includes fabric, making, one logo position and shipping. Extra branding is priced per piece. {BUSINESS_CONFIG.usBulkDuty}
               </p>
             </div>
           ) : (
