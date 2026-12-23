@@ -823,4 +823,154 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
         "Send a complete tech pack with measurements and vector artwork, use stock fabric colors and trims for the first sample, and give feedback in one written list with photos.",
     },
   ],
+  // Custom hoodie manufacturing series: main guide
+  "custom-hoodie-manufacturer-guide": [
+    {
+      question: "What is the minimum order for custom hoodies?",
+      answer:
+        "With us, 30 pieces per style, and sizes can be mixed within that quantity. Many large overseas factories ask for 300 to 1,000 pieces per color, and US print shops on blank hoodies often start at 12 to 50 pieces.",
+    },
+    {
+      question: "How much does it cost to have custom hoodies made?",
+      answer:
+        "On our 2026–27 price list a 450–500 gsm heavyweight hoodie costs $35 per piece at 30–99 pieces, $29.75 at 100–299 and $28 at 300+, including one print or embroidery. A 350–400 gsm pullover starts at $32 and a zip-up at $34. Shipping and US import duty are extra.",
+    },
+    {
+      question: "What GSM is best for a streetwear hoodie?",
+      answer:
+        "450–500 gsm French terry is the premium streetwear standard because it holds a boxy shape and feels heavy in the hand. 350–400 gsm is a classic midweight hoodie, and 240–300 gsm suits gym and layering hoodies.",
+    },
+    {
+      question: "How long does it take to manufacture custom hoodies?",
+      answer:
+        "About 8 to 10 weeks from first message to delivery for a new style: a sample in 5–7 days plus 4–7 working days by courier, your review, 3–4 weeks of bulk production and 4–7 working days by courier to the USA.",
+    },
+    {
+      question: "Should I use a hoodie manufacturer in the USA or overseas?",
+      answer:
+        "A US cut-and-sew shop is fastest and lets you sell Made in USA, but usually costs several times more per piece. An overseas private label factory such as ours in Pakistan makes heavyweight hoodies from $28 to $35 per piece with low minimums, at the cost of a longer lead time.",
+    },
+    {
+      question: "Can I use my own labels on custom hoodies?",
+      answer:
+        "Yes. A private label manufacturer sews in your woven neck label, care and content label and hang tag during production. On our price list a custom woven label plus hang tag is $0.50 per piece.",
+    },
+  ],
+  // Custom hoodie manufacturing series: fit guide
+  "hoodie-fit-guide-oversized-boxy-regular": [
+    {
+      question: "What is the difference between a boxy and an oversized hoodie?",
+      answer:
+        "A boxy hoodie is wide and relatively short, about 24 inches across and 26 inches long in a size M, with a dropped shoulder and a tall rib. An oversized hoodie is wide and long, about 25.5 inches across and 29 inches long in a size M.",
+    },
+    {
+      question: "How do you measure a hoodie for a size chart?",
+      answer:
+        "Lay it flat and measure body width 1 inch below the armholes, body length from the high point of the shoulder to the hem, shoulder width seam to seam, sleeve length from the shoulder seam to the cuff end and the height of the ribs.",
+    },
+    {
+      question: "Should I size up for an oversized look?",
+      answer:
+        "Sizing up a regular hoodie gives longer sleeves and a bigger hood as well as more width. A true oversized or boxy pattern keeps the sleeves and hood in proportion, so tell customers to take their usual size in your oversized fit.",
+    },
+    {
+      question: "How much does a hoodie shrink?",
+      answer:
+        "Cotton fleece and French terry usually shrink 3–5% in length if the fabric was not pre-shrunk, more after a garment wash. Ask your manufacturer for pre-shrunk fabric and approve measurements taken after a wash.",
+    },
+    {
+      question: "What fabric weight suits a boxy hoodie?",
+      answer:
+        "450–500 gsm French terry. Heavy fabric holds the square boxy shape; in light fabric a boxy cut just looks short.",
+    },
+  ],
+  // Custom hoodie manufacturing series: washes
+  "acid-wash-vs-garment-dyed-hoodies": [
+    {
+      question: "Is acid wash made with acid?",
+      answer:
+        "No. Acid wash uses pumice stones soaked in a bleaching agent, usually potassium permanganate or chlorine bleach, tumbled with the finished garments. The stones strip color unevenly, leaving a marbled pattern.",
+    },
+    {
+      question: "What does garment dyed mean on a hoodie?",
+      answer:
+        "The hoodie was sewn in undyed fabric and then dyed as a finished garment, so the color goes into every seam and rib, the fabric becomes softer and the color varies slightly between pieces.",
+    },
+    {
+      question: "What is the difference between garment dye and pigment dye?",
+      answer:
+        "Garment dye usually uses reactive dye that bonds with cotton and keeps its color. Pigment dye sits on the surface with a binder and fades with every wash, giving a chalky, vintage look.",
+    },
+    {
+      question: "How much does an acid wash add to a custom hoodie?",
+      answer:
+        "On our 2026–27 price list any acid, vintage or garment-dye wash is $2.50 per piece on top of the garment, from 30 pieces per style.",
+    },
+    {
+      question: "Do washed hoodies shrink more?",
+      answer:
+        "Yes. A garment wash usually shrinks a cotton hoodie 3–5% in length and 2–4% in width, so the pattern must be cut bigger to land on your size chart after the wash.",
+    },
+    {
+      question: "Should I print before or after the acid wash?",
+      answer:
+        "After. Bleach and stones damage prints, and garment dye changes ink colors. The standard order is sew, wash or dye, dry, then print or embroider.",
+    },
+  ],
+  // Custom hoodie manufacturing series: printing methods
+  "best-printing-method-for-hoodies": [
+    {
+      question: "What is the best printing method for hoodies?",
+      answer:
+        "Screen printing for most production runs: it is the most durable and cheapest per piece for bold designs in up to about 6 colors. Use DTF for full-color designs, embroidery for chest logos and 3D puff for a raised wordmark.",
+    },
+    {
+      question: "Is DTF or DTG better for hoodies?",
+      answer:
+        "DTF is usually better on hoodies. It gives bright full color on any fabric, including dark fleece and blends. DTG feels softer but works best on 100% cotton, can look washed out on dark fleece and fades faster.",
+    },
+    {
+      question: "Does screen printing crack on hoodies?",
+      answer:
+        "Not when the ink is fully cured and suited to fleece. Cracking usually comes from under-curing or very thick ink. Wash-test the sample before bulk and put wash inside out, cold, on the care label.",
+    },
+    {
+      question: "Is embroidery or print better on a hoodie?",
+      answer:
+        "Embroidery looks more premium and lasts longer for small logos; printing is better and cheaper for large graphics and fine detail. Many brands combine an embroidered chest logo with a printed back.",
+    },
+    {
+      question: "How much does it cost to print a hoodie?",
+      answer:
+        "With us, one print or embroidery is included in the hoodie price. Extra locations cost $1.00 for screen print, $1.50 for DTF or embroidery, $2.00 for 3D puff and $3.00 for a chenille patch.",
+    },
+  ],
+  // Custom hoodie manufacturing series: labels and hang tags
+  "custom-clothing-labels-and-hang-tags-guide": [
+    {
+      question: "What information is required on a clothing label in the USA?",
+      answer:
+        "Fiber content by generic name and percentage, the country of origin, and the name or RN number of the company responsible, plus permanent care instructions under the FTC Care Labeling Rule.",
+    },
+    {
+      question: "Where does the country of origin label go?",
+      answer:
+        "On garments with a neck, the country of origin must be on the inside center of the neck, between the shoulder seams or next to another neck label.",
+    },
+    {
+      question: "What is an RN number and do I need one?",
+      answer:
+        "An RN is a free Registered Identification Number from the FTC that can replace your company name on clothing labels. It is optional, but useful because it stays the same when you change factories.",
+    },
+    {
+      question: "How much do custom woven labels cost?",
+      answer:
+        "On our price list a custom woven label plus a hang tag is $0.50 per piece, attached during production, and a custom printed poly bag is $0.30.",
+    },
+    {
+      question: "Do I need barcodes on my hang tags?",
+      answer:
+        "Not to sell on your own website. Most retail stores and marketplaces such as Amazon ask for GS1 UPC barcodes, one for each size and color of each style.",
+    },
+  ],
 };
