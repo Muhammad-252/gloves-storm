@@ -10,7 +10,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How much do custom MMA shorts cost to make?",
       answer:
-        "From a factory, custom sublimated MMA shorts cost about $14 to $17 a pair at 30 to 300 pairs. Gloves Storm charges $17 a pair for 30 to 99, $15.30 for 100 to 299 and $13.94 for 300 or more, with shipping to the USA included. One-off custom pairs from no-minimum services cost roughly $35 to $100.",
+        "From a factory, custom sublimated MMA shorts cost about $14 to $17 a pair at 30 to 300 pairs. Gloves Storm charges $17 a pair for 30 to 99, $15.30 for 100 to 299 and $13.94 for 300 or more, with shipping to the USA included and bulk orders shipped duty-paid. One-off custom pairs from no-minimum services cost roughly $35 to $100.",
     },
     {
       question: "What is the minimum order for custom fight shorts?",
@@ -35,7 +35,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "Is the sample fee refunded?",
       answer:
-        "At Gloves Storm, the fight shorts sample costs $60 to $65 including express courier, and the fee is credited against your bulk order.",
+        "At Gloves Storm, the fight shorts sample costs $60 to $65 including express courier, and the fee is credited against your bulk order. Samples go by express courier, so any US duty on a sample is paid on arrival unless you ask for slower duty-paid delivery.",
     },
   ],
 
@@ -49,7 +49,7 @@ export const journalFaqs: Record<string, JournalFaqItem[]> = {
     {
       question: "How much does a custom sweatsuit cost to make?",
       answer:
-        "At Gloves Storm, a 400 GSM fleece sweatsuit set (hoodie and pants) costs $58 a set for 30 to 99 sets, $49.30 for 100 to 299 and $40.60 for 300 or more, with one logo and shipping to the USA included.",
+        "At Gloves Storm, a 400 GSM fleece sweatsuit set (hoodie and pants) costs $58 a set for 30 to 99 sets, $49.30 for 100 to 299 and $40.60 for 300 or more, with one logo and shipping to the USA included. Bulk orders to the USA ship duty-paid.",
     },
     {
       question: "How much do custom team tracksuits cost?",

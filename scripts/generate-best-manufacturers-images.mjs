@@ -300,8 +300,8 @@ images["sweatsuit-set-price-by-quantity"] = (() => {
   body += t(60, 380, "Sample: $100 a set", 17, { bold: true });
   body += t(60, 404, "Credited against", 15, { fill: MUTED });
   body += t(60, 424, "your bulk order", 15, { fill: MUTED });
-  body += t(60, 460, "Shipping to the", 15, { fill: MUTED });
-  body += t(60, 480, "USA included", 15, { fill: MUTED });
+  body += t(60, 460, "USA shipping included,", 15, { fill: MUTED });
+  body += t(60, 480, "bulk ships duty-paid", 15, { fill: MUTED });
   return frame("What a custom set costs at Gloves Storm", "USD per set, one embroidered or printed logo included, 2026–27 price list", body, "Gloves Storm buyer guides · 2026–27 prices");
 })();
 
