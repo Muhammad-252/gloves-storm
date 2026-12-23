@@ -14,7 +14,7 @@ export const usaFaqs: ExportFaqItem[] = [
   {
     question: "How long does shipping take from Pakistan to the USA?",
     answer:
-      "Express air freight typically delivers to any US address within 4 to 7 working days after dispatch via DHL Express or FedEx. For large commercial container orders, ocean freight to East or West Coast ports takes approximately 24 to 30 days. Pre-production master samples are couriered in 5 to 7 working days.",
+      `Express air freight typically delivers to any US address within ${BUSINESS_CONFIG.airTransit} after dispatch via DHL Express or FedEx. For large commercial container orders, ocean freight to East or West Coast ports takes about ${BUSINESS_CONFIG.seaTransit} port to port. Pre-production master samples are made in ${BUSINESS_CONFIG.sampleLeadTime} and then couriered to you.`,
   },
   {
     question: "What is the minimum order for a USA client?",
@@ -42,7 +42,7 @@ export const ukFaqs: ExportFaqItem[] = [
   {
     question: "How does Brexit affect importing from Pakistan to the UK?",
     answer:
-      "Post-Brexit, goods entering Great Britain require UK customs declarations and adherence to UK trade rules. Because Pakistan benefits from the UK's Developing Countries Trading Scheme (DCTS) — which succeeded the EU GSP+ — many manufactured sports goods and apparel items benefit from preferential tariff access into the UK. Gloves Storm provides all necessary export documentation, including Certificate of Origin, correct 8-digit UK Integrated Tariff commodity codes, and commercial invoices formatted for UK EORI holders.",
+      "Post-Brexit, goods entering Great Britain require UK customs declarations and adherence to UK trade rules. Because Pakistan benefits from the UK's Developing Countries Trading Scheme (DCTS) — which succeeded the EU GSP+ — most clothing can enter the UK at 0% duty when the origin rules are met. Gloves Storm provides all necessary export documentation, including Certificate of Origin, correct 8-digit UK Integrated Tariff commodity codes, and commercial invoices formatted for UK EORI holders.",
   },
   {
     question: "Can you invoice in British Pounds (GBP)?",
@@ -52,12 +52,12 @@ export const ukFaqs: ExportFaqItem[] = [
   {
     question: "Do your custom garments and sportswear meet UK safety and textile standards?",
     answer:
-      "Yes. All our performance garments, gym wear, and sportswear comply with UK textile safety requirements, OEKO-TEX Standard 100 fabric parameters, and REACH chemical standards. We use certified non-toxic European sublimation inks, nickel-free zippers, reinforced flatlock seams, and high-tensile polyester stitching suitable for professional athletic and commercial retail use across the UK.",
+      "We make garments to meet the UK rules you sell under, including UK REACH limits on dyes and chemicals and the fibre labelling regulations. Tell us your requirements before sampling and we choose fabrics, inks and trims to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.",
   },
   {
     question: "What is the delivery time to the UK from order confirmation?",
     answer:
-      `Master prototype samples take ${BUSINESS_CONFIG.sampleLeadTime} to produce, followed by 4 to 7 working days for express air courier delivery to your UK address. Once you approve the sample, bulk manufacturing takes ${BUSINESS_CONFIG.bulkLeadTime} depending on order size. Shipping to the UK takes 4 to 7 working days via air freight, or 20 to 24 days via ocean freight for large container volumes.`,
+      `Master prototype samples take ${BUSINESS_CONFIG.sampleLeadTime} to produce, followed by ${BUSINESS_CONFIG.airTransit} for express air courier delivery to your UK address. Once you approve the sample, bulk manufacturing takes ${BUSINESS_CONFIG.bulkLeadTime} depending on order size. Shipping to the UK takes ${BUSINESS_CONFIG.airTransit} via air freight, or about ${BUSINESS_CONFIG.seaTransit} via ocean freight for large container volumes.`,
   },
 ];
 
@@ -72,7 +72,7 @@ export const europeFaqs: ExportFaqItem[] = [
   {
     question: "How long does shipping take to European countries?",
     answer:
-      `Master prototype samples take ${BUSINESS_CONFIG.sampleLeadTime} to produce, followed by 4 to 7 working days for express air courier delivery. Once the pre-production sample is approved, bulk manufacturing requires ${BUSINESS_CONFIG.bulkLeadTime}. European express air transit takes 4 to 7 working days; sea freight to Hamburg or Rotterdam takes 22 to 26 days.`,
+      `Master prototype samples take ${BUSINESS_CONFIG.sampleLeadTime} to produce, followed by ${BUSINESS_CONFIG.airTransit} for express air courier delivery. Once the pre-production sample is approved, bulk manufacturing requires ${BUSINESS_CONFIG.bulkLeadTime}. European express air transit takes ${BUSINESS_CONFIG.airTransit}; sea freight to Hamburg or Rotterdam takes about ${BUSINESS_CONFIG.seaTransit}.`,
   },
   {
     question: "Do you manufacture using European metric sizing standards?",
@@ -85,9 +85,9 @@ export const europeFaqs: ExportFaqItem[] = [
       "Yes. We support commercial invoicing and international bank wire payments in Euros (EUR) to prevent currency conversion costs for EU registered businesses.",
   },
   {
-    question: "Are your garments compliant with EU REACH and OEKO-TEX standards?",
+    question: "Can you make garments that meet EU REACH and OEKO-TEX requirements?",
     answer:
-      "Yes. All textiles, sewing threads, zippers, and Italian sublimation inks meet EU REACH chemical safety regulations and OEKO-TEX Standard 100 environmental guidelines.",
+      "Yes. Tell us the rules your products must meet, such as EU REACH limits on dyes and chemicals, and we choose fabrics, threads, trims and inks to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.",
   },
 ];
 
@@ -101,7 +101,7 @@ export const germanyFaqs: ExportFaqItem[] = [
   {
     question: "How long does sample and bulk delivery take to Germany?",
     answer:
-      `Physical master samples are completed in ${BUSINESS_CONFIG.sampleLeadTime} and air-couriered to Germany in 4 to 7 working days. Bulk orders are produced in ${BUSINESS_CONFIG.bulkLeadTime} with 4 to 7 working days for express air cargo into Frankfurt Airport (FRA).`,
+      `Physical master samples are completed in ${BUSINESS_CONFIG.sampleLeadTime} and air-couriered to Germany in ${BUSINESS_CONFIG.airTransit}. Bulk orders are produced in ${BUSINESS_CONFIG.bulkLeadTime} with ${BUSINESS_CONFIG.airTransit} for express air cargo into Frankfurt Airport (FRA).`,
   },
   {
     question: "Do you produce technical sportswear and compression wear for German clubs?",
@@ -125,12 +125,12 @@ export const netherlandsFaqs: ExportFaqItem[] = [
   {
     question: "What is the lead time for orders delivered to the Netherlands?",
     answer:
-      `Master samples are completed in ${BUSINESS_CONFIG.sampleLeadTime} plus 4 to 7 working days air express. Bulk manufacturing requires ${BUSINESS_CONFIG.bulkLeadTime}, followed by 4 to 7 working days for air express delivery across Amsterdam, Rotterdam, and Eindhoven.`,
+      `Master samples are completed in ${BUSINESS_CONFIG.sampleLeadTime} plus ${BUSINESS_CONFIG.airTransit} air express. Bulk manufacturing requires ${BUSINESS_CONFIG.bulkLeadTime}, followed by ${BUSINESS_CONFIG.airTransit} for air express delivery across Amsterdam, Rotterdam, and Eindhoven.`,
   },
   {
     question: "Do you produce sustainable or recycled fabrics for Dutch labels?",
     answer:
-      "Yes. We offer GRS-certified recycled polyester, organic combed cotton, and low-impact dyed textiles to satisfy the strict sustainability guidelines of Dutch apparel brands.",
+      "Yes. We can source recycled polyester and organic cotton fabrics for Dutch labels. Where a mill holds a certificate for a fabric, such as GRS for recycled polyester, we share it with you before production so you can back your sustainability claims.",
   },
   {
     question: "What is your MOQ for Netherlands startup brands?",
@@ -154,7 +154,7 @@ export const franceFaqs: ExportFaqItem[] = [
   {
     question: "What are the sample and bulk production timelines for France?",
     answer:
-      `Sample development takes ${BUSINESS_CONFIG.sampleLeadTime}. Bulk manufacturing takes ${BUSINESS_CONFIG.bulkLeadTime}, with 4 to 7 working days for express air courier delivery to French addresses.`,
+      `Sample development takes ${BUSINESS_CONFIG.sampleLeadTime}. Bulk manufacturing takes ${BUSINESS_CONFIG.bulkLeadTime}, with ${BUSINESS_CONFIG.airTransit} for express air courier delivery to French addresses.`,
   },
   {
     question: "Can we supply our own bespoke patterns and tech packs?",
@@ -178,8 +178,7 @@ export const nordicsFaqs: ExportFaqItem[] = [
   {
     question: "What are the shipping times to Stockholm, Copenhagen, Oslo, and Helsinki?",
     answer:
-      // TODO-CONFIRM: 4 to 6 business days for express air freight
-      `Samples take ${BUSINESS_CONFIG.sampleLeadTime} plus 4 to 6 business days for air courier. Bulk orders take ${BUSINESS_CONFIG.bulkLeadTime} plus 4 to 6 business days for express air freight.`,
+      `Samples take ${BUSINESS_CONFIG.sampleLeadTime} plus ${BUSINESS_CONFIG.airTransit} for air courier. Bulk orders take ${BUSINESS_CONFIG.bulkLeadTime} plus ${BUSINESS_CONFIG.airTransit} for express air freight.`,
   },
   {
     question: "What currencies are accepted for Nordic orders?",
@@ -208,6 +207,6 @@ export const irelandFaqs: ExportFaqItem[] = [
   {
     question: "What is the lead time to Dublin, Cork, or Galway?",
     answer:
-      `Master prototype samples take ${BUSINESS_CONFIG.sampleLeadTime} to craft, followed by 4 to 7 working days air delivery. Bulk production takes ${BUSINESS_CONFIG.bulkLeadTime} followed by 4 to 7 working days air express freight.`,
+      `Master prototype samples take ${BUSINESS_CONFIG.sampleLeadTime} to craft, followed by ${BUSINESS_CONFIG.airTransit} air delivery. Bulk production takes ${BUSINESS_CONFIG.bulkLeadTime} followed by ${BUSINESS_CONFIG.airTransit} air express freight.`,
   },
 ];

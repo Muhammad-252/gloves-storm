@@ -5,6 +5,8 @@ import EuropeCorridorClient, {
 import { europeFaqs } from "@/lib/data/exportFaqs";
 import { BUSINESS_CONFIG } from "@/lib/business";
 import DynamicProductGrid from "@/components/products/DynamicProductGrid";
+import LocalMarketFacts from "@/components/locations/LocalMarketFacts";
+import { COUNTRY_MARKETS } from "@/lib/data/localMarkets";
 
 export const revalidate = 3600;
 
@@ -52,7 +54,7 @@ const config: EuropeCorridorConfig = {
   airHub: "Frankfurt (FRA) & Amsterdam Schiphol (AMS)",
   vatNotice:
     // TODO-CONFIRM: Owner to confirm whether EU import VAT is collected upfront on invoice or cleared under recipient EORI registration
-    "We provide turnkey DDP shipping across the European Union. All export declarations, EUR-1 certificates of origin, and European customs clearance are managed seamlessly.",
+    "We provide turnkey DDP shipping across the European Union. We prepare the export declaration, the GSP+ statement on origin on the invoice, and European customs clearance.",
   sizingNotice:
     "All patterns and grading are produced in standard European metric measurements (centimeters), covering EU size curves from XS to 3XL for athletic and streetwear collections.",
   productCategories: ["sportswear-teamwear","gym-fitness-wear","clothing-streetwear"],
@@ -66,7 +68,7 @@ const localBusinessSchema = {
   description:
     "Direct OEM factory manufacturing custom clothing, team sportswear, gym activewear, and streetwear for European brands with DDP EU shipping.",
   url: "https://www.glovesstorm.com/manufacturers-europe",
-  telephone: "+92-341-7146935",
+  telephone: BUSINESS_CONFIG.phone,
   email: BUSINESS_CONFIG.email,
   areaServed: {
     "@type": "AdministrativeArea",
@@ -76,11 +78,11 @@ const localBusinessSchema = {
   paymentAccepted: "Bank Wire Transfer, L/C, Western Union",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Industrial Estate",
-    addressLocality: "Sialkot",
-    addressRegion: "Punjab",
-    postalCode: "51310",
-    addressCountry: "PK",
+    streetAddress: BUSINESS_CONFIG.address.street,
+    addressLocality: BUSINESS_CONFIG.address.city,
+    addressRegion: BUSINESS_CONFIG.address.region,
+    postalCode: BUSINESS_CONFIG.address.postalCode,
+    addressCountry: BUSINESS_CONFIG.address.country,
   },
 };
 
@@ -110,6 +112,7 @@ export default function ManufacturersEuropePage() {
       />
       <EuropeCorridorClient
         config={config}
+        marketSection={<LocalMarketFacts market={COUNTRY_MARKETS.europe} />}
         productSection={
           <DynamicProductGrid
             eyebrow="From our product catalog"

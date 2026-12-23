@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NicheLandingPage from "@/components/landing/NicheLandingPage";
 import { CITY_PAGES, USA_HUB, getCityPage } from "@/lib/data/usCities";
+import LocalMarketFacts from "@/components/locations/LocalMarketFacts";
+import { CITY_MARKETS } from "@/lib/data/localMarkets";
 
 interface CityPageProps {
   params: Promise<{ city: string }>;
@@ -42,9 +44,12 @@ export default async function CityPage({ params }: CityPageProps) {
   const { city } = await params;
   const page = getCityPage(city);
   if (!page) notFound();
+  const market = CITY_MARKETS[page.slug];
   return (
     <NicheLandingPage
       config={{ ...page.config, path: `/manufacturers-usa/${page.slug}`, breadcrumbParent: USA_HUB }}
-    />
+    >
+      {market && <LocalMarketFacts market={market} />}
+    </NicheLandingPage>
   );
 }

@@ -5,6 +5,7 @@ import { US_BUYER_FAQS } from "@/lib/data/decorationServices";
  * US city and state pages, served at /manufacturers-usa/[slug]. Each page speaks to what
  * buyers in that market actually order and how goods reach them, so the pages are not
  * just the same text with a different city name. Do not claim clients in a city unless real.
+ * Delivery route, duty and labelling rules for each city are in src/lib/data/localMarkets.ts.
  */
 export interface CityPage {
   slug: string;
@@ -66,11 +67,6 @@ export const CITY_PAGES: CityPage[] = [
             "Woven labels, hang tags and branded poly bags",
             "Samples to your door in about 2 weeks",
           ],
-        },
-        {
-          heading: "Getting goods to Los Angeles",
-          body:
-            "Samples and smaller orders fly by DHL or FedEx and clear into LAX in about 4–7 working days. Larger orders can go by air freight or by sea into the Ports of Los Angeles and Long Beach. Ask for DDP and we include duties and customs clearance in the quote.",
         },
       ],
       faqs: [
@@ -135,11 +131,6 @@ export const CITY_PAGES: CityPage[] = [
             "Warm-ups, jackets and team caps",
           ],
         },
-        {
-          heading: "Getting goods to New York",
-          body:
-            "Courier shipments by DHL or FedEx clear into JFK and arrive in about 4–7 working days. For bigger orders we quote air freight or sea freight into the Port of New York and New Jersey, with DDP available.",
-        },
       ],
       faqs: [remoteFaq("New York"), ...US_BUYER_FAQS],
       related: [
@@ -189,11 +180,6 @@ export const CITY_PAGES: CityPage[] = [
             "Mesh shorts and lightweight tees",
             "Soccer kits for South Florida clubs",
           ],
-        },
-        {
-          heading: "Getting goods to Miami",
-          body:
-            "Courier shipments clear into Miami International Airport in about 4–7 working days. Larger orders can go by air freight or sea freight into PortMiami or Port Everglades, with DDP available.",
         },
       ],
       faqs: [remoteFaq("Miami"), ...US_BUYER_FAQS],
@@ -245,11 +231,6 @@ export const CITY_PAGES: CityPage[] = [
           body:
             "Brands and teams in Chicago sell a lot of warm gear: 400–500 gsm hoodies, quarter-zips, puffers and beanies. We make them in your colours with embroidered or patched branding.",
         },
-        {
-          heading: "Getting goods to Chicago",
-          body:
-            "O'Hare is one of the largest air cargo hubs in the US. Courier shipments arrive in about 4–7 working days, and we quote air freight and DDP for larger orders.",
-        },
       ],
       faqs: [remoteFaq("Chicago"), ...US_BUYER_FAQS],
       related: [
@@ -299,11 +280,6 @@ export const CITY_PAGES: CityPage[] = [
           heading: "Gyms and brands",
           body:
             "Texas cities have a fast-growing fitness and streetwear scene. We make stringers, compression tops, joggers, hoodies and heavyweight tees with your branding for gyms and brands across the state.",
-        },
-        {
-          heading: "Getting goods to Texas",
-          body:
-            "Courier shipments clear into Dallas–Fort Worth or Houston in about 4–7 working days. For larger orders we quote air freight or sea freight into the Port of Houston, with DDP available.",
         },
       ],
       faqs: [remoteFaq("Texas"), ...US_BUYER_FAQS],

@@ -63,7 +63,7 @@ const ukSteps = [
   {
     step: "03",
     title: "Prototype Sampling",
-    desc: "Your master prototype is handcrafted in Sialkot in 7 to 10 days, complete with bespoke embroidery, print, and branding.",
+    desc: `Your master prototype is made in Sialkot in ${BUSINESS_CONFIG.sampleLeadTime}, complete with your embroidery, print, and branding.`,
   },
   {
     step: "04",
@@ -84,9 +84,12 @@ const ukSteps = [
 
 export default function ManufacturersUkClient({
   productSection,
+  marketSection,
 }: {
   /** Live product grid rendered on the server (DynamicProductGrid) */
   productSection?: React.ReactNode;
+  /** Delivery, duty, local rules and local client reviews (LocalMarketFacts) */
+  marketSection?: React.ReactNode;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -135,7 +138,7 @@ export default function ManufacturersUkClient({
               </div>
               <div className="flex items-center gap-2 text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB900] shrink-0" />
-                <span>UK REACH &amp; OEKO-TEX compliant fabrics</span>
+                <span>Fabrics chosen to meet UK REACH</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB900] shrink-0" />
@@ -186,10 +189,10 @@ export default function ManufacturersUkClient({
             <div className="p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm space-y-3 sm:space-y-4">
               <h3 className="text-base sm:text-lg font-bold text-ink tracking-[-0.02em] flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-slate-900 shrink-0" />
-                <span>UK REACH &amp; OEKO-TEX Standard Compliance</span>
+                <span>UK REACH &amp; Fabric Safety</span>
               </h3>
               <p>
-                For UK fashion brands, fitness labels, and school or club academies, material safety and fabric durability are non-negotiable. Gloves Storm manufactures clothing and sportswear in strict adherence to UK REACH chemical regulations, azo-free dyeing standards, and OEKO-TEX certified fabrics.
+                For UK fashion brands, fitness labels, and school or club academies, material safety and fabric durability are non-negotiable. Tell us the rules your products must meet, such as UK REACH limits on dyes and chemicals, and we choose fabrics, inks and trims to match. Where a mill holds a certificate such as OEKO-TEX Standard 100 for a fabric, we share it with you before production.
               </p>
               <p>
                 We ensure anti-pilling treatments, four-way stretch recovery, colourfastness to British washing standards, and hypoallergenic properties across all activewear, teamwear, and streetwear lines.
@@ -212,6 +215,8 @@ export default function ManufacturersUkClient({
         </div>
 
         {/* Live products from the admin catalog */}
+        {marketSection}
+
         {productSection}
 
         {/* Section: Shipping & Logistics to the United Kingdom */}
@@ -233,7 +238,7 @@ export default function ManufacturersUkClient({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
                 <Plane className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white">Air Freight: 4–6 Days</h3>
+              <h3 className="text-sm sm:text-base font-bold text-white">Air Freight: {BUSINESS_CONFIG.airTransitShort}</h3>
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                 Direct express air via DHL and FedEx into London Heathrow (LHR) or Manchester (MAN). Best for samples and production runs under 500 pcs.
               </p>
@@ -243,7 +248,7 @@ export default function ManufacturersUkClient({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
                 <Ship className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-white">Sea Freight: 20–25 Days</h3>
+              <h3 className="text-sm sm:text-base font-bold text-white">Sea Freight: {BUSINESS_CONFIG.seaTransitShort}</h3>
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                 Cost-effective LCL and FCL ocean container shipping from Karachi port to Southampton, Felixstowe, or London Gateway for orders 500+ pcs.
               </p>
@@ -285,7 +290,7 @@ export default function ManufacturersUkClient({
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white">Total Timeline: 4–7 Weeks</h3>
               <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
-                From initial tech pack review and 7–10 day prototype sign-off to bulk stitching, AQL 2.5 inspection, and final doorstep delivery in the UK.
+                From tech pack review and a {BUSINESS_CONFIG.samplingDaysShort} prototype to bulk stitching, AQL 2.5 inspection, and final doorstep delivery in the UK.
               </p>
             </div>
           </div>
@@ -295,7 +300,7 @@ export default function ManufacturersUkClient({
         <div className="mb-12 sm:mb-20 lg:mb-24">
           <div className="max-w-3xl mb-8 sm:mb-12">
             <span className="text-[10px] sm:text-xs text-neutral-500 block mb-2 font-medium">
-              Proven Production Profiles
+              Typical order profiles
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-[-0.04em] text-ink leading-tight">
               Most popular UK orders
