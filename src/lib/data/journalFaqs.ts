@@ -5,6 +5,62 @@ export interface JournalFaqItem {
 }
 
 export const journalFaqs: Record<string, JournalFaqItem[]> = {
+  // Reversible basketball uniforms (scripts/blog-best-manufacturers)
+  "best-reversible-basketball-uniform-manufacturers": [
+    {
+      question: "How much do custom reversible basketball uniforms cost?",
+      answer:
+        "From a factory, a fully sublimated reversible jersey and shorts set costs about $27 to $33 at 30 to 300 sets. Gloves Storm charges $33 a set for 30 to 99, $29.70 for 100 to 299 and $27.06 for 300 or more, with names and numbers on both sides, shipping to the USA included and bulk orders shipped duty-paid. US online team stores list reversible sets at about $60 to $93.",
+    },
+    {
+      question: "Is a reversible basketball uniform cheaper than two uniforms?",
+      answer:
+        "Usually, yes. At Gloves Storm one reversible set costs $33 at 30 to 99 sets, while a home and an away single-layer uniform cost $23 each, or $46 together, so a reversible saves about $13 a player.",
+    },
+    {
+      question: "What is the minimum order for reversible basketball uniforms?",
+      answer:
+        "It depends on the maker: some online stores sell a single uniform, others start at 12 jerseys per team, and factories usually start at about 30 sets. Gloves Storm's minimum is 30 sets per design, with youth and adult sizes mixed.",
+    },
+    {
+      question: "Are reversible basketball jerseys hot to play in?",
+      answer:
+        "They are warmer than single-layer jerseys because they have two layers of fabric. A light, open mesh on both sides keeps them comfortable for youth and rec games; many varsity and college teams still prefer a single-layer game uniform.",
+    },
+    {
+      question: "How long does it take to make custom reversible basketball uniforms?",
+      answer:
+        "At Gloves Storm a sample set takes 5 to 7 days, bulk production about 3 weeks after sample approval, and air shipping 4 to 7 working days to the USA. Plan about five to six weeks before your first game.",
+    },
+  ],
+  // Hoodie GSM guide (scripts/blog-best-manufacturers)
+  "hoodie-gsm-guide": [
+    {
+      question: "What is a good GSM for a hoodie?",
+      answer:
+        "For most clothing brands, 350 to 400 GSM is the safest choice: warm, with enough structure for a regular fit. 280 GSM suits gym and warm-weather hoodies, and 450 to 500 GSM suits premium, boxy streetwear hoodies.",
+    },
+    {
+      question: "What is the difference between a 280, 350 and 465 GSM hoodie?",
+      answer:
+        "A 280 GSM hoodie (about 8.3 oz) is soft, flexible and close-fitting. A 350 GSM hoodie (about 10.3 oz) is warm with some structure. A 465 GSM hoodie (about 13.7 oz) is thick and structured, stands away from the body and suits boxy fits.",
+    },
+    {
+      question: "How do you convert hoodie ounces to GSM?",
+      answer:
+        "Multiply ounces per square yard by about 33.9 to get grams per square meter. For example, a 12 oz hoodie is about 407 GSM and a 14 oz hoodie about 475 GSM.",
+    },
+    {
+      question: "What GSM is a heavyweight hoodie?",
+      answer:
+        "Most brands call a hoodie heavyweight from about 400 to 450 GSM and up. Gloves Storm's heavyweight hoodie is 450 to 500 GSM French terry with a boxy fit, from $35 at 30 pieces.",
+    },
+    {
+      question: "How can I check a hoodie's GSM?",
+      answer:
+        "Cut a 10 by 10 cm square of the fabric and weigh it on a scale that reads to 0.1 g, then multiply the grams by 100. Always ask the factory for the finished GSM after dyeing and washing, not the raw fabric weight.",
+    },
+  ],
   // Best fight shorts manufacturers (scripts/blog-best-manufacturers)
   "best-fight-shorts-manufacturers": [
     {
