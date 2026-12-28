@@ -64,6 +64,30 @@ export const POSTS = [
       "What GSM means for a hoodie, how 280, 350 and 465 GSM fleece feel, oz to GSM conversion, how popular hoodies compare, what weight does to cost and printing, and how to check it.",
     image: "/images/journal/best-manufacturers/hoodie-gsm-280-350-465.webp",
   },
+  {
+    slug: "embroidery-vs-chenille-vs-puff-print-vs-screen-print",
+    file: "scripts/blog-drafts/blog-33-embroidery-vs-chenille-vs-puff-vs-screen-print.html",
+    id: "b0000001-0000-0000-0000-000000000039",
+    publishOn: "2027-01-11",
+    short: "Embroidery vs chenille vs puff print vs screen print",
+    title: "Embroidery vs Chenille vs Puff Print vs Screen Print: Costs, Logo Size Limits and When to Use Each",
+    seoTitle: "Embroidery vs Chenille vs Puff vs Screen",
+    description:
+      "Compare embroidery, chenille, 3D puff print and screen print for custom apparel: cost per piece, smallest and largest logo sizes, durability, and which to pick for hoodies, caps, polos and varsity jackets.",
+    image: "/images/journal/best-manufacturers/decoration-methods-side-by-side.webp",
+  },
+  {
+    slug: "custom-clothing-sample-cost",
+    file: "scripts/blog-drafts/blog-34-custom-clothing-sample-cost.html",
+    id: "b0000001-0000-0000-0000-000000000040",
+    publishOn: "2027-01-14",
+    short: "How much does a custom clothing sample cost?",
+    title: "How Much Does a Custom Clothing Sample Cost? Prices, Sample Credits and How to Save (2027)",
+    seoTitle: "Custom Clothing Sample Cost (2027)",
+    description:
+      "What a custom clothing sample costs in the US, UK and overseas, what the fee should include, how a sample fee credited against bulk works, sample types, and how to keep sample costs down.",
+    image: "/images/journal/best-manufacturers/sample-cost-by-garment.webp",
+  },
 ];
 
 export const ALL = POSTS;

@@ -5,6 +5,62 @@ export interface JournalFaqItem {
 }
 
 export const journalFaqs: Record<string, JournalFaqItem[]> = {
+  // Embroidery vs chenille vs puff print vs screen print (scripts/blog-best-manufacturers)
+  "embroidery-vs-chenille-vs-puff-print-vs-screen-print": [
+    {
+      question: "Which is cheaper, embroidery or screen print?",
+      answer:
+        "Screen print is usually the cheapest for large designs with a few colors. At Gloves Storm one screen print or embroidery location is included in the garment price; an extra screen print location adds $1.00 a piece and an extra embroidery location $1.50.",
+    },
+    {
+      question: "How much does chenille cost on a custom garment?",
+      answer:
+        "A chenille patch adds $3.00 a piece on Gloves Storm's 2026–27 price list, with large back patches quoted from your artwork. Our varsity jackets include chenille patches in their price, from $60 at 30 jackets.",
+    },
+    {
+      question: "How small can embroidered text be?",
+      answer:
+        "Text smaller than about 5 mm (0.2 inch) tall doesn't stitch cleanly, and very thin lines need to be thickened. A typical embroidered chest logo is 3 to 4 inches wide.",
+    },
+    {
+      question: "Is 3D puff print the same as puff embroidery?",
+      answer:
+        "No. Puff print is a screen print with an additive that rises in the heat, for larger wordmarks on hoodies and tees. Puff embroidery stitches thread over foam for a harder, sharper raised logo, mostly on caps and chest logos. Both cost $2.00 per location at Gloves Storm.",
+    },
+    {
+      question: "Which decoration lasts the longest?",
+      answer:
+        "Embroidery and sewn-on chenille last the longest and usually outlive the garment. Plastisol screen print is also very durable. Puff print holds up well but needs bold shapes and a heavier garment.",
+    },
+  ],
+  // Custom clothing sample cost (scripts/blog-best-manufacturers)
+  "custom-clothing-sample-cost": [
+    {
+      question: "How much does a custom clothing sample cost?",
+      answer:
+        "From an overseas factory a sample usually costs about $50 to $160; US guides put domestic samples at $150 to $400 or more per garment, often plus a pattern fee. At Gloves Storm a hoodie sample is $70 to $80 all-in, including pattern, fabric, decoration, making and express courier to the USA.",
+    },
+    {
+      question: "Is the sample fee refunded or credited?",
+      answer:
+        "It depends on the manufacturer, so ask in writing. At Gloves Storm the sample fee is credited against your bulk order, so the sample costs nothing extra once you order.",
+    },
+    {
+      question: "Why does a sample cost more than a bulk piece?",
+      answer:
+        "A sample includes the pattern making, small amounts of fabric and trims, decoration setup, one-off sewing and express shipping, which in bulk are spread over hundreds of pieces.",
+    },
+    {
+      question: "Do I pay import duty on a clothing sample?",
+      answer:
+        "Gloves Storm sends samples by express courier for speed, so any US duty on a sample is paid on arrival; a slower duty-paid service is available on request. Bulk orders to the USA always ship duty-paid, with the duty covered by us.",
+    },
+    {
+      question: "How long does a custom clothing sample take?",
+      answer:
+        "At Gloves Storm a sample is made in 5 to 7 days and then takes 4 to 7 working days by DHL or FedEx to the USA. US guides put domestic sample development at two to four weeks.",
+    },
+  ],
   // Reversible basketball uniforms (scripts/blog-best-manufacturers)
   "best-reversible-basketball-uniform-manufacturers": [
     {
