@@ -40,6 +40,30 @@ export const POSTS = [
       "Compare custom tracksuit and sweatsuit manufacturers for US brands and teams: fleece vs tricot, minimums, price per set, sample costs and lead times, from each maker's own site.",
     image: "/images/journal/best-manufacturers/tracksuit-vs-sweatsuit.webp",
   },
+  {
+    slug: "best-reversible-basketball-uniform-manufacturers",
+    file: "scripts/blog-drafts/blog-31-best-reversible-basketball-uniform-manufacturers.html",
+    id: "b0000001-0000-0000-0000-000000000037",
+    publishOn: "2027-01-04",
+    short: "Best reversible basketball uniform manufacturers",
+    title: "Best Reversible Basketball Uniform Manufacturers for Leagues and Clubs (2027)",
+    seoTitle: "Reversible Basketball Uniforms Guide (2027)",
+    description:
+      "Compare custom reversible basketball uniform makers for US leagues, AAU clubs and schools: double-layer vs single-ply, minimums, price per set, sample costs and lead times.",
+    image: "/images/journal/best-manufacturers/reversible-basketball-uniform-explained.webp",
+  },
+  {
+    slug: "hoodie-gsm-guide",
+    file: "scripts/blog-drafts/blog-32-hoodie-gsm-guide.html",
+    id: "b0000001-0000-0000-0000-000000000038",
+    publishOn: "2027-01-07",
+    short: "Hoodie GSM guide: 280 vs 350 vs 465 GSM",
+    title: "Hoodie GSM Guide: 280 vs 350 vs 465 GSM Fleece and What Each Feels Like",
+    seoTitle: "Hoodie GSM Guide: 280 vs 350 vs 465 GSM",
+    description:
+      "What GSM means for a hoodie, how 280, 350 and 465 GSM fleece feel, oz to GSM conversion, how popular hoodies compare, what weight does to cost and printing, and how to check it.",
+    image: "/images/journal/best-manufacturers/hoodie-gsm-280-350-465.webp",
+  },
 ];
 
 export const ALL = POSTS;

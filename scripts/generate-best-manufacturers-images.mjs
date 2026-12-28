@@ -305,6 +305,168 @@ images["sweatsuit-set-price-by-quantity"] = (() => {
   return frame("What a custom set costs at Gloves Storm", "USD per set, one embroidered or printed logo included, 2026–27 price list", body, "Gloves Storm buyer guides · 2026–27 prices");
 })();
 
+// ============================================================ REVERSIBLE BASKETBALL UNIFORMS
+
+/** Basketball tank jersey, centred on (x, y), with a number. */
+function jersey(x, y, fill, trim, num, numFill) {
+  return `<g transform="translate(${x},${y})">
+    <path d="M -58,-140 Q 0,-96 58,-140 L 92,-140 Q 98,-96 128,-80 L 124,140 L -124,140 L -128,-80 Q -98,-96 -92,-140 Z" fill="${fill}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M -58,-140 Q 0,-96 58,-140" fill="none" stroke="${trim}" stroke-width="10"/>
+    <path d="M -92,-140 Q -98,-96 -128,-80 M 92,-140 Q 98,-96 128,-80" fill="none" stroke="${trim}" stroke-width="9"/>
+    ${t(0, 40, num, 96, { bold: true, anchor: "middle", fill: numFill })}
+  </g>`;
+}
+
+images["reversible-basketball-uniform-explained"] = (() => {
+  let body = "";
+  body += jersey(230, 340, NAVY, GOLD, "23", "#ffffff");
+  body += jersey(560, 340, "#ffffff", NAVY, "23", NAVY);
+  body += `<path d="M 330,250 q 65,-50 130,0" fill="none" stroke="${INK}" stroke-width="3" marker-end="url(#ar)"/>`;
+  body += `<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="${INK}"/></marker></defs>`;
+  body += t(395, 214, "Turn it inside out", 16, { anchor: "middle", fill: MUTED });
+  body += t(230, 514, "Side A: home", 22, { bold: true, anchor: "middle" });
+  body += t(560, 514, "Side B: away or practice", 22, { bold: true, anchor: "middle" });
+  // cross-section
+  const x0 = 770;
+  body += `<rect x="${x0}" y="160" width="370" height="380" rx="18" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>`;
+  body += t(x0 + 26, 200, "Inside the fabric", 22, { bold: true });
+  body += `<rect x="${x0 + 30}" y="236" width="310" height="26" rx="5" fill="${NAVY}"/>`;
+  body += t(x0 + 30, 286, "Layer 1: mesh, sublimated design A", 15);
+  body += `<rect x="${x0 + 30}" y="306" width="310" height="26" rx="5" fill="#eef1f5" stroke="${NAVY}" stroke-width="2"/>`;
+  body += t(x0 + 30, 356, "Layer 2: mesh, sublimated design B", 15);
+  body += t(x0 + 30, 404, "· Sewn together at every seam", 16);
+  body += t(x0 + 30, 432, "· Number printed on both sides", 16);
+  body += t(x0 + 30, 460, "· Shorts reverse too", 16);
+  body += `<rect x="${x0 + 30}" y="482" width="230" height="34" rx="17" fill="${INK}"/>`;
+  body += t(x0 + 145, 505, "From $27.06 a set", 17, { bold: true, anchor: "middle", fill: GOLD });
+  return frame("How a reversible basketball uniform works", "Two layers, two designs, one set: home and away, or practice scrimmage colors", body, "Gloves Storm buyer guides · 2026–27 prices");
+})();
+
+images["reversible-basketball-makers-compared"] = (() => {
+  const cols = [
+    { label: "Maker", w: 240 },
+    { label: "What you get", w: 290 },
+    { label: "Published minimum", w: 230 },
+    { label: "Published price and time", w: 320 },
+  ];
+  const rows = [
+    ["Gloves Storm", ["Custom reversible jersey", "and shorts, sublimated"], ["30 sets", "Sizes mixed"], ["$27.06–$33 a set", "3 weeks after sample"]],
+    ["Hoopsbasket", ["Reversible jersey and", "shorts, design templates"], ["12 jerseys per team"], ["$59.90 a uniform (sale)", "About 3–4 weeks"]],
+    ["Wooter Apparel", ["Reversible jersey and", "shorts package"], ["1 piece"], ["$92.68 a package", "3–4 week turnaround"]],
+    ["BSN Sports (Alleson)", ["Stock reversible jersey", "to decorate"], ["Not stated"], ["$34.10 jersey only", "Not stated"]],
+    ["Custom Ink", ["Sublimated jerseys", "and shorts"], ["Not stated"], ["About $56–$70 a piece", "Reversible not stated"]],
+  ];
+  return frame("Reversible basketball uniforms: who makes what", "Figures from each company's own website, checked December 24, 2026", compareTable(cols, rows), "Gloves Storm buyer guides · verify before you order");
+})();
+
+images["reversible-vs-two-uniforms-cost"] = (() => {
+  const tiers = ["30–99 sets", "100–299 sets", "300+ sets"];
+  const two = [46, 41.4, 37.72];
+  const rev = [33, 29.7, 27.06];
+  const x0 = 380, baseY = 520, scale = 300 / 50, barW = 80;
+  let body = "";
+  for (let v = 0; v <= 50; v += 10) {
+    const y = baseY - v * scale;
+    body += `<line x1="${x0 - 30}" y1="${y}" x2="${W - 80}" y2="${y}" stroke="${LINE}" stroke-width="1"/>`;
+    body += t(x0 - 40, y + 6, `$${v}`, 15, { anchor: "end", fill: MUTED });
+  }
+  tiers.forEach((tier, i) => {
+    const gx = x0 + i * 250;
+    [[two[i], GREY], [rev[i], GOLD]].forEach(([v, c], j) => {
+      const x = gx + j * (barW + 14), h = v * scale;
+      body += `<rect x="${x}" y="${baseY - h}" width="${barW}" height="${h}" rx="6" fill="${c}" stroke="${INK}" stroke-width="2"/>`;
+      body += t(x + barW / 2, baseY - h - 12, `$${v % 1 ? v.toFixed(2) : v}`, 17, { bold: true, anchor: "middle" });
+    });
+    body += t(gx + barW + 7, baseY + 30, tier, 18, { bold: true, anchor: "middle" });
+    body += t(gx + barW + 7, baseY + 54, `Save $${(two[i] - rev[i]).toFixed(2)} a player`, 15, { anchor: "middle", fill: BRONZE });
+  });
+  body += `<rect x="60" y="190" width="22" height="22" rx="4" fill="${GREY}" stroke="${INK}" stroke-width="2"/>`;
+  body += t(92, 208, "Two standard sets", 18, { bold: true });
+  body += t(92, 232, "Home + away, $23 each", 15, { fill: MUTED });
+  body += `<rect x="60" y="264" width="22" height="22" rx="4" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>`;
+  body += t(92, 282, "One reversible set", 18, { bold: true });
+  body += t(92, 306, "Both designs, $33", 15, { fill: MUTED });
+  body += t(60, 380, "Per player, USD,", 15, { fill: MUTED });
+  body += t(60, 400, "names and numbers", 15, { fill: MUTED });
+  body += t(60, 420, "included", 15, { fill: MUTED });
+  return frame("Reversible vs two separate uniforms: cost per player", "Gloves Storm 2026–27 prices, jersey and shorts, fully sublimated", body, "Gloves Storm buyer guides · 2026–27 prices");
+})();
+
+// ============================================================ HOODIE GSM GUIDE
+
+images["hoodie-gsm-280-350-465"] = (() => {
+  const cols = [
+    { g: "280 GSM", oz: "about 8.3 oz", n: "Midweight", thick: 14, feel: ["Soft and flexible", "Drapes close to the body", "Layering, gym, warm climates"], spec: "Our 280 GSM gym hoodie" },
+    { g: "350 GSM", oz: "about 10.3 oz", n: "All-season", thick: 24, feel: ["Warm with some structure", "Holds a regular fit", "Everyday brand hoodie"], spec: "Our 350–400 GSM fleece" },
+    { g: "465 GSM", oz: "about 13.7 oz", n: "Heavyweight", thick: 38, feel: ["Thick, stiff at first", "Stands away from the body", "Boxy streetwear fits"], spec: "Our 450–500 GSM terry" },
+  ];
+  const cw = 330, gap = (W - 120 - cw * 3) / 2;
+  let body = "";
+  cols.forEach((c, i) => {
+    const x = 60 + i * (cw + gap), hl = i === 2;
+    body += `<rect x="${x}" y="150" width="${cw}" height="410" rx="18" fill="${hl ? "#fff3cc" : "#fff"}" stroke="${hl ? GOLD : LINE}" stroke-width="${hl ? 3 : 1.5}"/>`;
+    body += t(x + 28, 204, c.g, 34, { bold: true });
+    body += t(x + 28, 236, `${c.n} · ${c.oz}`, 18, { bold: true, fill: BRONZE });
+    const fy = 280;
+    body += `<rect x="${x + 28}" y="${fy}" width="${cw - 56}" height="${c.thick}" rx="4" fill="${INK}"/>`;
+    for (let k = 0; k < 14; k++) {
+      const lx = x + 36 + k * ((cw - 72) / 13);
+      body += `<path d="M ${lx - 7},${fy + c.thick} q 7,${10 + c.thick / 3} 14,0" fill="none" stroke="${INK}" stroke-width="3"/>`;
+    }
+    c.feel.forEach((l, j) => (body += t(x + 28, 380 + j * 30, l, 18)));
+    body += t(x + 28, 530, c.spec, 16, { fill: MUTED });
+  });
+  return frame("280 vs 350 vs 465 GSM hoodies: what each feels like", "Fabric thickness drawn to scale; ounces are per square yard (1 oz/yd² ≈ 34 GSM)", body, "Gloves Storm buyer guides");
+})();
+
+images["hoodie-blank-weights-gsm"] = (() => {
+  const items = [
+    { n: "Gildan 18500 Heavy Blend", s: "7.75 oz, 50/50 cotton-poly", g: 263, c: GREY },
+    { n: "Champion Reverse Weave (garment dyed)", s: "12 oz, 82/18 cotton-poly", g: 407, c: GREY },
+    { n: "Los Angeles Apparel HF09 Heavy Fleece", s: "14 oz heavy fleece", g: 475, c: GREY },
+    { n: "Gloves Storm pullover hoodie", s: "350–400 GSM cotton fleece", g: 400, lo: 350, c: GOLD },
+    { n: "Gloves Storm heavyweight hoodie", s: "450–500 GSM French terry", g: 500, lo: 450, c: GOLD },
+  ];
+  const x0 = 520, maxG = 600, wBar = W - 80 - x0;
+  let body = "";
+  for (let g = 0; g <= 500; g += 100) {
+    const x = x0 + (g / maxG) * wBar;
+    body += `<line x1="${x}" y1="150" x2="${x}" y2="${H - 100}" stroke="${LINE}" stroke-width="1"/>`;
+    body += t(x, H - 78, `${g}`, 14, { anchor: "middle", fill: MUTED });
+  }
+  items.forEach((it, i) => {
+    const y = 160 + i * 80;
+    body += t(60, y + 24, it.n, 18, { bold: true });
+    body += t(60, y + 48, it.s, 15, { fill: MUTED });
+    const xa = x0 + ((it.lo || 0) / maxG) * wBar, xb = x0 + (it.g / maxG) * wBar;
+    if (it.lo) {
+      body += `<rect x="${x0}" y="${y + 10}" width="${xa - x0}" height="40" rx="6" fill="${GOLD}" opacity="0.35"/>`;
+      body += `<rect x="${xa}" y="${y + 10}" width="${xb - xa}" height="40" rx="6" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>`;
+      body += t(xb + 10, y + 37, `${it.lo}–${it.g} GSM`, 17, { bold: true });
+    } else {
+      body += `<rect x="${x0}" y="${y + 10}" width="${xb - x0}" height="40" rx="6" fill="${it.c}" stroke="${INK}" stroke-width="2"/>`;
+      body += t(xb + 10, y + 37, `≈ ${it.g} GSM`, 17, { bold: true });
+    }
+  });
+  body += t(x0, H - 60, "Grams per square meter", 14, { fill: MUTED });
+  return frame("How heavy are popular hoodies, in GSM?", "Brands' published ounce weights converted to GSM (1 oz/yd² = 33.9 g/m²), checked December 24, 2026", body, "Gloves Storm buyer guides");
+})();
+
+images["how-to-check-hoodie-gsm"] = (() =>
+  frame(
+    "6 ways to check a hoodie's real GSM",
+    "Ask for these before you approve fabric for a bulk order",
+    checklist([
+      ["Finished, not greige", "Ask for the weight after dyeing and washing"],
+      ["Cut and weigh", "A 10 × 10 cm square: grams × 100 = GSM"],
+      ["Composition", "Cotton %, poly %, fleece or French terry"],
+      ["Shrinkage", "Length and width after three washes, under 5%"],
+      ["Swatch first", "Feel the fabric in hand before the sample"],
+      ["Same lot in bulk", "Bulk fabric must match the approved sample"],
+    ]),
+    "Gloves Storm buyer guides"
+  ))();
+
 for (const [name, svg] of Object.entries(images)) {
   const file = path.join(OUT, `${name}.webp`);
   await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(file);
