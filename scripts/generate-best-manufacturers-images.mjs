@@ -467,6 +467,148 @@ images["how-to-check-hoodie-gsm"] = (() =>
     "Gloves Storm buyer guides"
   ))();
 
+// ============================================================ EMBROIDERY VS CHENILLE VS PUFF VS SCREEN
+
+images["decoration-methods-side-by-side"] = (() => {
+  const cw = 250, gap = (W - 120 - cw * 4) / 3;
+  const cards = [
+    { n: "Screen print", p: "1st location included", p2: "+$1.00 extra location", best: ["Big flat graphics", "1–6 solid colors", "Tees, hoodies, team shirts"] },
+    { n: "Embroidery", p: "1st location included", p2: "+$1.50 extra location", best: ["Small chest logos", "Caps, polos, jackets", "Premium, lasts longest"] },
+    { n: "3D puff print", p: "+$2.00 per location", p2: "Puff embroidery same price", best: ["Bold raised wordmarks", "Streetwear hoodies", "Thick letters only"] },
+    { n: "Chenille patch", p: "+$3.00 per patch", p2: "Large patches quoted", best: ["Varsity letters", "Letterman jackets", "Collegiate crewnecks"] },
+  ];
+  let body = "";
+  cards.forEach((c, i) => {
+    const x = 60 + i * (cw + gap), y = 150;
+    body += `<rect x="${x}" y="${y}" width="${cw}" height="420" rx="18" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>`;
+    // swatch
+    const sx = x + 25, sy = y + 22, sw = cw - 50, sh = 120;
+    body += `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="10" fill="${NAVY}"/>`;
+    const cx = sx + sw / 2, cy = sy + sh / 2;
+    if (i === 0) {
+      body += `<rect x="${cx - 70}" y="${cy - 26}" width="140" height="52" rx="4" fill="${GOLD}"/>`;
+      body += t(cx, cy + 10, "FLAT INK", 22, { bold: true, anchor: "middle", fill: NAVY });
+    } else if (i === 1) {
+      for (let k = 0; k < 16; k++) body += `<line x1="${cx - 64 + k * 8}" y1="${cy - 26}" x2="${cx - 58 + k * 8}" y2="${cy + 26}" stroke="${GOLD}" stroke-width="4" stroke-linecap="round"/>`;
+      body += `<rect x="${cx - 70}" y="${cy - 30}" width="140" height="60" rx="6" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="4 3"/>`;
+    } else if (i === 2) {
+      body += `<rect x="${cx - 70}" y="${cy - 22}" width="140" height="52" rx="14" fill="#000" opacity="0.35"/>`;
+      body += `<rect x="${cx - 74}" y="${cy - 30}" width="140" height="52" rx="14" fill="#ffffff"/>`;
+      body += t(cx - 4, cy + 6, "PUFF", 26, { bold: true, anchor: "middle", fill: NAVY });
+    } else {
+      body += `<circle cx="${cx}" cy="${cy}" r="48" fill="#ffffff" stroke="${GOLD}" stroke-width="8"/>`;
+      for (let a = 0; a < 360; a += 30) { const r = (a * Math.PI) / 180; body += `<circle cx="${cx + Math.cos(r) * 26}" cy="${cy + Math.sin(r) * 26}" r="8" fill="none" stroke="${RED}" stroke-width="3"/>`; }
+      body += t(cx, cy + 12, "A", 34, { bold: true, anchor: "middle", fill: RED });
+    }
+    body += t(x + 25, y + 180, c.n, 24, { bold: true });
+    body += t(x + 25, y + 210, c.p, 16, { bold: true, fill: BRONZE });
+    body += t(x + 25, y + 234, c.p2, 15, { fill: MUTED });
+    c.best.forEach((l, j) => (body += t(x + 25, y + 280 + j * 30, "· " + l, 16)));
+  });
+  return frame("Embroidery vs chenille vs puff print vs screen print", "How each one looks, what it adds to the price, and what it is best for", body, "Gloves Storm buyer guides · 2026–27 prices");
+})();
+
+images["logo-size-limits-by-method"] = (() => {
+  const cols = [
+    { label: "Method", w: 230 },
+    { label: "Smallest detail", w: 260 },
+    { label: "Typical size", w: 270 },
+    { label: "Largest size", w: 320 },
+  ];
+  const rows = [
+    ["Screen print", ["Lines about 0.5 mm", "Text from 6 pt"], ["3–4 in chest", "10–12 in back"], ["About 12 × 14 in", "on an adult garment"]],
+    ["Embroidery", ["Text from about 5 mm", "(0.2 in) tall"], ["3–4 in chest logo", "up to ~8,000 stitches"], ["Back designs quoted;", "large ones get stiff"]],
+    ["3D puff print", ["Strokes from about", "2–3 mm thick"], ["8–12 in wordmark", "front or back"], ["Full front; keep", "shapes bold"]],
+    ["Puff embroidery", ["Letters from about", "0.5 in tall"], ["2–4 in cap front", "or chest"], ["About 2.5 in tall", "on a cap front"]],
+    ["Chenille patch", ["Letters from about", "2 in, no fine detail"], ["3–8 in letters", "or crest"], ["10–12 in back", "patches, quoted"]],
+  ];
+  return frame("Logo size limits for each decoration method", "Our production guidance: below the smallest detail, lines fill in or don't stitch cleanly", compareTable(cols, rows), "Gloves Storm buyer guides · guidance, confirmed on your mockup");
+})();
+
+images["decoration-cost-100-hoodies"] = (() => {
+  const items = [
+    ["Screen print front", 29.75],
+    ["Embroidered chest", 29.75],
+    ["Embroidered chest + screen print back", 30.75],
+    ["Puff print front", 31.75],
+    ["Puff print front + screen print back", 32.75],
+    ["Chenille patch + embroidered chest", 32.75],
+  ];
+  const x0 = 560, maxV = 36, wBar = W - 160 - x0;
+  let body = "";
+  items.forEach(([n, v], i) => {
+    const y = 160 + i * 66, w = (v / maxV) * wBar;
+    body += t(60, y + 30, n, 18, { bold: true });
+    body += `<rect x="${x0}" y="${y + 6}" width="${w}" height="38" rx="6" fill="${i < 2 ? GREY : GOLD}" stroke="${INK}" stroke-width="2"/>`;
+    body += t(x0 + w + 12, y + 32, `$${v.toFixed(2)}  ·  $${Math.round(v * 100).toLocaleString("en-US")}`, 17, { bold: true });
+  });
+  body += t(60, H - 70, "Per hoodie and for 100 heavyweight hoodies at the 100–299 tier, shipping to the USA included", 15, { fill: MUTED });
+  return frame("What each decoration adds: 100 heavyweight hoodies", "One screen print or embroidery location is included in the hoodie price", body, "Gloves Storm buyer guides · 2026–27 prices");
+})();
+
+// ============================================================ SAMPLE COST
+
+images["sample-cost-by-garment"] = (() => {
+  const items = [
+    ["Embroidered cap or beanie", 50],
+    ["T-shirt or polo", 60],
+    ["Pullover hoodie", 70],
+    ["Heavyweight hoodie", 80],
+    ["Basketball or soccer uniform", 80],
+    ["Tracksuit or sweatsuit set", 100],
+    ["Varsity jacket", 130],
+    ["Genuine leather jacket", 160],
+  ];
+  const x0 = 480, maxV = 180, wBar = W - 140 - x0;
+  let body = "";
+  items.forEach(([n, v], i) => {
+    const y = 150 + i * 54, w = (v / maxV) * wBar;
+    body += t(60, y + 28, n, 18, { bold: true });
+    body += `<rect x="${x0}" y="${y + 6}" width="${w}" height="32" rx="6" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>`;
+    body += t(x0 + w + 12, y + 29, `$${v}`, 18, { bold: true });
+  });
+  body += t(60, H - 64, "All-in: pattern, fabric, decoration, making and express courier to the USA. Credited against your bulk order.", 15, { fill: MUTED });
+  return frame("What a custom sample costs, by garment", "Gloves Storm 2026–27 sample prices in USD", body, "Gloves Storm buyer guides · 2026–27 prices");
+})();
+
+images["sample-fee-credited-to-bulk"] = (() => {
+  const steps = [
+    ["1. Pay for the sample", "$80", "Heavyweight hoodie,", "made in 5–7 days"],
+    ["2. Approve it", "✓", "Fit, fabric, print", "and labels checked"],
+    ["3. Order 100 hoodies", "$2,975", "100 × $29.75,", "shipping included"],
+    ["4. Sample credited", "−$80", "You pay $2,895", "for the bulk order"],
+  ];
+  const bw = 240, gap = (W - 120 - bw * 4) / 3;
+  let body = "";
+  steps.forEach((s, i) => {
+    const x = 60 + i * (bw + gap), y = 200, hl = i === 3;
+    body += `<rect x="${x}" y="${y}" width="${bw}" height="270" rx="18" fill="${hl ? "#fff3cc" : "#fff"}" stroke="${hl ? GOLD : LINE}" stroke-width="${hl ? 3 : 1.5}"/>`;
+    body += t(x + 22, y + 44, s[0], 19, { bold: true });
+    body += t(x + 22, y + 120, s[1], 46, { bold: true, fill: hl ? BRONZE : INK });
+    body += t(x + 22, y + 190, s[2], 16, { fill: MUTED });
+    body += t(x + 22, y + 214, s[3], 16, { fill: MUTED });
+    if (i < 3) body += `<path d="M ${x + bw + 6},${y + 135} l ${gap - 12},0" stroke="${INK}" stroke-width="3" marker-end="url(#ar2)"/>`;
+  });
+  body += `<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="${INK}"/></marker></defs>`;
+  body += t(W / 2, 530, "The sample is not an extra cost once you order: its fee comes off your first bulk invoice.", 18, { anchor: "middle", bold: true });
+  return frame("How the sample fee is credited against your bulk order", "Example: 100 heavyweight hoodies at the 100–299 tier", body, "Gloves Storm buyer guides · 2026–27 prices");
+})();
+
+images["sample-cost-compared"] = (() => {
+  const cols = [
+    { label: "Where the sample is made", w: 330 },
+    { label: "Published sample cost", w: 300 },
+    { label: "What it covers", w: 450 },
+  ];
+  const rows = [
+    ["Gloves Storm, Sialkot", ["$50–$160 a sample", "Hoodie $70–$80"], ["Pattern, fabric, decoration, making,", "express courier; credited to bulk"]],
+    ["US domestic factories", ["$150–$400 a garment", "Pattern often +$150–$400"], ["Maker's Row guide; pattern", "making often billed separately"]],
+    ["UK factories and studios", ["Hoodie £80–£200+", "Pattern £25–£50 an hour"], ["Make it British guide;", "\"very rough ballpark figures\""]],
+    ["LA development studio", ["From $800 per style", "Programs from $5,000"], ["Bomme Studio; for multi-style", "collections, 200+ units per style"]],
+  ];
+  return frame("What a clothing sample costs in different places", "Published figures, checked December 28, 2026", compareTable(cols, rows), "Gloves Storm buyer guides · verify before you order");
+})();
+
 for (const [name, svg] of Object.entries(images)) {
   const file = path.join(OUT, `${name}.webp`);
   await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(file);
