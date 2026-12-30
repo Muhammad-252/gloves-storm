@@ -143,58 +143,103 @@ export async function saveSiteSettings(settings: Partial<SiteSettings>): Promise
   return data.settings;
 }
 
+export interface InquiryAttachment {
+  name: string;
+  path: string;
+}
+
+async function sendFormSubmitEmail(inquiry: Partial<Inquiry>): Promise<boolean> {
+  const customSpecsSummary = inquiry.customization_details
+    ? Object.entries(inquiry.customization_details)
+        .filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "")
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(" | ")
+    : "";
+  const files = (inquiry.reference_files || []).filter(Boolean);
+
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/glovesstorm@gmail.com", {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: `New Manufacturing Inquiry: ${inquiry.product_name || inquiry.product_category || "Custom Apparel"} from ${inquiry.name}`,
+        _template: "table",
+        _captcha: "false",
+        _replyto: inquiry.email,
+        "Client Name": inquiry.name,
+        "Company / Brand": inquiry.company || inquiry.brand_name || "N/A",
+        "Client Email": inquiry.email,
+        "Phone / WhatsApp": inquiry.phone || "N/A",
+        "Destination Country": inquiry.country || "International",
+        "Product Model": inquiry.product_name || "N/A",
+        "Category Division": inquiry.product_category || "N/A",
+        "Order Volume": inquiry.estimated_quantity ? `${inquiry.estimated_quantity} Units` : "N/A",
+        "Target Timeline": inquiry.target_delivery_date || inquiry.timeline || "N/A",
+        "Brand Website": inquiry.brand_website || "N/A",
+        "Brand Instagram": inquiry.brand_instagram || "N/A",
+        "Customization Specs": customSpecsSummary || "Standard",
+        "Tech Pack Link": inquiry.tech_pack_url || "None",
+        "Uploaded Files": files.length ? files.join("\n") : "None",
+        "Project Notes / Message": inquiry.message || "None",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    return res.ok && String(data.success) !== "false";
+  } catch (e) {
+    console.warn("[clientStore] FormSubmit email notice:", e);
+    return false;
+  }
+}
+
 export async function createInquiry(
   inquiry: Omit<Inquiry, "id" | "status" | "created_at">,
-  formType = "inquiry"
+  formType = "inquiry",
+  attachments: InquiryAttachment[] = []
 ): Promise<Inquiry> {
-  // Direct client-side dispatch to FormSubmit so notification reaches glovesstorm@gmail.com immediately
-  if (typeof window !== "undefined") {
-    try {
-      const customSpecsSummary = inquiry.customization_details
-        ? Object.entries(inquiry.customization_details)
-            .map(([k, v]) => `${k}: ${v}`)
-            .join(" | ")
-        : "";
-
-      fetch("https://formsubmit.co/ajax/glovesstorm@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `New Manufacturing Inquiry: ${inquiry.product_name || inquiry.product_category || "Custom Apparel"} from ${inquiry.name}`,
-          _template: "table",
-          _captcha: "false",
-          "Client Name": inquiry.name,
-          "Company / Brand": inquiry.company || inquiry.brand_name || "N/A",
-          "Client Email": inquiry.email,
-          "Phone / WhatsApp": inquiry.phone || "N/A",
-          "Destination Country": inquiry.country || "International",
-          "Product Model": inquiry.product_name || "N/A",
-          "Category Division": inquiry.product_category || "N/A",
-          "Order Volume": inquiry.estimated_quantity ? `${inquiry.estimated_quantity} Units` : "N/A",
-          "Target Timeline": inquiry.target_delivery_date || inquiry.timeline || "N/A",
-          "Customization Specs": customSpecsSummary || "Standard",
-          "Tech Pack / Files": inquiry.tech_pack_url || inquiry.reference_files?.join(", ") || "None",
-          "Project Notes / Message": inquiry.message || "None",
-        }),
-      }).catch((e) => console.warn("[clientStore] FormSubmit client dispatch notice:", e));
-    } catch {
-      // ignore
+  // 1. Save the lead on the server (database + signed links for uploaded files).
+  let saved: Inquiry | null = null;
+  let apiError: string | null = null;
+  try {
+    const res = await fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ inquiry, attachments }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success) {
+      saved = data.inquiry;
+    } else {
+      apiError = data.error || "Failed to submit inquiry";
     }
+  } catch (e) {
+    apiError = (e as Error)?.message || "Network error";
   }
 
-  const res = await fetch("/api/inquiries", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ inquiry }),
-  });
-  const data = await res.json();
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to submit inquiry");
+  // 2. Email the factory inbox. Sent even if the server save failed, so no lead is lost.
+  const emailed =
+    typeof window !== "undefined"
+      ? await sendFormSubmitEmail({
+          ...inquiry,
+          reference_files:
+            saved?.reference_files && saved.reference_files.length
+              ? saved.reference_files
+              : attachments.length
+                ? attachments.map((a) => a.name)
+                : inquiry.reference_files,
+        })
+      : false;
+
+  if (!saved && !emailed) {
+    throw new Error(
+      `${apiError || "Failed to submit inquiry"}. Please try again, or email us at glovesstorm@gmail.com.`
+    );
   }
-  // Count the lead in Google Analytics only once it is saved.
+
+  // Count the lead in Google Analytics only once it reached us.
   trackLead({
     formType,
     productCategory: inquiry.product_category,
@@ -202,7 +247,14 @@ export async function createInquiry(
     quantity: inquiry.estimated_quantity,
     country: inquiry.country,
   });
-  return data.inquiry;
+  return (
+    saved || {
+      ...(inquiry as Inquiry),
+      id: `email-${Date.now()}`,
+      status: "New",
+      created_at: new Date().toISOString(),
+    }
+  );
 }
 
 export async function deleteInquiry(id: string): Promise<boolean> {

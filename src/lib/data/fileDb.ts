@@ -798,16 +798,53 @@ export async function saveDbInquiry(inquiry: Omit<Inquiry, "id" | "status" | "cr
     throw new Error("Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.");
   }
 
-  const newInquiry: Inquiry = {
+  // The live `inquiries` table only has the columns below. Sending any other
+  // key (brand_name, timeline, customization_details...) makes Supabase reject
+  // the whole insert (PGRST204), which silently dropped every contact-page
+  // project inquiry. Extra details are folded into the message instead.
+  const extras: string[] = [];
+  if (inquiry.brand_name) extras.push(`Brand: ${inquiry.brand_name}`);
+  if (inquiry.brand_website) extras.push(`Website: ${inquiry.brand_website}`);
+  if (inquiry.brand_instagram) extras.push(`Instagram: ${inquiry.brand_instagram}`);
+  if (inquiry.timeline && inquiry.timeline !== inquiry.target_delivery_date) {
+    extras.push(`Timeline: ${inquiry.timeline}`);
+  }
+  if (inquiry.customization_details && typeof inquiry.customization_details === "object") {
+    const specs = Object.entries(inquiry.customization_details)
+      .filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "")
+      .map(([k, v]) => `- ${k}: ${v}`);
+    if (specs.length) extras.push(`Specs:\n${specs.join("\n")}`);
+  }
+
+  const baseMessage = inquiry.message || "";
+  const message = extras.length
+    ? `${baseMessage}${baseMessage ? "\n\n" : ""}${extras.join("\n")}`
+    : baseMessage;
+
+  const row = {
     id: randomUUID(),
-    ...inquiry,
+    name: inquiry.name,
+    company: inquiry.company || inquiry.brand_name || "",
+    email: inquiry.email,
+    phone: inquiry.phone || "",
+    country: inquiry.country || "",
+    product_category: inquiry.product_category || "",
+    product_name: inquiry.product_name ?? null,
+    estimated_quantity:
+      inquiry.estimated_quantity !== undefined && inquiry.estimated_quantity !== null
+        ? Math.round(Number(inquiry.estimated_quantity)) || null
+        : null,
+    target_delivery_date: inquiry.target_delivery_date ?? inquiry.timeline ?? null,
+    message,
+    tech_pack_url: inquiry.tech_pack_url ?? null,
+    reference_files: inquiry.reference_files ?? [],
     status: "New",
     created_at: new Date().toISOString(),
   };
 
   const { data, error } = await client
     .from("inquiries")
-    .insert(newInquiry)
+    .insert(row)
     .select()
     .single();
 

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { Category, Product, Inquiry } from "@/types/database";
 import { createInquiry } from "@/lib/data/clientStore";
+import { uploadInquiryFile, formatFileSize, type UploadedInquiryFile } from "@/lib/inquiryUploads";
 import {
   Check,
   ChevronRight,
@@ -80,6 +81,16 @@ const CATEGORY_CARDS = [
   { id: "other", name: "Other Inquiries", desc: "Bulk sourcing, distributor partnerships, tenders", icon: "📦" },
 ];
 
+// Which product list each step-1 card shows in step 2.
+const CARD_MODEL_KEYS: Record<string, string[]> = {
+  "Sportswear & Teamwear": ["sportswear-teamwear"],
+  "Gym & Activewear": ["gym-fitness-wear"],
+  "Streetwear & Hoodies": ["clothing-streetwear"],
+  "Varsity & Outerwear": ["clothing-streetwear"],
+  "Private Label Packaging": ["custom-manufacturing-private-label"],
+  "Custom Cut & Sew Apparel": ["custom-manufacturing-private-label"],
+};
+
 const QUANTITY_OPTIONS = [
   { label: "Sample Prototype", sub: "Pre-production sample run (30 pcs MOQ)", val: 30 },
   { label: "50 – 100 Units", sub: "Brand collection launch", val: 100 },
@@ -144,7 +155,8 @@ export default function MultiStepInquiryClient({
   });
 
   // Uploaded Files
-  const [uploadedFiles, setUploadedFiles] = useState<{ name: string; size: string }[]>([]);
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedInquiryFile[]>([]);
+  const isUploading = uploadedFiles.some((f) => f.status === "uploading");
   const [techPackLink, setTechPackLink] = useState("");
 
   // Quantity & Timeline
@@ -253,37 +265,53 @@ export default function MultiStepInquiryClient({
     }
   }, [searchParams, products, categories]);
 
+  // Upload each chosen file straight away so the customer sees if it worked.
+  const addFiles = (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+    Array.from(fileList).forEach((file) => {
+      const key = `${file.name}-${file.size}-${Date.now()}-${Math.random()}`;
+      setUploadedFiles((prev) => [
+        ...prev,
+        { id: key, name: file.name, size: formatFileSize(file.size), status: "uploading" },
+      ]);
+      uploadInquiryFile(file)
+        .then((path) => {
+          setUploadedFiles((prev) =>
+            prev.map((f) => (f.id === key ? { ...f, status: "done", path } : f))
+          );
+        })
+        .catch((err: Error) => {
+          setUploadedFiles((prev) =>
+            prev.map((f) =>
+              f.id === key ? { ...f, status: "error", error: err.message } : f
+            )
+          );
+        });
+    });
+  };
+
   // Handle Drag and Drop
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const filesArr = Array.from(e.dataTransfer.files).map((f) => ({
-        name: f.name,
-        size: `${(f.size / (1024 * 1024)).toFixed(2)} MB`,
-      }));
-      setUploadedFiles((prev) => [...prev, ...filesArr]);
-    }
+    addFiles(e.dataTransfer.files);
   };
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const filesArr = Array.from(e.target.files).map((f) => ({
-        name: f.name,
-        size: `${(f.size / (1024 * 1024)).toFixed(2)} MB`,
-      }));
-      setUploadedFiles((prev) => [...prev, ...filesArr]);
-    }
+    addFiles(e.target.files);
+    // Allow picking the same file again after removing it.
+    e.target.value = "";
   };
 
   // Step Validation Check
   const canProceed = () => {
     if (currentStep === 1) return Boolean(selectedCategory);
     if (currentStep === 2) return Boolean(selectedProduct);
+    if (currentStep === 4) return !isUploading;
     if (currentStep === 6) return Boolean(brandInfo.brandName.trim());
     if (currentStep === 7)
       return (
         Boolean(contactInfo.fullName.trim()) &&
-        Boolean(contactInfo.email.trim()) &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactInfo.email.trim()) &&
         Boolean(contactInfo.phone.trim())
       );
     return true;
@@ -310,14 +338,20 @@ export default function MultiStepInquiryClient({
         target_delivery_date: timeline,
         message: customSpecs.notes || `Direct Project Inquiry for ${selectedProduct}`,
         tech_pack_url: techPackLink || null,
-        reference_files: uploadedFiles.map((f) => f.name),
-        customization_details: customSpecs,
+        reference_files: uploadedFiles.filter((f) => f.status === "done").map((f) => f.name),
+        customization_details: {
+          ...customSpecs,
+          businessType: brandInfo.businessType,
+          brandStory: brandInfo.brandStory,
+        },
         brand_name: brandInfo.brandName,
         brand_website: brandInfo.website || null,
         brand_instagram: brandInfo.instagram || null,
         timeline: timeline,
         priority: true,
-      }, "project_inquiry");
+      }, "project_inquiry", uploadedFiles
+        .filter((f) => f.status === "done" && f.path)
+        .map((f) => ({ name: f.name, path: f.path as string })));
 
       // Clear session storage payload
       if (typeof window !== "undefined") {
@@ -406,12 +440,19 @@ export default function MultiStepInquiryClient({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
               {CATEGORY_CARDS.map((cat) => {
-                const isSelected = selectedCategory.toLowerCase().includes(cat.id);
+                const isSelected = selectedCategory === cat.name;
                 return (
                   <button
                     key={cat.id}
                     type="button"
-                    onClick={() => setSelectedCategory(cat.name)}
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      if (cat.name !== selectedCategory) {
+                        setSelectedCategory(cat.name);
+                        setSelectedProduct("");
+                        setSearchFilter("");
+                      }
+                    }}
                     className={`p-3.5 sm:p-4 md:p-5 rounded-2xl border text-left transition-all relative flex flex-col justify-between group ${isSelected
                         ? "border-black bg-white ring-2 ring-[#FFB900]"
                         : "border-neutral-200 bg-neutral-50/60 hover:border-neutral-300 hover:bg-neutral-100/60"
@@ -470,8 +511,12 @@ export default function MultiStepInquiryClient({
                 const matchedCategory = categories.find(
                   (c) => c.name.toLowerCase() === selectedCategory.toLowerCase()
                 );
-                const categoryKey = matchedCategory?.slug || "sportswear-teamwear";
-                const fallbackModels = DEFAULT_MODELS_BY_CATEGORY[categoryKey] || Object.values(DEFAULT_MODELS_BY_CATEGORY).flat();
+                const modelKeys =
+                  CARD_MODEL_KEYS[selectedCategory] ||
+                  (matchedCategory?.slug && DEFAULT_MODELS_BY_CATEGORY[matchedCategory.slug]
+                    ? [matchedCategory.slug]
+                    : Object.keys(DEFAULT_MODELS_BY_CATEGORY));
+                const fallbackModels = modelKeys.flatMap((k) => DEFAULT_MODELS_BY_CATEGORY[k] || []);
                 const availableModels = (products && products.length > 0)
                   ? products.map((p) => ({ id: p.id, name: p.name, moq: p.moq, lead_time: p.lead_time || "2-4 Weeks" }))
                   : fallbackModels;
@@ -673,13 +718,25 @@ export default function MultiStepInquiryClient({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {uploadedFiles.map((file, idx) => (
                     <div
-                      key={idx}
-                      className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between text-xs"
+                      key={file.id}
+                      className={`p-3 rounded-xl border flex items-center justify-between text-xs ${file.status === "error" ? "bg-red-50 border-red-200" : "bg-neutral-50 border-neutral-200"}`}
                     >
-                      <div className="flex items-center gap-2 truncate">
-                        <FileText className="w-4 h-4 text-black shrink-0" />
-                        <span className="text-[#0f172a] truncate font-medium">{file.name}</span>
-                        <span className="text-[10px] font-mono text-neutral-500">({file.size})</span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        {file.status === "uploading" ? (
+                          <Loader2 className="w-4 h-4 text-neutral-500 shrink-0 animate-spin" />
+                        ) : file.status === "done" ? (
+                          <CheckCircle className="w-4 h-4 text-green-600 shrink-0" />
+                        ) : (
+                          <X className="w-4 h-4 text-red-500 shrink-0" />
+                        )}
+                        <div className="min-w-0">
+                          <span className="text-[#0f172a] truncate font-medium block">{file.name}</span>
+                          <span className={`text-[10px] font-mono ${file.status === "error" ? "text-red-600" : "text-neutral-500"}`}>
+                            {file.status === "uploading" && `Uploading… (${file.size})`}
+                            {file.status === "done" && `Uploaded (${file.size})`}
+                            {file.status === "error" && (file.error || "Upload failed")}
+                          </span>
+                        </div>
                       </div>
                       <button
                         type="button"
@@ -1007,7 +1064,7 @@ export default function MultiStepInquiryClient({
                   <strong>Required By:</strong> {timeline}
                 </span>
                 <span className="text-xs text-neutral-500 block">
-                  Files: {uploadedFiles.length} attached {techPackLink ? "• Cloud link provided" : ""}
+                  Files: {uploadedFiles.filter((f) => f.status === "done").length} attached {techPackLink ? "• Cloud link provided" : ""}
                 </span>
               </div>
 

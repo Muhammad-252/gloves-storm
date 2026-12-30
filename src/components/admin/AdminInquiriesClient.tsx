@@ -559,12 +559,24 @@ export default function AdminInquiriesClient({
                       <span>Open External Cloud Tech Pack</span>
                     </a>
                   )}
-                  {activeInquiry.reference_files?.map((f, i) => (
-                    <div key={i} className="flex items-center gap-2 text-[#0f172a] text-xs mt-1">
-                      <FileText className="w-3.5 h-3.5 text-amber-600" />
-                      <span>{f}</span>
-                    </div>
-                  ))}
+                  {activeInquiry.reference_files?.map((f, i) => {
+                    const isLink = /^https?:\/\//.test(f);
+                    const label = isLink
+                      ? decodeURIComponent(f.split("?")[0].split("/").pop() || "file").replace(/^\d+-[a-z0-9]+-/, "")
+                      : f;
+                    return (
+                      <div key={i} className="flex items-center gap-2 text-[#0f172a] text-xs mt-1">
+                        <FileText className="w-3.5 h-3.5 text-amber-600" />
+                        {isLink ? (
+                          <a href={f} target="_blank" rel="noreferrer" className="text-amber-700 hover:underline font-medium">
+                            {label}
+                          </a>
+                        ) : (
+                          <span>{f}</span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
