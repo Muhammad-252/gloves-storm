@@ -62,7 +62,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       destination: "Austin, Texas, USA (FedEx DDP Air)",
     },
     featured: true,
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-02",
@@ -91,7 +91,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       destination: "Los Angeles, CA (Direct Sea Freight)",
     },
     featured: true,
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-03",
@@ -116,7 +116,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "15 Business Days",
       destination: "Manchester, United Kingdom (DHL Air Express)",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-04",
@@ -143,7 +143,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "11 Business Days",
       destination: "Chicago, IL, USA",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-05",
@@ -168,7 +168,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "Dispatched on schedule",
       destination: "Miami, Florida, USA (DDP Freight)",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-06",
@@ -195,7 +195,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "18 Business Days",
       destination: "Berlin, Germany (Air Cargo)",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-07",
@@ -220,7 +220,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "14 Business Days",
       destination: "Sydney, NSW, Australia",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-08",
@@ -243,7 +243,7 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "16 Business Days",
       destination: "Vancouver, BC, Canada",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
   {
     id: "ig-09",
@@ -268,6 +268,6 @@ export const FALLBACK_INSTAGRAM_ITEMS: IgItem[] = [
       leadTime: "15 Business Days",
       destination: "Stockholm, Sweden",
     },
-    permalink: "https://www.instagram.com/glovesstorm/",
+    permalink: "https://www.instagram.com/glovesstorm_enterprise/",
   },
 ];

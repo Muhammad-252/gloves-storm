@@ -73,6 +73,23 @@ export function YouTubeIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+export function TikTokIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V3c.6 2.6 2.6 4.6 5 5" />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
     <svg

@@ -78,8 +78,10 @@ export const BUSINESS_CONFIG = {
   // Social Channels
   social: {
     instagram: "https://www.instagram.com/glovesstorm_enterprise/",
-    linkedin: "https://www.linkedin.com/company/gloves-storm/",
-    facebook: "https://facebook.com/glovesstorm",
+    // Confirmed by the owner as the company's current profiles (2026-12-30).
+    linkedin: "https://www.linkedin.com/in/glovesstorm/",
+    tiktok: "https://www.tiktok.com/@glovesstorm",
+    youtube: "https://youtube.com/@glovesstorm",
   },
 
   // Certifications list. Confirmed by the owner (2026-12-23): only FBR registration and

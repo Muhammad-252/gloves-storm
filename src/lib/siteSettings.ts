@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { getDbSiteSettings } from "@/lib/data/fileDb";
 import type { SiteCertificate } from "@/types/database";
+import { BUSINESS_CONFIG } from "@/lib/business";
 
 export const SITE_SETTINGS_TAG = "site-settings";
 
@@ -16,6 +17,8 @@ export interface PublicSiteSettings {
   facebook: string | null;
   linkedin: string | null;
   youtube: string | null;
+  /** Not an admin setting yet; comes from BUSINESS_CONFIG.social. */
+  tiktok: string | null;
   factory_video_url: string | null;
   certificates: SiteCertificate[];
 }
@@ -35,6 +38,7 @@ export const getPublicSiteSettings = unstable_cache(
       facebook: s.facebook || null,
       linkedin: s.linkedin || null,
       youtube: s.youtube || null,
+      tiktok: BUSINESS_CONFIG.social.tiktok || null,
       factory_video_url: s.factory_video_url || null,
       certificates: Array.isArray(s.certificates) ? s.certificates : [],
     };

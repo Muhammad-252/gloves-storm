@@ -56,6 +56,7 @@ export default function ProductDirectorySection({ categories, products }: Produc
               <h3 className="text-[15px] font-semibold text-ink">
                 <Link
                   href={`/products/${category.slug}`}
+                  prefetch={false}
                   className="hover:underline underline-offset-4"
                 >
                   {category.name}
@@ -66,6 +67,7 @@ export default function ProductDirectorySection({ categories, products }: Produc
                   <li key={p.id}>
                     <Link
                       href={`/products/${category.slug}/${p.slug}`}
+                      prefetch={false}
                       className="text-[13px] text-ink/70 hover:text-ink hover:underline underline-offset-4"
                     >
                       {shortName(p.name)}
