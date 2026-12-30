@@ -168,7 +168,8 @@ const organizationSchema = {
       sameAs: [
         BUSINESS_CONFIG.social.instagram,
         BUSINESS_CONFIG.social.linkedin,
-        BUSINESS_CONFIG.social.facebook,
+        BUSINESS_CONFIG.social.tiktok,
+        BUSINESS_CONFIG.social.youtube,
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -229,7 +230,7 @@ export default async function RootLayout({
         ...orgNode,
         email: settings.email,
         telephone: settings.phone,
-        sameAs: [settings.instagram, settings.linkedin, settings.facebook, settings.youtube].filter(Boolean),
+        sameAs: [settings.instagram, settings.linkedin, settings.tiktok, settings.facebook, settings.youtube].filter(Boolean),
       },
       ...otherNodes,
     ],

@@ -80,7 +80,7 @@ export default function InstagramWidgetEmbed({ code }: InstagramWidgetEmbedProps
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
           <a
-            href="https://www.instagram.com/glovesstorm/"
+            href="https://www.instagram.com/glovesstorm_enterprise/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold text-black px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#FFB900] hover:bg-[#E5A700] transition-colors shadow-xs"

@@ -1,5 +1,5 @@
 import { Mail, MessageSquare } from "lucide-react";
-import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from "./SocialIcons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, YouTubeIcon } from "./SocialIcons";
 import { whatsappHref, type PublicSiteSettings } from "@/lib/siteSettings";
 
 interface SocialLinksProps {
@@ -33,6 +33,11 @@ export default function SocialLinks({
       href: settings.facebook,
       label: `Follow ${name} on Facebook`,
       icon: <FacebookIcon className={iconClassName} />,
+    },
+    settings.tiktok && {
+      href: settings.tiktok,
+      label: `Follow ${name} on TikTok`,
+      icon: <TikTokIcon className={iconClassName} />,
     },
     settings.youtube && {
       href: settings.youtube,
