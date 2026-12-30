@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { X, UploadCloud, CheckCircle2, MessageSquare, ArrowRight, ShieldCheck, FileText, Sliders } from "lucide-react";
+import { X, UploadCloud, CheckCircle2, MessageSquare, ArrowRight, ShieldCheck, FileText, Sliders, Loader2 } from "lucide-react";
 import { createInquiry } from "@/lib/data/clientStore";
+import { uploadInquiryFile, formatFileSize, type UploadedInquiryFile } from "@/lib/inquiryUploads";
 
 interface RfqModalProps {
   isOpen: boolean;
@@ -21,7 +22,9 @@ export default function InteractiveRfqModal({
   const [fabric, setFabric] = useState<string>("450+ GSM Heavyweight French Terry");
   const [branding, setBranding] = useState<string>("Tajima 3D Puff Embroidery");
   const [productName] = useState<string>(initialProduct);
-  const [files, setFiles] = useState<string[]>([]);
+  const [files, setFiles] = useState<UploadedInquiryFile[]>([]);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const isUploading = files.some((f) => f.status === "uploading");
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [clientName, setClientName] = useState("");
   const [company, setCompany] = useState("");
@@ -50,6 +53,7 @@ export default function InteractiveRfqModal({
     setPhone("");
     setNotes("");
     setFiles([]);
+    setSubmitError(null);
     setQuantity(100);
     setFabric("450+ GSM Heavyweight French Terry");
     setBranding("Tajima 3D Puff Embroidery");
@@ -63,47 +67,60 @@ export default function InteractiveRfqModal({
 
   if (!isOpen) return null;
 
+  const addFiles = (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+    Array.from(fileList).forEach((file) => {
+      const id = `${file.name}-${file.size}-${Date.now()}-${Math.random()}`;
+      setFiles((prev) => [...prev, { id, name: file.name, size: formatFileSize(file.size), status: "uploading" }]);
+      uploadInquiryFile(file)
+        .then((path) => setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "done", path } : f))))
+        .catch((err: Error) =>
+          setFiles((prev) => prev.map((f) => (f.id === id ? { ...f, status: "error", error: err.message } : f)))
+        );
+    });
+  };
+
   const handleSimulatedDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const names = Array.from(e.dataTransfer.files).map((f) => f.name);
-      setFiles((prev) => [...prev, ...names]);
-    }
+    addFiles(e.dataTransfer.files);
   };
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const names = Array.from(e.target.files).map((f) => f.name);
-      setFiles((prev) => [...prev, ...names]);
-    }
+    addFiles(e.target.files);
+    e.target.value = "";
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isUploading) {
+      setSubmitError("Please wait until your files finish uploading.");
+      return;
+    }
     setIsSubmitting(true);
+    setSubmitError(null);
+    const doneFiles = files.filter((f) => f.status === "done" && f.path);
     try {
       await createInquiry({
-        name: clientName || "Prospective Brand Partner",
-        company: company || "Private Label Client",
-        email: email || "inquiry@client.com",
-        phone: phone || "",
-        country: "USA / Europe",
+        name: clientName.trim(),
+        company: company.trim() || "Private Label Client",
+        email: email.trim(),
+        phone: phone.trim(),
+        country: "Not specified",
         product_category: initialCategory,
         product_name: `${productName} (${fabric} • ${branding})`,
         estimated_quantity: quantity,
         target_delivery_date: null,
-        message: `Tech Pack Inquiry: ${quantity} units @ ~$${unitPrice}/pc. Fabric: ${fabric}, Technique: ${branding}. Files attached: ${files.join(", ") || "None"}. Notes: ${notes}`,
-        tech_pack_url: files.length > 0 ? files[0] : null,
-        reference_files: files,
-      }, "tech_pack_rfq");
+        message: `Tech Pack Inquiry: ${quantity} units @ ~$${unitPrice}/pc. Fabric: ${fabric}, Technique: ${branding}. Files attached: ${doneFiles.map((f) => f.name).join(", ") || "None"}. Notes: ${notes || "None"}`,
+        tech_pack_url: null,
+        reference_files: doneFiles.map((f) => f.name),
+      }, "tech_pack_rfq", doneFiles.map((f) => ({ name: f.name, path: f.path as string })));
 
       // Reset form field values immediately after submission
       resetFields();
       setIsSuccess(true);
-    } catch {
-      resetFields();
-      setIsSuccess(true); // graceful fallback
+    } catch (err) {
+      setSubmitError((err as Error)?.message || "Could not send your request. Please try again or use WhatsApp.");
     } finally {
       setIsSubmitting(false);
     }
@@ -278,7 +295,7 @@ export default function InteractiveRfqModal({
                   multiple
                   onChange={handleFileInput}
                   className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                  accept=".pdf,.ai,.psd,.png,.jpg,.zip"
+                  accept=".pdf,.ai,.eps,.psd,.svg,.png,.jpg,.jpeg,.webp,.zip"
                 />
 
                 <UploadCloud className="w-7 h-7 mx-auto text-slate-400 mb-2" />
@@ -293,16 +310,25 @@ export default function InteractiveRfqModal({
               {/* Uploaded File Chips */}
               {files.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-2.5">
-                  {files.map((file, i) => (
+                  {files.map((file) => (
                     <div
-                      key={i}
-                      className="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-700 shadow-2xs"
+                      key={file.id}
+                      title={file.status === "error" ? file.error : file.name}
+                      className={`inline-flex items-center gap-1.5 border px-2.5 py-1 rounded-lg text-[11px] font-mono shadow-2xs ${file.status === "error" ? "bg-red-50 border-red-200 text-red-700" : "bg-white border-slate-200 text-slate-700"}`}
                     >
-                      <FileText className="w-3 h-3 text-slate-400" />
-                      <span className="truncate max-w-[150px]">{file}</span>
+                      {file.status === "uploading" ? (
+                        <Loader2 className="w-3 h-3 text-slate-400 animate-spin" />
+                      ) : file.status === "done" ? (
+                        <CheckCircle2 className="w-3 h-3 text-green-600" />
+                      ) : (
+                        <FileText className="w-3 h-3 text-red-500" />
+                      )}
+                      <span className="truncate max-w-[150px]">{file.name}</span>
+                      {file.status === "error" && <span>(failed)</span>}
                       <button
                         type="button"
-                        onClick={() => setFiles(files.filter((_, idx) => idx !== i))}
+                        aria-label={`Remove ${file.name}`}
+                        onClick={() => setFiles((prev) => prev.filter((f) => f.id !== file.id))}
                         className="text-slate-400 hover:text-slate-700 ml-1"
                       >
                         ×
@@ -357,14 +383,20 @@ export default function InteractiveRfqModal({
               />
             </div>
 
+            {submitError && (
+              <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                {submitError}
+              </div>
+            )}
+
             {/* Submission Actions */}
             <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isUploading}
                 className="w-full sm:flex-1 py-3 px-4 sm:px-6 rounded-full bg-[#FFB900] hover:bg-[#E5A700] text-black font-medium text-xs transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 text-center"
               >
-                <span className="truncate">{isSubmitting ? "Submitting..." : "Submit Tech-Pack & Lock Price"}</span>
+                <span className="truncate">{isSubmitting ? "Submitting..." : isUploading ? "Uploading files..." : "Submit Tech-Pack & Lock Price"}</span>
                 <ArrowRight className="w-4 h-4 text-black shrink-0" />
               </button>
 
