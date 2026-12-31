@@ -88,6 +88,18 @@ export const POSTS = [
       "What a custom clothing sample costs in the US, UK and overseas, what the fee should include, how a sample fee credited against bulk works, sample types, and how to keep sample costs down.",
     image: "/images/journal/best-manufacturers/sample-cost-by-garment.webp",
   },
+  {
+    slug: "shipping-clothing-from-pakistan-to-usa",
+    file: "scripts/blog-drafts/blog-35-shipping-clothing-pakistan-to-usa.html",
+    id: "b0000001-0000-0000-0000-000000000041",
+    publishOn: "2027-01-18",
+    short: "Shipping clothing from Pakistan to the USA",
+    title: "Shipping Clothing from Pakistan to the USA: Delivery Times, Duty Paid and No Surprise Charges (2027)",
+    seoTitle: "Shipping Clothing from Pakistan to the USA",
+    description:
+      "How long shipping clothing from Pakistan to the USA takes by DHL, FedEx and sea, duty paid vs duty unpaid, why small shipments now owe duty, samples, paperwork, delays and how to avoid surprise charges.",
+    image: "/images/journal/best-manufacturers/pakistan-to-usa-shipping-timeline.webp",
+  },
 ];
 
 export const ALL = POSTS;
@@ -101,6 +113,8 @@ export const KNOWN_ARTICLES = [
   "bjj-rash-guard-manufacturer-guide",
   "how-much-do-custom-team-uniforms-cost",
   "custom-team-uniforms-manufacturer-guide",
+  "how-to-calculate-landed-cost-clothing",
+  "importing-clothing-tariffs-duties-landed-cost-guide",
 ];
 
 // The hoodie manufacturers guide is live and always listed as related reading
