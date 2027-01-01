@@ -12,6 +12,7 @@ import {
   Eye,
   Maximize2,
   Sparkles,
+  Palette,
   ArrowUpRight,
   MessageSquare,
   ShieldCheck,
@@ -19,10 +20,56 @@ import {
 } from "lucide-react";
 import QuoteModal from "@/components/ui/QuoteModal";
 import CaseStudyCard from "./CaseStudyCard";
-import StreetwearConceptsSection from "./StreetwearConceptsSection";
+import { STREETWEAR_CONCEPTS } from "@/lib/data/streetwearConcepts";
 import { CASE_STUDIES } from "@/lib/data/caseStudies";
 
 const PUBLISHED_CASE_STUDIES = CASE_STUDIES.filter((caseStudy) => !caseStudy.isPlaceholder);
+
+// AI-generated design concepts (streetwear, later jackets). Real orders in these lines are
+// under NDA, so these are shown in the same gallery and filters as real work, but every
+// card and the popup say "Design concept". They never count as completed orders.
+const CONCEPT_ID_PREFIX = "concept-";
+const CONCEPT_CATEGORY_PREFIX = "concepts-";
+const conceptCategoryId = (name: string) =>
+  CONCEPT_CATEGORY_PREFIX + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const isConcept = (p: Project) => p.id.startsWith(CONCEPT_ID_PREFIX);
+
+const CONCEPT_PROJECTS: Project[] = STREETWEAR_CONCEPTS.map((c) => {
+  const slug = c.src.split("/").pop()!.replace(/\.[a-z]+$/, "");
+  return {
+    id: CONCEPT_ID_PREFIX + slug,
+    title: c.title,
+    slug,
+    industry: c.type,
+    category_id: conceptCategoryId(c.category),
+    description: `Design concept: ${c.decoration.toLowerCase()}. Shows a style we can make with your branding; client orders in this line are under NDA.`,
+    challenge: null,
+    approach: null,
+    solution: c.decoration,
+    outcome: null,
+    featured_image: c.src,
+    featured: false,
+    is_active: true,
+    created_at: "2027-01-01T00:00:00Z",
+    updated_at: "2027-01-01T00:00:00Z",
+    images: [],
+  };
+});
+
+const CONCEPT_CATEGORIES: Category[] = [...new Set(STREETWEAR_CONCEPTS.map((c) => c.category))].map(
+  (name, i) => ({
+    id: conceptCategoryId(name),
+    name,
+    slug: conceptCategoryId(name),
+    description: null,
+    image_url: null,
+    parent_id: null,
+    sort_order: 1000 + i,
+    is_active: true,
+    created_at: "2027-01-01T00:00:00Z",
+    updated_at: "2027-01-01T00:00:00Z",
+  })
+);
 
 interface PreviousWorkClientProps {
   initialProjects: Project[];
@@ -30,9 +77,12 @@ interface PreviousWorkClientProps {
 }
 
 export default function PreviousWorkClient({
-  initialProjects,
-  categories,
+  initialProjects: realProjects,
+  categories: realCategories,
 }: PreviousWorkClientProps) {
+  // Real orders first, then the labeled design concepts.
+  const initialProjects = useMemo(() => [...realProjects, ...CONCEPT_PROJECTS], [realProjects]);
+  const categories = useMemo(() => [...realCategories, ...CONCEPT_CATEGORIES], [realCategories]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("all");
   const [selectedIndustry, setSelectedIndustry] = useState<string>("all");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -170,7 +220,7 @@ export default function PreviousWorkClient({
             </h1>
 
             <p className="text-xs sm:text-sm md:text-base text-slate-700 leading-relaxed max-w-4xl font-normal">
-              Every order shown here was manufactured at our direct Sialkot facility — from single prototype samples to full container-load bulk orders. Browse custom sportswear, athletic team uniforms, seamless activewear, heavyweight hoodies, and private label garments manufactured for brands across the USA, United Kingdom, and international export markets.
+              Every completed order shown here was manufactured at our direct Sialkot facility — from single prototype samples to full container-load bulk orders. Browse custom sportswear, athletic team uniforms, seamless activewear, heavyweight hoodies, and private label garments manufactured for brands across the USA, United Kingdom, and international export markets. Streetwear clients&rsquo; orders are under NDA, so items marked &ldquo;Design concept&rdquo; are concept images that show styles we can make, not completed orders.
             </p>
           </div>
 
@@ -287,7 +337,7 @@ export default function PreviousWorkClient({
                     }}
                     role="button"
                     tabIndex={0}
-                    aria-label={`View production gallery for ${project.title}`}
+                    aria-label={`${isConcept(project) ? "View design concept" : "View production gallery for"} ${project.title}`}
                     className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl p-3 sm:p-4 bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                   >
                     <div>
@@ -305,6 +355,13 @@ export default function PreviousWorkClient({
                         <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 bg-white/85 backdrop-blur-md px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-white/90 text-[9px] sm:text-[10px] text-slate-800 font-medium shadow-2xs">
                           {badgeFor(project)}
                         </span>
+
+                        {isConcept(project) && (
+                          <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 inline-flex items-center gap-1 bg-slate-900/80 backdrop-blur-md text-white px-2 sm:px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-medium shadow-2xs">
+                            <Palette className="w-3 h-3 text-[#FFB900]" />
+                            <span>Design concept</span>
+                          </span>
+                        )}
 
                         {/* Multiple Images Indicator (Top-Right) */}
                         {images.length > 1 && (
@@ -334,7 +391,11 @@ export default function PreviousWorkClient({
 
                       {/* Verified Order Specification Badge */}
                       <div className="mb-2.5 sm:mb-3 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-50 border border-slate-200/80 text-[10px] sm:text-[11px] font-mono text-slate-700 leading-snug flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-900 shrink-0" />
+                        {isConcept(project) ? (
+                          <Palette className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-900 shrink-0" />
+                        ) : (
+                          <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-900 shrink-0" />
+                        )}
                         <span className="truncate">
                           {project.solution ? project.solution.replace(/\.$/, "") : "Custom production run"}
                         </span>
@@ -343,10 +404,10 @@ export default function PreviousWorkClient({
 
                     <div className="pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between">
                       <span className="text-[10px] sm:text-[11px] text-slate-500">
-                        Sialkot Factory Run
+                        {isConcept(project) ? "Design concept, not an order" : "Sialkot Factory Run"}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-slate-900 group-hover:text-slate-700 transition-colors">
-                        <span>Inspect Specs</span>
+                        <span>{isConcept(project) ? "View design" : "Inspect Specs"}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
@@ -356,9 +417,6 @@ export default function PreviousWorkClient({
             </div>
           )}
         </section>
-
-        {/* Streetwear design concepts (AI-generated, labeled as concepts, not orders) */}
-        <StreetwearConceptsSection onQuote={() => setIsQuoteModalOpen(true)} />
 
         {/* Detailed Case Studies Section (hidden until a real, non-placeholder case study exists) */}
         {PUBLISHED_CASE_STUDIES.length > 0 && (
@@ -404,6 +462,11 @@ export default function PreviousWorkClient({
                 <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-medium bg-slate-100 text-slate-800 border border-slate-200/70 shrink-0">
                   {badgeFor(activeProject)}
                 </span>
+                {isConcept(activeProject) && (
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-medium bg-[#FFB900]/20 text-slate-900 shrink-0">
+                    Design concept
+                  </span>
+                )}
                 <h2
                   id="modal-project-title"
                   className="text-xs sm:text-sm font-bold text-ink truncate"
@@ -435,7 +498,7 @@ export default function PreviousWorkClient({
                 fill
                 sizes="(max-width: 640px) 100vw, 540px"
                 priority
-                className="object-cover transition-all duration-200"
+                className={`${isConcept(activeProject) ? "object-contain" : "object-cover"} transition-all duration-200`}
               />
 
               {/* Left & Right Navigation Arrows */}
