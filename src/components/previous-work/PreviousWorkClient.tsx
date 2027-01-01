@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import QuoteModal from "@/components/ui/QuoteModal";
 import CaseStudyCard from "./CaseStudyCard";
+import StreetwearConceptsSection from "./StreetwearConceptsSection";
 import { CASE_STUDIES } from "@/lib/data/caseStudies";
 
 const PUBLISHED_CASE_STUDIES = CASE_STUDIES.filter((caseStudy) => !caseStudy.isPlaceholder);
@@ -355,6 +356,9 @@ export default function PreviousWorkClient({
             </div>
           )}
         </section>
+
+        {/* Streetwear design concepts (AI-generated, labeled as concepts, not orders) */}
+        <StreetwearConceptsSection onQuote={() => setIsQuoteModalOpen(true)} />
 
         {/* Detailed Case Studies Section (hidden until a real, non-placeholder case study exists) */}
         {PUBLISHED_CASE_STUDIES.length > 0 && (
