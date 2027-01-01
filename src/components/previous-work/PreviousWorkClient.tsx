@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import QuoteModal from "@/components/ui/QuoteModal";
 import CaseStudyCard from "./CaseStudyCard";
-import { STREETWEAR_CONCEPTS } from "@/lib/data/streetwearConcepts";
+import { DESIGN_CONCEPTS } from "@/lib/data/designConcepts";
 import { CASE_STUDIES } from "@/lib/data/caseStudies";
 
 const PUBLISHED_CASE_STUDIES = CASE_STUDIES.filter((caseStudy) => !caseStudy.isPlaceholder);
@@ -34,7 +34,7 @@ const conceptCategoryId = (name: string) =>
   CONCEPT_CATEGORY_PREFIX + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const isConcept = (p: Project) => p.id.startsWith(CONCEPT_ID_PREFIX);
 
-const CONCEPT_PROJECTS: Project[] = STREETWEAR_CONCEPTS.map((c) => {
+const CONCEPT_PROJECTS: Project[] = DESIGN_CONCEPTS.map((c) => {
   const slug = c.src.split("/").pop()!.replace(/\.[a-z]+$/, "");
   return {
     id: CONCEPT_ID_PREFIX + slug,
@@ -56,7 +56,7 @@ const CONCEPT_PROJECTS: Project[] = STREETWEAR_CONCEPTS.map((c) => {
   };
 });
 
-const CONCEPT_CATEGORIES: Category[] = [...new Set(STREETWEAR_CONCEPTS.map((c) => c.category))].map(
+const CONCEPT_CATEGORIES: Category[] = [...new Set(DESIGN_CONCEPTS.map((c) => c.category))].map(
   (name, i) => ({
     id: conceptCategoryId(name),
     name,
@@ -220,7 +220,7 @@ export default function PreviousWorkClient({
             </h1>
 
             <p className="text-xs sm:text-sm md:text-base text-slate-700 leading-relaxed max-w-4xl font-normal">
-              Every completed order shown here was manufactured at our direct Sialkot facility — from single prototype samples to full container-load bulk orders. Browse custom sportswear, athletic team uniforms, seamless activewear, heavyweight hoodies, and private label garments manufactured for brands across the USA, United Kingdom, and international export markets. Streetwear clients&rsquo; orders are under NDA, so items marked &ldquo;Design concept&rdquo; are concept images that show styles we can make, not completed orders.
+              Every completed order shown here was manufactured at our direct Sialkot facility — from single prototype samples to full container-load bulk orders. Browse custom sportswear, athletic team uniforms, seamless activewear, heavyweight hoodies, and private label garments manufactured for brands across the USA, United Kingdom, and international export markets. Streetwear and jacket clients&rsquo; orders are under NDA, so items marked &ldquo;Design concept&rdquo; are concept images that show styles we can make, not completed orders.
             </p>
           </div>
 
