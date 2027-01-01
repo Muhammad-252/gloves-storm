@@ -5,6 +5,34 @@ export interface JournalFaqItem {
 }
 
 export const journalFaqs: Record<string, JournalFaqItem[]> = {
+  // Shipping clothing from Pakistan to the USA (scripts/blog-best-manufacturers)
+  "shipping-clothing-from-pakistan-to-usa": [
+    {
+      question: "How long does shipping from Pakistan to the USA take?",
+      answer:
+        "By DHL or FedEx express, about 4 to 7 working days door to door. Sea freight takes about 22 to 26 days port to port and suits very large, non-urgent orders.",
+    },
+    {
+      question: "Do I have to pay import duty when my clothing order arrives?",
+      answer:
+        "Only if it ships duty unpaid. Gloves Storm's bulk orders to the USA are delivered duty paid: we cover the US import duty, and shipping is included in our prices, so there is nothing to pay at the door.",
+    },
+    {
+      question: "What does delivered duty paid mean?",
+      answer:
+        "It means the seller pays the import duty and the courier's clearance charges, so the shipment clears customs and is delivered without a bill to the buyer. With duty unpaid terms, the courier collects duty and charges from the buyer before delivery.",
+    },
+    {
+      question: "Is there still an $800 duty-free limit for shipments to the USA?",
+      answer:
+        "No. The US suspended the $800 de minimis exemption for all countries from August 29, 2025, and a June 2026 rule made the suspension indefinite for shipments arriving by courier and other non-postal modes, so even small shipments can owe duty.",
+    },
+    {
+      question: "Who pays duty on a clothing sample from Gloves Storm?",
+      answer:
+        "Samples go straight to you by express courier for speed, and any US duty on a sample is paid by you on arrival. If you prefer, we can send your sample duty paid; it takes a little longer.",
+    },
+  ],
   // Embroidery vs chenille vs puff print vs screen print (scripts/blog-best-manufacturers)
   "embroidery-vs-chenille-vs-puff-print-vs-screen-print": [
     {

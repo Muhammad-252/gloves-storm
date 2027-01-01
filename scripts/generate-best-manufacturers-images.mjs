@@ -609,6 +609,82 @@ images["sample-cost-compared"] = (() => {
   return frame("What a clothing sample costs in different places", "Published figures, checked December 28, 2026", compareTable(cols, rows), "Gloves Storm buyer guides · verify before you order");
 })();
 
+// ============================================================ SHIPPING PAKISTAN TO USA
+
+images["pakistan-to-usa-shipping-timeline"] = (() => {
+  const stages = [
+    ["Order finished", "Photos and video", "for your OK", 1, GREY],
+    ["Packed, collected", "Cartons, packing list,", "commercial invoice", 1, GREY],
+    ["In transit", "DHL or FedEx express,", "tracking number sent", 1, GOLD],
+    ["US customs", "Cleared with duty", "already paid by us", 1, NAVY],
+    ["Delivered", "To your door,", "nothing to pay", 1, "#2f7d4f"],
+  ];
+  const x0 = 60, total = stages.reduce((a, s) => a + s[3], 0), wAll = W - 120;
+  let body = "", x = x0;
+  stages.forEach(([n, a, b, w, c], i) => {
+    const bw = (w / total) * wAll;
+    body += `<rect x="${x + 3}" y="230" width="${bw - 6}" height="56" rx="10" fill="${c}"/>`;
+    body += t(x + 14, 330, n, 18, { bold: true });
+    body += t(x + 14, 358, a, 15, { fill: MUTED });
+    body += t(x + 14, 380, b, 15, { fill: MUTED });
+    x += bw;
+  });
+  body += t(x0 + ((W - 120) / 5), 205, "Pickup", 16, { bold: true });
+  body += t(W - 60, 205, "4–7 working days door to door", 18, { bold: true, anchor: "end" });
+  body += `<rect x="60" y="440" width="${W - 120}" height="110" rx="16" fill="#fff" stroke="${LINE}" stroke-width="1.5"/>`;
+  body += t(90, 482, "Bulk orders to the USA: shipping included, duty paid, no bill at your door.", 20, { bold: true });
+  body += t(90, 516, "Samples: express courier for speed; any US duty on a sample is paid on arrival, or ask for slower duty-paid delivery.", 16, { fill: MUTED });
+  return frame("Shipping clothing from Pakistan to the USA: the timeline", "What happens after your bulk order is finished in Sialkot", body, "Gloves Storm buyer guides");
+})();
+
+images["duty-paid-vs-duty-unpaid"] = (() => {
+  const cols = [
+    { x: 60, hl: true, h: "Delivered duty paid", s: "How we ship bulk orders to the USA", rows: [
+      ["Who pays US duty", "The seller (we cover it)"],
+      ["Bill at your door", "None"],
+      ["Courier clearance charges", "Paid by the seller"],
+      ["Delivery", "Straight to you once cleared"],
+      ["Your landed cost", "Known before you order"],
+    ] },
+    { x: 615, hl: false, h: "Duty unpaid (receiver pays)", s: "How many overseas suppliers ship", rows: [
+      ["Who pays US duty", "You, before release"],
+      ["Bill at your door", "Duty plus courier charges"],
+      ["Courier clearance charges", "Often added to your bill"],
+      ["Delivery", "Held until you pay"],
+      ["Your landed cost", "Only known on arrival"],
+    ] },
+  ];
+  let body = "";
+  cols.forEach((c) => {
+    const w = 525;
+    body += `<rect x="${c.x}" y="150" width="${w}" height="420" rx="18" fill="${c.hl ? "#fff3cc" : "#fff"}" stroke="${c.hl ? GOLD : LINE}" stroke-width="${c.hl ? 3 : 1.5}"/>`;
+    body += t(c.x + 28, 198, c.h, 26, { bold: true });
+    body += t(c.x + 28, 228, c.s, 16, { fill: MUTED });
+    c.rows.forEach(([k, v], i) => {
+      const y = 280 + i * 56;
+      body += `<line x1="${c.x + 28}" y1="${y - 26}" x2="${c.x + w - 28}" y2="${y - 26}" stroke="${LINE}" stroke-width="1"/>`;
+      body += t(c.x + 28, y, k, 16, { fill: MUTED });
+      body += t(c.x + 28, y + 22, v, 18, { bold: true, fill: c.hl ? INK : RED });
+    });
+  });
+  return frame("Duty paid vs duty unpaid: who pays when your order lands", "The terms on your quote decide whether a bill arrives with your boxes", body, "Gloves Storm buyer guides");
+})();
+
+images["no-surprise-charges-checklist"] = (() =>
+  frame(
+    "6 questions that stop surprise charges on delivery",
+    "Ask any overseas supplier before you pay the deposit",
+    checklist([
+      ["Is shipping included?", "To your door, or only to a port or airport?"],
+      ["Who pays US duty?", "Delivered duty paid, or paid by you on arrival?"],
+      ["Courier and service", "DHL or FedEx express, or sea freight?"],
+      ["Paperwork", "Commercial invoice, HTS codes, country of origin labels"],
+      ["Samples vs bulk", "Are samples shipped on the same terms as bulk?"],
+      ["Tracking and photos", "Tracking number and photos of packed cartons"],
+    ]),
+    "Gloves Storm buyer guides"
+  ))();
+
 for (const [name, svg] of Object.entries(images)) {
   const file = path.join(OUT, `${name}.webp`);
   await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(file);
